@@ -2,7 +2,7 @@ import { CommunityEcoBaseline, Transaction, UserProfile } from '../types/lemari'
 
 export const MOCK_CURRENT_USER: UserProfile = {
   id: 'user-demo-01',
-  name: 'Rani Kusuma',
+  name: 'Attar Syahristani',
   city: 'Jakarta Selatan',
   joinedAt: '2026-08-12T00:00:00.000Z',
 };
