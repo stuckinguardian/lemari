@@ -22,8 +22,7 @@ export function createMockRuangTawarItems(
       condition: 'good',
       story:
         'Koleksi pribadi rilisan akhir 90-an dengan patina alami di lengan dan kerah korduroi cokelat yang masih sangat kokoh.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/rt-01.webp',
       seller: { id: 'sel-rt-1', name: 'Bima Sakti', city: 'Jakarta Selatan', rating: 5.0 },
       lowestAsk: 2450000,
       highestBid: 2150000,
@@ -52,8 +51,7 @@ export function createMockRuangTawarItems(
       condition: 'bnwt',
       story:
         'Deadstock lengkap dengan boks edisi khusus dan tali cadangan. Disimpan di dalam kotak akrilik bebas lembap sejak hari rilis.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/rt-02.jpg',
       seller: { id: 'sel-rt-2', name: 'Yudha Pratama', city: 'Bandung', rating: 4.9 },
       lowestAsk: 980000,
       highestBid: 860000,
@@ -76,8 +74,7 @@ export function createMockRuangTawarItems(
       condition: 'good',
       story:
         'Denim legendaris dengan fades honeycombs alami dan red tab utuh. Tidak ada tambalan atau sobek di bagian selangkangan.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/rt-03.webp',
       seller: { id: 'sel-rt-3', name: 'Taufik Hidayat', city: 'Surabaya', rating: 4.9 },
       lowestAsk: 1450000,
       highestBid: 1200000,
@@ -100,8 +97,7 @@ export function createMockRuangTawarItems(
       condition: 'like_new',
       story:
         'Dipakai satu kali saat pameran budaya di Jogja. Ditenun dengan pewarna alam dan dirawat dengan cuci kering ramah lingkungan.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/rt-04.jpg',
       seller: { id: 'sel-rt-4', name: 'Kirana Ayu', city: 'Yogyakarta', rating: 5.0 },
       startingPrice: 50000,
       currentBid: 320000,
@@ -132,8 +128,7 @@ export function createMockRuangTawarItems(
       condition: 'good',
       story:
         'Tas nilon flight-jacket khas Jepang dengan interior oranye yang masih bersih dan kancing snap asli masih mulus.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/rt-05.webp',
       seller: { id: 'sel-rt-5', name: 'Andre Wijaya', city: 'Jakarta Pusat', rating: 4.8 },
       startingPrice: 50000,
       currentBid: 450000,

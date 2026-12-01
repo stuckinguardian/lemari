@@ -98,7 +98,7 @@ export interface LemariState {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'lemari-demo-storage-v6';
+const STORAGE_KEY = 'lemari-demo-storage-v7';
 
 export const useLemariStore = create<LemariState>()(
   persist(

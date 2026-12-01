@@ -14,12 +14,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 90000,
     story:
       'Baru dipakai dua kali buat ngopi santai di Kemang. Bahannya masih tebal dan adem, dijual karena lagi merapikan warna baju di lemari.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
-    ],
+    imageUrl: '/images/prod-01.webp',
     seller: { id: 'sel-01', name: 'Nadia Larasati', city: 'Jakarta Selatan', rating: 4.9 },
     createdAt: '2026-11-28T09:00:00.000Z',
   },
@@ -36,8 +31,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 340000,
     story:
       'Beli impulsif waktu diskon akhir bulan, tag harga masih nempel rapi. Warnanya kalem banget tapi ternyata kurang cocok sama undertone kulitku.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-02.jpg',
     seller: { id: 'sel-02', name: 'Raka Pratama', city: 'Bandung', rating: 4.8 },
     createdAt: '2026-11-28T11:30:00.000Z',
   },
@@ -54,14 +48,13 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 95000,
     story:
       'Teman setia motoran sore di Bandung selama setahun terakhir. Kancing aman semua, sablon masih utuh dan dilepas ramah biar cepat kepakai lagi.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-03.webp',
     seller: { id: 'sel-03', name: 'Bagas Wiratama', city: 'Bandung', rating: 4.9 },
     createdAt: '2026-11-27T16:20:00.000Z',
   },
   {
     id: 'prod-04',
-    title: 'Relaxed Fit Chino Pants Khaki',
+    title: 'Slim Fit Chino Pants Khaki',
     brand: 'H&M',
     brandTier: 'fast_fashion',
     category: 'bawahan',
@@ -90,12 +83,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 435000,
     story:
       'Baru dicuci dua kali pakai metode rendam dingin supaya warnanya tetap pekat. Masih kaku khas denim baru dan tanpa potong panjang.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=800&q=80',
-    ],
+    imageUrl: '/images/prod-05.webp',
     seller: { id: 'sel-05', name: 'Fajar Nugroho', city: 'Surabaya', rating: 5.0 },
     createdAt: '2026-11-26T14:45:00.000Z',
   },
@@ -112,8 +100,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 235000,
     story:
       'Baru dipakai tiga kali ke acara pameran seni, sol bawah masih bersih dan boks aslinya lengkap. Insole empuk dan belum ada heel drag.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-06.jpg',
     seller: { id: 'sel-06', name: 'Kevin Gunawan', city: 'Tangerang', rating: 4.9 },
     createdAt: '2026-11-26T08:15:00.000Z',
   },
@@ -130,14 +117,13 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 245000,
     story:
       'Salah pilih ukuran waktu war rilis online, tag masih terpasang dan baru dicoba di atas karpet kamar. Ringan banget buat jalan jauh.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-07.jpg',
     seller: { id: 'sel-07', name: 'Tari Amanda', city: 'Bekasi', rating: 4.8 },
     createdAt: '2026-11-25T17:40:00.000Z',
   },
   {
     id: 'prod-08',
-    title: 'Minimalist Heavy Canvas Tote Bag',
+    title: 'Minimalist Structured Tote Bag Cokelat',
     brand: 'COS',
     brandTier: 'premium',
     category: 'tas',
@@ -166,8 +152,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 48000,
     story:
       'Kaos santai favorit buat di rumah atau nongkrong dekat kos. Ada sedikit pudar alami di kerah tapi jahitan masih kuat banget.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-09.jpg',
     seller: { id: 'sel-09', name: 'Arif Rahman', city: 'Malang', rating: 4.7 },
     createdAt: '2026-11-24T19:00:00.000Z',
   },
@@ -184,8 +169,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 195000,
     story:
       'Outer andalan kalau lagi masuk ruangan ber-AC dingin. Tekstur corduroy-nya masih lembut dan kancing batok kelapanya lengkap.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-10.jpg',
     seller: { id: 'sel-10', name: 'Maya Putri', city: 'Depok', rating: 4.8 },
     createdAt: '2026-11-24T10:30:00.000Z',
   },
@@ -202,8 +186,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 445000,
     story:
       'Kemeja kerja kanvas tebal warna khaki yang sudah punya karakter fading halus. Dijual dengan harga kolektor personal.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-11.webp',
     seller: { id: 'sel-11', name: 'Gilang Ramadhan', city: 'Jakarta Barat', rating: 4.6 },
     createdAt: '2026-11-23T15:20:00.000Z',
   },
@@ -220,8 +203,7 @@ export const MOCK_REGULAR_ITEMS: Product[] = [
     price: 125000,
     story:
       'Tas selempang ringkas buat konser dan festival musik. Ada sedikit noda samar di tali tapi ritsleting YKK masih lancar.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/images/prod-12.jpg',
     seller: { id: 'sel-12', name: 'Aldi Saputra', city: 'Semarang', rating: 4.5 },
     createdAt: '2026-11-23T09:05:00.000Z',
   },
