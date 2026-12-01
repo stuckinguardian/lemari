@@ -2,6 +2,7 @@ import React from 'react';
 
 export type BadgeVariant =
   | 'brand'
+  | 'steal'
   | 'fair'
   | 'warning'
   | 'danger'
@@ -23,6 +24,7 @@ export interface BadgeProps {
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   brand: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
+  steal: 'bg-lemari-primary text-white border border-lemari-primary-dark shadow-xs',
   fair: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
   warning: 'bg-[#FEF6E6] text-[#8A4F0F] border border-[#E5C17B]',
   danger: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/35',

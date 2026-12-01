@@ -77,6 +77,7 @@ export type ListingType = 'fixed' | RuangTawarMechanism;
 
 export interface BidEntry {
   id: string;
+  bidderId?: string;
   bidderName: string;
   amount: number;
   createdAt: string;
@@ -117,10 +118,13 @@ export interface Offer {
   productTitle: string;
   offerAmount: number;
   originalPrice: number;
+  buyerId?: string;
   buyerName: string;
   status: 'pending' | 'accepted' | 'rejected';
   createdAt: string;
 }
+
+export type TransactionSourceType = 'Beli Langsung' | 'Bursa Tawar' | 'Lelang';
 
 export interface Transaction {
   id: string;
@@ -128,9 +132,14 @@ export interface Transaction {
   title: string;
   brand: string;
   category: Category;
+  imageUrl?: string;
   amount: number;
   source: 'marketplace' | 'ruang-tawar';
+  sourceType: TransactionSourceType;
   type: 'purchase' | 'bid_win' | 'ask_match';
+  role?: 'buyer' | 'seller';
+  buyerId?: string;
+  buyerName?: string;
   createdAt: string;
 }
 

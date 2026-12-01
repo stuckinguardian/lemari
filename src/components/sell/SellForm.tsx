@@ -11,6 +11,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
+import { useToastStore } from '../../store/useToastStore';
 import {
   AGE_LABELS,
   BRAND_TIER_LABELS,
@@ -123,6 +124,7 @@ export function SellForm({
 }: SellFormProps) {
   const addItem = useLemariStore((s) => s.addItem);
   const addRuangTawarItem = useLemariStore((s) => s.addRuangTawarItem);
+  const showToast = useToastStore((s) => s.showToast);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [listingType, setListingType] = useState<ListingType>(initialListingType);
@@ -184,30 +186,35 @@ export function SellForm({
     e.preventDefault();
     setFormError(null);
 
+    const failWith = (message: string) => {
+      setFormError(message);
+      showToast(message, 'error');
+    };
+
     if (!title.trim()) {
-      setFormError('Judul barang wajib diisi.');
+      failWith('Judul barang wajib diisi.');
       return;
     }
     if (!brand.trim()) {
-      setFormError('Nama brand wajib diisi.');
+      failWith('Nama brand wajib diisi.');
       return;
     }
     if (!size.trim()) {
-      setFormError('Ukuran wajib diisi.');
+      failWith('Ukuran wajib diisi.');
       return;
     }
     if (!story.trim()) {
-      setFormError('Cerita Barang singkat wajib diisi agar pembeli lebih yakin.');
+      failWith('Cerita Barang singkat wajib diisi agar pembeli lebih yakin.');
       return;
     }
 
     if (listingType === 'fixed') {
       if (retailPrice <= 0) {
-        setFormError('Estimasi harga beli baru harus lebih besar dari Rp 0.');
+        failWith('Estimasi harga beli baru harus lebih besar dari Rp 0.');
         return;
       }
       if (askingPrice <= 0) {
-        setFormError('Harga jual wajib diisi (atau klik Gunakan Harga Rekomendasi).');
+        failWith('Harga jual wajib diisi (atau klik Gunakan Harga Rekomendasi).');
         return;
       }
 
@@ -234,7 +241,7 @@ export function SellForm({
     }
 
     if (!isVintageOrRare) {
-      setFormError(
+      failWith(
         'Centang pernyataan "Barang vintage / langka" untuk memasang barang di Ruang Tawar.'
       );
       return;
@@ -242,7 +249,7 @@ export function SellForm({
 
     if (listingType === 'bid_ask') {
       if (askPrice <= 0) {
-        setFormError('Harga Ask harus lebih besar dari Rp 0.');
+        failWith('Harga Ask harus lebih besar dari Rp 0.');
         return;
       }
 
@@ -270,11 +277,11 @@ export function SellForm({
 
     // Lelang
     if (startPrice <= 0) {
-      setFormError('Harga awal lelang harus lebih besar dari Rp 0.');
+      failWith('Harga awal lelang harus lebih besar dari Rp 0.');
       return;
     }
     if (minIncrement <= 0) {
-      setFormError('Kelipatan bid minimal harus lebih besar dari Rp 0.');
+      failWith('Kelipatan bid minimal harus lebih besar dari Rp 0.');
       return;
     }
 
@@ -461,7 +468,7 @@ export function SellForm({
                   })}
                 </div>
                 {photoError ? (
-                  <p className="text-xs text-lemari-accent">{photoError}</p>
+                  <p className="text-xs text-lemari-accent-text font-medium">{photoError}</p>
                 ) : null}
               </div>
             </div>
@@ -780,7 +787,7 @@ export function SellForm({
                 <span className="block text-sm font-medium text-lemari-text">
                   Durasi Lelang
                 </span>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {AUCTION_DURATIONS.map((hours) => {
                     const active = durationHours === hours;
                     return (
@@ -840,7 +847,7 @@ export function SellForm({
           ) : null}
 
           {formError ? (
-            <p className="text-xs font-medium text-lemari-accent bg-lemari-accent-tint border border-lemari-accent/25 rounded-xl px-3.5 py-2.5">
+            <p className="text-xs font-medium text-lemari-accent-text bg-lemari-accent-tint border border-lemari-accent/30 rounded-xl px-3.5 py-2.5">
               {formError}
             </p>
           ) : null}
@@ -902,7 +909,7 @@ export function SellForm({
                       {askPrice > 0 ? formatRupiah(askPrice) : 'Belum diisi'}
                     </span>
                   </div>
-                  <p className="text-xs text-lemari-muted leading-relaxed">
+                  <p className="text-xs text-lemari-walnut/90 leading-relaxed">
                     Barang akan tayang di sub-tab <strong>Bursa Tawar</strong> tanpa bid
                     awal. Pembeli dapat memasang bid atau membeli langsung di harga Ask.
                   </p>
@@ -929,7 +936,7 @@ export function SellForm({
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-lemari-muted leading-relaxed">
+                  <p className="text-xs text-lemari-walnut/90 leading-relaxed">
                     Penghitung waktu mundur dimulai segera setelah barang ditayangkan dan
                     tetap akurat meski halaman dimuat ulang.
                   </p>

@@ -19,7 +19,7 @@ const STATUS_STYLE: Record<
   }
 > = {
   steal_deal: {
-    variant: 'fair',
+    variant: 'steal',
     compactLabel: 'Steal Deal',
     fullLabel: 'Steal Deal / Super Ramah',
     Icon: Sparkles,

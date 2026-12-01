@@ -22,8 +22,9 @@ export function EcoImpactCounter() {
           >
             Jejak Hijau Komunitas Lemari
           </h2>
-          <p className="text-xs sm:text-sm text-lemari-text/80">
-            Dampak kolektif dari setiap barang <em>preloved</em> yang berpindah tangan.
+          <p className="text-xs sm:text-sm text-lemari-walnut/90">
+            Estimasi dampak kolektif dari setiap barang <em>preloved</em> yang berpindah
+            tangan.
           </p>
         </div>
       </div>
@@ -69,10 +70,10 @@ export function EcoImpactCounter() {
           </div>
           <div className="min-w-0">
             <p className="text-xs font-medium text-lemari-muted">
-              Emisi Karbon Dicegah
+              Estimasi Emisi Karbon Dicegah
             </p>
             <p className="mt-0.5 font-numeric text-lg sm:text-xl font-bold text-lemari-text">
-              {formatNumberID(ecoTotals.co2SavedKg)} kg CO
+              ~{formatNumberID(ecoTotals.co2SavedKg)} kg CO
               <sub className="text-[0.7em] font-semibold">2</sub>
             </p>
             <p className="mt-0.5 text-[11px] text-lemari-muted leading-snug">

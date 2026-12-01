@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRightLeft,
-  CheckCircle2,
   Gavel,
   Handshake,
   Leaf,
@@ -14,6 +13,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
+import { useToastStore } from '../../store/useToastStore';
 import {
   CATEGORY_LABELS,
   CONDITION_LABELS,
@@ -39,6 +39,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
   const acceptHighestBid = useLemariStore((s) => s.acceptHighestBid);
   const buyAtAsk = useLemariStore((s) => s.buyAtAsk);
   const finalizeAuction = useLemariStore((s) => s.finalizeAuction);
+  const showToast = useToastStore((s) => s.showToast);
 
   const isOwnListing = item.seller.id === currentUser.id;
 
@@ -54,7 +55,6 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
     return String(Math.max(10_000, suggested));
   });
   const [bidError, setBidError] = useState<string | null>(null);
-  const [inlineNotice, setInlineNotice] = useState<string | null>(null);
 
   const [askModalOpen, setAskModalOpen] = useState(false);
   const [acceptModalOpen, setAcceptModalOpen] = useState(false);
@@ -80,23 +80,25 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
   const handleSubmitBid = (e: React.FormEvent) => {
     e.preventDefault();
     setBidError(null);
-    setInlineNotice(null);
 
     const parsed = Number(bidInput.replace(/\D/g, ''));
     const res = placeBid(item.id, parsed);
     if (!res.ok) {
-      setBidError(res.error ?? 'Penawaran bid tidak valid.');
+      const msg = res.error ?? 'Penawaran bid tidak valid.';
+      setBidError(msg);
+      showToast(msg, 'error');
       return;
     }
 
-    setInlineNotice(
-      `Bid sebesar ${formatRupiah(parsed)} berhasil dipasang dan tersimpan!`
-    );
+    const successMsg =
+      item.mechanism === 'auction'
+        ? `Bid lelang ${formatRupiah(parsed)} berhasil dipasang!`
+        : `Bid Bursa Tawar ${formatRupiah(parsed)} berhasil dipasang!`;
+    showToast(successMsg, 'success');
   };
 
   const handleQuickAuctionBid = (increment: number) => {
     setBidError(null);
-    setInlineNotice(null);
     const base =
       item.bids.length > 0 && item.currentBid !== undefined
         ? item.currentBid
@@ -104,12 +106,12 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
     const nextAmount = base + increment;
     const res = placeBid(item.id, nextAmount);
     if (!res.ok) {
-      setBidError(res.error ?? 'Gagal memasang bid.');
+      const msg = res.error ?? 'Gagal memasang bid.';
+      setBidError(msg);
+      showToast(msg, 'error');
       return;
     }
-    setInlineNotice(
-      `Bid cepat ${formatRupiah(nextAmount)} berhasil dipasang!`
-    );
+    showToast(`Bid lelang ${formatRupiah(nextAmount)} berhasil dipasang!`, 'success');
   };
 
   const handleConfirmBuyAtAsk = () => {
@@ -117,8 +119,9 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
     const tx = buyAtAsk(item.id);
     setAskModalOpen(false);
     if (tx) {
-      setInlineNotice(
-        `Instant match! Kamu membeli barang ini di harga Ask ${formatRupiah(tx.amount)}.`
+      showToast(
+        `Instant match! Kamu membeli "${item.title}" di harga Ask ${formatRupiah(tx.amount)}.`,
+        'success'
       );
     }
   };
@@ -128,8 +131,9 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
     const tx = acceptHighestBid(item.id);
     setAcceptModalOpen(false);
     if (tx) {
-      setInlineNotice(
-        `Penawaran tertinggi ${formatRupiah(tx.amount)} diterima! Transaksi tercatat.`
+      showToast(
+        `Bid tertinggi ${formatRupiah(tx.amount)} diterima! Transaksi tercatat.`,
+        'success'
       );
     }
   };
@@ -281,14 +285,6 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
               </div>
             </div>
 
-            {/* Inline Confirmation Message */}
-            {inlineNotice ? (
-              <div className="rounded-xl bg-lemari-primary-tint border border-lemari-primary/25 p-3.5 flex items-center gap-2.5 text-xs sm:text-sm text-lemari-primary font-medium">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span>{inlineNotice}</span>
-              </div>
-            ) : null}
-
             {/* Mechanism 1: Bursa Tawar (StockX-style Bid/Ask) */}
             {item.mechanism === 'bid_ask' ? (
               <div className="space-y-4">
@@ -305,7 +301,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                     <span className="text-xs font-medium text-lemari-walnut block">
                       Bid Tertinggi (Penawaran Pembeli)
                     </span>
-                    <span className="mt-1 font-numeric text-xl sm:text-2xl font-bold text-lemari-accent block">
+                    <span className="mt-1 font-numeric text-xl sm:text-2xl font-bold text-lemari-accent-text block">
                       {item.highestBid ? formatRupiah(item.highestBid) : 'Belum ada bid'}
                     </span>
                   </div>
@@ -345,7 +341,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                         Terima Bid Tertinggi ({formatRupiah(item.highestBid)})
                       </Button>
                     ) : (
-                      <p className="text-xs text-lemari-muted">
+                      <p className="text-xs text-lemari-walnut/90">
                         Menunggu penawaran pertama dari pembeli.
                       </p>
                     )}
@@ -412,7 +408,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                       </div>
 
                       {bidError ? (
-                        <p className="text-xs font-medium text-lemari-accent bg-lemari-accent-tint border border-lemari-accent/25 rounded-xl px-3 py-2">
+                        <p className="text-xs font-medium text-lemari-accent-text bg-lemari-accent-tint border border-lemari-accent/30 rounded-xl px-3 py-2">
                           {bidError}
                         </p>
                       ) : null}
@@ -503,7 +499,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                       Ini adalah lelang barang milikmu. Kamu tidak bisa memasang bid pada
                       barang sendiri.
                     </p>
-                    <p className="text-xs text-lemari-muted">
+                    <p className="text-xs text-lemari-walnut/90">
                       Pantau penawaran masuk di riwayat penawaran di bawah hingga waktu
                       lelang berakhir.
                     </p>
@@ -515,7 +511,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                         Bid Cepat (Kelipatan minimal{' '}
                         <span className="font-numeric">{formatRupiah(minIncrement)}</span>)
                       </p>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2">
                         {[minIncrement, minIncrement * 2, minIncrement * 5].map(
                           (inc) => (
                             <Button
@@ -573,7 +569,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
                     </form>
 
                     {bidError ? (
-                      <p className="text-xs font-medium text-lemari-accent bg-lemari-accent-tint border border-lemari-accent/25 rounded-xl px-3 py-2">
+                      <p className="text-xs font-medium text-lemari-accent-text bg-lemari-accent-tint border border-lemari-accent/30 rounded-xl px-3 py-2">
                         {bidError}
                       </p>
                     ) : null}
@@ -648,7 +644,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
           <p className="text-xs text-lemari-muted">
             {item.brand} · Ukuran {item.size} · Penjual: {item.seller.name}
           </p>
-          <p className="font-numeric text-base font-bold text-lemari-accent pt-1">
+          <p className="font-numeric text-base font-bold text-lemari-accent-text pt-1">
             Total Ask: {item.lowestAsk ? formatRupiah(item.lowestAsk) : '-'}
           </p>
         </div>

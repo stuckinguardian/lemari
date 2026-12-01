@@ -17,7 +17,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary:
     'bg-lemari-primary-tint text-lemari-primary hover:bg-[#DCE7E0] border border-transparent',
   accent:
-    'bg-lemari-accent text-white hover:bg-[#B45D42] shadow-xs border border-transparent',
+    'bg-lemari-accent-dark text-white hover:bg-[#8E381F] shadow-xs border border-transparent',
   outline:
     'bg-lemari-surface text-lemari-text border border-lemari-border hover:border-lemari-oak/45 hover:bg-lemari-wood-tint/45',
   ghost:

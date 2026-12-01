@@ -12,6 +12,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
+import { useToastStore } from '../../store/useToastStore';
 import {
   AGE_LABELS,
   BRAND_TIER_LABELS,
@@ -34,6 +35,7 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
   const buyItem = useLemariStore((s) => s.buyItem);
   const submitOffer = useLemariStore((s) => s.submitOffer);
   const offers = useLemariStore((s) => s.offers);
+  const showToast = useToastStore((s) => s.showToast);
 
   const photos = useMemo(
     () =>
@@ -55,7 +57,6 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
     String(Math.round(product.price * 0.9))
   );
   const [offerError, setOfferError] = useState<string | null>(null);
-  const [offerSuccessMsg, setOfferSuccessMsg] = useState<string | null>(null);
 
   const evaluation = useMemo(
     () =>
@@ -77,6 +78,10 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
     const tx = buyItem(product.id);
     if (tx) {
       setPurchaseDone(true);
+      showToast(
+        `Pembelian "${product.title}" berhasil! Jejak Hijau kamu bertambah.`,
+        'success'
+      );
     }
     setBuyModalOpen(false);
   };
@@ -92,19 +97,24 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
     setOfferError(null);
     const parsed = Number(offerInput.replace(/\D/g, ''));
     if (!Number.isFinite(parsed) || parsed <= 0) {
-      setOfferError('Masukkan nominal penawaran yang valid.');
+      const msg = 'Masukkan nominal penawaran yang valid.';
+      setOfferError(msg);
+      showToast(msg, 'error');
       return;
     }
 
     const res = submitOffer(product.id, parsed);
     if (!res.ok) {
-      setOfferError(res.error ?? 'Penawaran tidak valid.');
+      const msg = res.error ?? 'Penawaran tidak valid.';
+      setOfferError(msg);
+      showToast(msg, 'error');
       return;
     }
 
     setOfferModalOpen(false);
-    setOfferSuccessMsg(
-      `Penawaran ${formatRupiah(parsed)} berhasil dikirim ke ${product.seller.name}!`
+    showToast(
+      `Tawar Tipis ${formatRupiah(parsed)} berhasil dikirim ke ${product.seller.name}!`,
+      'success'
     );
   };
 
@@ -263,12 +273,6 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
                     ? 'Pembelian berhasil dicatat! Jejak Hijau komunitas bertambah.'
                     : 'Barang ini sudah terjual dan mendapat nyawa kedua.'}
                 </span>
-              </div>
-            ) : null}
-
-            {offerSuccessMsg ? (
-              <div className="rounded-xl bg-lemari-primary-tint/70 border border-lemari-primary/20 p-3 text-xs sm:text-sm text-lemari-primary font-medium">
-                {offerSuccessMsg}
               </div>
             ) : null}
 
@@ -450,7 +454,7 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
           </div>
 
           {offerError ? (
-            <p className="text-xs font-medium text-lemari-accent bg-lemari-accent-tint border border-lemari-accent/25 rounded-xl px-3 py-2">
+            <p className="text-xs font-medium text-lemari-accent-text bg-lemari-accent-tint border border-lemari-accent/30 rounded-xl px-3 py-2">
               {offerError}
             </p>
           ) : null}

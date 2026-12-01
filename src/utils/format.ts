@@ -17,3 +17,30 @@ export function formatNumberID(value: number): string {
   const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   return `${sign}${grouped}`;
 }
+
+const SHORT_MONTHS_ID = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mei',
+  'Jun',
+  'Jul',
+  'Agu',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Des',
+];
+
+/**
+ * Format timestamp ISO menjadi tanggal singkat Bahasa Indonesia (contoh: 1 Des 2026).
+ */
+export function formatShortDateID(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '-';
+  const day = date.getDate();
+  const month = SHORT_MONTHS_ID[date.getMonth()] ?? '';
+  const year = date.getFullYear();
+  return `${day} ${month} ${year}`;
+}

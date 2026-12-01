@@ -6,3 +6,5 @@ export { Card } from './Card';
 export type { CardPadding, CardProps } from './Card';
 export { Modal } from './Modal';
 export type { ModalProps } from './Modal';
+export { ToastContainer } from './ToastContainer';
+export { LemariLogo } from './LemariLogo';

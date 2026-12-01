@@ -118,7 +118,7 @@ export function RuangTawarCard({
                 <span className="block text-[10px] uppercase tracking-wide text-lemari-muted">
                   Bid Tertinggi
                 </span>
-                <span className="font-numeric text-xs sm:text-sm font-bold text-lemari-accent truncate block">
+                <span className="font-numeric text-xs sm:text-sm font-bold text-lemari-accent-text truncate block">
                   {item.highestBid ? formatRupiah(item.highestBid) : 'Belum ada'}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export function RuangTawarCard({
             ) : (
               <div className="flex items-center justify-between text-[11px] text-lemari-muted">
                 <span className="font-numeric">{item.bids.length} bid masuk</span>
-                <span className="text-lemari-accent font-medium">Ikut lelang →</span>
+                <span className="text-lemari-accent-text font-semibold">Ikut lelang →</span>
               </div>
             )}
           </div>

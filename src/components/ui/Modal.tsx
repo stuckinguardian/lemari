@@ -70,7 +70,7 @@ export function Modal({
         <div className="px-5 py-4 max-h-[75vh] overflow-y-auto">{children}</div>
 
         {footer ? (
-          <div className="px-5 py-3.5 bg-lemari-bg border-t border-lemari-border flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 bg-lemari-bg border-t border-lemari-border flex flex-wrap items-center justify-end gap-2">
             {footer}
           </div>
         ) : null}

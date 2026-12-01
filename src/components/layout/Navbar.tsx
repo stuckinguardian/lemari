@@ -1,6 +1,6 @@
-import { Gavel, Leaf, Plus, ShoppingBag, User } from 'lucide-react';
+import { Gavel, Plus, ShoppingBag, User } from 'lucide-react';
 import { NavTab } from '../../types/lemari';
-import { Button } from '../ui';
+import { Button, LemariLogo } from '../ui';
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -19,9 +19,7 @@ export function Navbar({ activeTab, onSelectTab, userName }: NavbarProps) {
             onClick={() => onSelectTab('jelajah')}
             className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
           >
-            <span className="w-9 h-9 rounded-xl bg-lemari-primary text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105 shrink-0">
-              <Leaf className="w-5 h-5" />
-            </span>
+            <LemariLogo className="w-9 h-9 rounded-xl bg-lemari-primary text-lemari-bg flex items-center justify-center shadow-xs transition-transform group-hover:scale-105 shrink-0" />
             <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-lemari-text">
               Lemari
             </span>
@@ -52,20 +50,20 @@ export function Navbar({ activeTab, onSelectTab, userName }: NavbarProps) {
               type="button"
               onClick={() => onSelectTab('ruang-tawar')}
               className={[
-                'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer',
+                'inline-flex items-center gap-2 px-3.5 lg:px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
                 activeTab === 'ruang-tawar'
-                  ? 'bg-lemari-accent text-white shadow-xs'
-                  : 'text-lemari-accent hover:bg-lemari-accent-tint',
+                  ? 'bg-lemari-walnut text-white shadow-xs'
+                  : 'text-lemari-accent-text hover:bg-lemari-accent-tint',
               ].join(' ')}
             >
-              <Gavel className="w-4 h-4" />
+              <Gavel className="w-4 h-4 shrink-0" />
               <span>Ruang Tawar</span>
               <span
                 className={[
-                  'text-[10px] px-1.5 py-0.5 rounded-full font-semibold uppercase tracking-wide',
+                  'hidden lg:inline-flex text-[10px] px-1.5 py-0.5 rounded-full font-semibold uppercase tracking-wide',
                   activeTab === 'ruang-tawar'
                     ? 'bg-white/20 text-white'
-                    : 'bg-lemari-accent-tint text-lemari-accent',
+                    : 'bg-lemari-accent-tint text-lemari-accent-text',
                 ].join(' ')}
               >
                 Lelang
@@ -74,7 +72,7 @@ export function Navbar({ activeTab, onSelectTab, userName }: NavbarProps) {
           </nav>
 
           {/* Desktop Right Actions */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             <Button
               variant={activeTab === 'jual' ? 'secondary' : 'primary'}
               size="sm"
@@ -87,15 +85,16 @@ export function Navbar({ activeTab, onSelectTab, userName }: NavbarProps) {
               type="button"
               onClick={() => onSelectTab('profil')}
               aria-label="Profil dan Jejak Hijau"
+              title={`Profil (${userName})`}
               className={[
-                'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-sm font-medium transition-colors cursor-pointer',
+                'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm font-medium transition-colors cursor-pointer',
                 activeTab === 'profil'
                   ? 'bg-lemari-primary-tint border-lemari-primary/30 text-lemari-primary'
                   : 'bg-lemari-surface border-lemari-border text-lemari-text hover:border-lemari-oak/45 hover:bg-lemari-wood-tint/40',
               ].join(' ')}
             >
-              <User className="w-4 h-4" />
-              <span className="max-w-[110px] truncate">{userName.split(' ')[0]}</span>
+              <User className="w-4 h-4 shrink-0" />
+              <span>Profil</span>
             </button>
           </div>
 
@@ -143,7 +142,7 @@ export function Navbar({ activeTab, onSelectTab, userName }: NavbarProps) {
             className={[
               'flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors cursor-pointer',
               activeTab === 'ruang-tawar'
-                ? 'text-lemari-accent bg-lemari-accent-tint'
+                ? 'text-lemari-accent-text bg-lemari-accent-tint'
                 : 'text-lemari-muted hover:bg-lemari-wood-tint/40',
             ].join(' ')}
           >

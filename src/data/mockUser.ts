@@ -20,9 +20,15 @@ export const MOCK_INITIAL_TRANSACTIONS: Transaction[] = [
     title: 'Kemeja Flanel Kotak Earth Tone',
     brand: 'Uniqlo',
     category: 'atasan',
+    imageUrl:
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=400&q=80',
     amount: 110000,
     source: 'marketplace',
+    sourceType: 'Beli Langsung',
     type: 'purchase',
+    role: 'buyer',
+    buyerId: MOCK_CURRENT_USER.id,
+    buyerName: MOCK_CURRENT_USER.name,
     createdAt: '2026-11-18T10:15:00.000Z',
   },
   {
@@ -31,9 +37,15 @@ export const MOCK_INITIAL_TRANSACTIONS: Transaction[] = [
     title: 'Ventela Public Low Gum',
     brand: 'Ventela',
     category: 'sepatu',
+    imageUrl:
+      'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80',
     amount: 165000,
     source: 'marketplace',
+    sourceType: 'Beli Langsung',
     type: 'purchase',
+    role: 'buyer',
+    buyerId: MOCK_CURRENT_USER.id,
+    buyerName: MOCK_CURRENT_USER.name,
     createdAt: '2026-11-22T14:30:00.000Z',
   },
 ];

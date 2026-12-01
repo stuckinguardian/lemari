@@ -1,12 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRightLeft,
-  CheckCircle2,
-  Gavel,
-  Plus,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowRightLeft, Gavel, Plus, Sparkles } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
 import { RuangTawarMechanism } from '../../types/lemari';
 import { isAuctionEnded } from '../../utils/ruangTawar';
@@ -18,26 +11,34 @@ export type RuangTawarSubTab = 'all' | 'bid_ask' | 'auction';
 
 interface RuangTawarViewProps {
   initialSubTab?: RuangTawarSubTab;
-  justPublishedTitle?: string | null;
-  onDismissPublished?: () => void;
+  initialSelectedItemId?: string | null;
+  onClearInitialSelected?: () => void;
   onCreateListing: (mechanism: RuangTawarMechanism) => void;
 }
 
 export function RuangTawarView({
   initialSubTab = 'all',
-  justPublishedTitle,
-  onDismissPublished,
+  initialSelectedItemId = null,
+  onClearInitialSelected,
   onCreateListing,
 }: RuangTawarViewProps) {
   const ruangTawarItems = useLemariStore((s) => s.ruangTawarItems);
   const finalizeAuction = useLemariStore((s) => s.finalizeAuction);
 
   const [subTab, setSubTab] = useState<RuangTawarSubTab>(initialSubTab);
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(
+    initialSelectedItemId
+  );
 
   useEffect(() => {
     setSubTab(initialSubTab);
   }, [initialSubTab]);
+
+  useEffect(() => {
+    if (initialSelectedItemId) {
+      setSelectedItemId(initialSelectedItemId);
+    }
+  }, [initialSelectedItemId]);
 
   // Finalize any auction whose endsAt has already passed on mount
   useEffect(() => {
@@ -83,7 +84,10 @@ export function RuangTawarView({
     return (
       <RuangTawarDetail
         item={selectedItem}
-        onBack={() => setSelectedItemId(null)}
+        onBack={() => {
+          setSelectedItemId(null);
+          onClearInitialSelected?.();
+        }}
       />
     );
   }
@@ -105,27 +109,6 @@ export function RuangTawarView({
 
   return (
     <section className="space-y-5 sm:space-y-6">
-      {justPublishedTitle ? (
-        <div className="rounded-2xl bg-lemari-primary-tint border border-lemari-primary/25 px-4 py-3 flex items-center justify-between gap-3 text-sm text-lemari-primary">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
-            <span className="truncate">
-              <strong>{justPublishedTitle}</strong> berhasil dipasang di Ruang Tawar!
-            </span>
-          </div>
-          {onDismissPublished ? (
-            <button
-              type="button"
-              onClick={onDismissPublished}
-              aria-label="Tutup pemberitahuan"
-              className="p-1 rounded-lg hover:bg-lemari-primary/10 cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          ) : null}
-        </div>
-      ) : null}
-
       {/* Compact Dark Walnut Header */}
       <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-lemari-walnut to-[#463026] text-white p-5 sm:p-6 border border-lemari-oak/40">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -137,7 +120,7 @@ export function RuangTawarView({
             <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
               Bursa Tawar &amp; Lelang
             </h1>
-            <p className="text-xs sm:text-sm text-lemari-wood-tint/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-lemari-wood-tint/95 leading-relaxed">
               Pasang tawaran atau ikut lelang untuk barang vintage dan langka. Harga
               ditentukan peminatnya.
             </p>
@@ -214,19 +197,29 @@ export function RuangTawarView({
         </div>
       ) : (
         <Card padding="lg" className="text-center py-10 border-lemari-oak/25">
-          <div className="max-w-sm mx-auto space-y-2.5">
+          <div className="max-w-sm mx-auto space-y-3">
             <h2 className="font-serif text-lg font-semibold text-lemari-text">
-              Belum ada item aktif di kategori ini
+              Belum ada barang aktif di kategori ini
             </h2>
             <p className="text-sm text-lemari-muted">
               Semua barang kurasi pada tab ini sudah terjual atau lelangnya telah
               berakhir.
             </p>
-            {subTab !== 'all' ? (
-              <Button variant="secondary" size="sm" onClick={() => setSubTab('all')}>
-                Lihat Semua Kurasi
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {subTab !== 'all' ? (
+                <Button variant="secondary" size="sm" onClick={() => setSubTab('all')}>
+                  Lihat Semua Kurasi
+                </Button>
+              ) : null}
+              <Button
+                variant="primary"
+                size="sm"
+                leftIcon={<Plus className="w-4 h-4" />}
+                onClick={handleOpenSell}
+              >
+                Pasang Barang
               </Button>
-            ) : null}
+            </div>
           </div>
         </Card>
       )}
