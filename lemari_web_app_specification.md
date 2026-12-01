@@ -133,13 +133,15 @@ Fitur unggulan Lemari untuk mencegah *overpricing*. Algoritma ini berjalan secar
 
 ## 5. Separated Feature: "Ruang Tawar" (Price Discovery)
 
-Fitur ini **dipisahkan sepenuhnya** dari Marketplace utama (memiliki tab/halaman sendiri dengan *visual cue* yang sedikit berbeda, misal *header* bertema *dark sage* atau *accent terracotta*) khusus untuk barang *curated/rare/vintage* di mana harga pasar sulit ditentukan oleh algoritma standar.
+Fitur ini **dipisahkan sepenuhnya** dari Marketplace utama (memiliki tab/halaman sendiri dengan *header* bertema *dark walnut* yang ringkas dan *accent terracotta*) khusus untuk barang *curated/rare/vintage* di mana harga pasar sulit ditentukan oleh algoritma standar.
+
+* **Aturan Header & Copywriting:** Gunakan *header* *dark walnut* yang ringkas (terutama di mobile), label *pill* berkontras tinggi (`bg-white/15` dengan teks putih), serta *copy* singkat berorientasi pengguna (misal judul **"Bursa Tawar & Lelang"** dan satu baris penjelasan—hindari istilah internal spesifikasi seperti *"Area Terpisah"* atau *"dipisahkan dari katalog reguler"*). Sertakan tombol aksi utama **"Pasang Barang"** yang membuka form unggah dengan tipe Ruang Tawar terpilih otomatis.
 
 Tersedia dua mekanisme (atau bisa dipilih lewat *sub-tab*):
 
 1. **Bursa Tawar (StockX-Style Bid/Ask):**
 
-   * Pembeli bisa memasang **Buy Price (Bid)**—berapa harga yang bersedia mereka bayar.
+   * Pembeli bisa memasang **Buy Price (Bid)**—berapa harga yang bersedia mereka bayar (harus positif, di atas *Bid Tertinggi*, dan di bawah *Ask Terendah*).
 
    * Halaman produk menampilkan: **Ask Terendah (Harga Jual Penjual)** vs **Bid Tertinggi (Penawaran Pembeli)**.
 
@@ -147,9 +149,15 @@ Tersedia dua mekanisme (atau bisa dipilih lewat *sub-tab*):
 
 2. **Lelang Singkat (Timed Auction):**
 
-   * Barang dibuka dengan harga awal rendah (*Start from Rp 50.000*) dan memiliki *countdown timer* (misal: 24 jam).
+   * Barang dibuka dengan harga awal rendah (*Start from Rp 50.000*) dan memiliki *countdown timer* berbasis *timestamp* absolut (`endsAt`) agar akurat setelah *refresh*.
 
    * Pembeli melakukan *bid* kelipatan (misal: `+Rp 10.000`).
+
+3. **Alur Pasang Barang Ruang Tawar:**
+
+   * Form Jual Barang menyediakan pemilih tipe *listing* di bagian atas: **Harga Tetap (Jelajah)**, **Bursa Tawar**, dan **Lelang**.
+   * Untuk **Bursa Tawar** dan **Lelang**, widget *Fair Price Engine* disembunyikan, penjual wajib mencentang **"Barang vintage / langka"**, lalu mengisi harga *Ask* (untuk Bursa Tawar) atau harga awal, durasi (`6 / 12 / 24 / 48 jam`), dan kelipatan bid (untuk Lelang).
+   * Barang baru langsung masuk ke sub-tab Ruang Tawar yang sesuai (tidak pernah muncul di feed Jelajah), tersimpan di `localStorage`, dan penjual tidak dapat memasang bid pada barang miliknya sendiri.
 
 ## 6. Lightweight Mindful Fashion Touches (Non-Bloated)
 

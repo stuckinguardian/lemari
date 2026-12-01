@@ -73,6 +73,8 @@ export interface Product {
 
 export type RuangTawarMechanism = 'bid_ask' | 'auction';
 
+export type ListingType = 'fixed' | RuangTawarMechanism;
+
 export interface BidEntry {
   id: string;
   bidderName: string;
@@ -90,6 +92,7 @@ export interface RuangTawarItem {
   condition: ItemCondition;
   story: string;
   imageUrl: string;
+  gallery?: string[];
   seller: Seller;
   // Bid/Ask (StockX-style)
   lowestAsk?: number;
@@ -99,6 +102,11 @@ export interface RuangTawarItem {
   currentBid?: number;
   minIncrement?: number;
   endsAt?: string;
+  auctionEnded?: boolean;
+  winnerName?: string;
+  finalPrice?: number;
+  matchedType?: 'bid_accepted' | 'ask_bought' | 'auction_won';
+  isVintageOrRare?: boolean;
   bids: BidEntry[];
   isSold?: boolean;
 }

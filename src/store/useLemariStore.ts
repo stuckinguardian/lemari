@@ -11,12 +11,22 @@ import {
   UserProfile,
 } from '../types/lemari';
 import { MOCK_REGULAR_ITEMS } from '../data/mockProducts';
-import { MOCK_RUANG_TAWAR_ITEMS } from '../data/mockRuangTawar';
+import {
+  createMockRuangTawarItems,
+  DEMO_AUCTION_DURATION_HOURS,
+} from '../data/mockRuangTawar';
 import {
   MOCK_COMMUNITY_ECO_BASELINE,
   MOCK_CURRENT_USER,
   MOCK_INITIAL_TRANSACTIONS,
 } from '../data/mockUser';
+import {
+  calculateAuctionEndsAt,
+  getRemainingMs,
+  isAuctionEnded,
+  validateAuctionBid,
+  validateBidAskBid,
+} from '../utils/ruangTawar';
 
 export interface NewProductInput {
   title: string;
@@ -33,6 +43,32 @@ export interface NewProductInput {
   gallery?: string[];
 }
 
+export interface NewRuangTawarBaseInput {
+  title: string;
+  brand: string;
+  category: RuangTawarItem['category'];
+  size: string;
+  condition: RuangTawarItem['condition'];
+  story: string;
+  imageUrl: string;
+  gallery?: string[];
+  isVintageOrRare: boolean;
+}
+
+export interface NewBidAskInput extends NewRuangTawarBaseInput {
+  mechanism: 'bid_ask';
+  lowestAsk: number;
+}
+
+export interface NewAuctionInput extends NewRuangTawarBaseInput {
+  mechanism: 'auction';
+  startingPrice: number;
+  durationHours: number;
+  minIncrement: number;
+}
+
+export type NewRuangTawarInput = NewBidAskInput | NewAuctionInput;
+
 export interface LemariState {
   activeTab: NavTab;
   items: Product[];
@@ -44,22 +80,32 @@ export interface LemariState {
 
   setActiveTab: (tab: NavTab) => void;
   addItem: (input: NewProductInput) => Product;
+  addRuangTawarItem: (input: NewRuangTawarInput, nowMs?: number) => RuangTawarItem;
   buyItem: (productId: string) => Transaction | null;
-  submitOffer: (productId: string, offerAmount: number) => { ok: boolean; error?: string; offer?: Offer };
-  placeBid: (itemId: string, amount: number) => { ok: boolean; error?: string };
+  submitOffer: (
+    productId: string,
+    offerAmount: number
+  ) => { ok: boolean; error?: string; offer?: Offer };
+  placeBid: (
+    itemId: string,
+    amount: number,
+    nowMs?: number
+  ) => { ok: boolean; error?: string };
   acceptHighestBid: (itemId: string) => Transaction | null;
   buyAtAsk: (itemId: string) => Transaction | null;
+  finalizeAuction: (itemId: string, nowMs?: number) => Transaction | null;
+  reseedExpiredDemoAuctions: (nowMs?: number) => void;
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'lemari-demo-storage-v2';
+const STORAGE_KEY = 'lemari-demo-storage-v4';
 
 export const useLemariStore = create<LemariState>()(
   persist(
     (set, get) => ({
       activeTab: 'jelajah',
       items: MOCK_REGULAR_ITEMS,
-      ruangTawarItems: MOCK_RUANG_TAWAR_ITEMS,
+      ruangTawarItems: createMockRuangTawarItems(),
       offers: [],
       transactions: MOCK_INITIAL_TRANSACTIONS,
       currentUser: MOCK_CURRENT_USER,
@@ -84,6 +130,50 @@ export const useLemariStore = create<LemariState>()(
           items: [newProduct, ...state.items],
         }));
         return newProduct;
+      },
+
+      addRuangTawarItem: (input, nowMs = Date.now()) => {
+        const { currentUser } = get();
+        const seller = {
+          id: currentUser.id,
+          name: currentUser.name,
+          city: currentUser.city,
+          rating: 5.0,
+        };
+        const base = {
+          id: `rt-${nowMs}-${Math.random().toString(36).slice(2, 6)}`,
+          title: input.title,
+          brand: input.brand,
+          category: input.category,
+          size: input.size,
+          condition: input.condition,
+          story: input.story,
+          imageUrl: input.imageUrl,
+          gallery: input.gallery,
+          isVintageOrRare: input.isVintageOrRare,
+          seller,
+          bids: [],
+        };
+
+        const newItem: RuangTawarItem =
+          input.mechanism === 'bid_ask'
+            ? {
+                ...base,
+                mechanism: 'bid_ask',
+                lowestAsk: input.lowestAsk,
+              }
+            : {
+                ...base,
+                mechanism: 'auction',
+                startingPrice: input.startingPrice,
+                minIncrement: input.minIncrement,
+                endsAt: calculateAuctionEndsAt(input.durationHours, nowMs),
+              };
+
+        set((state) => ({
+          ruangTawarItems: [newItem, ...state.ruangTawarItems],
+        }));
+        return newItem;
       },
 
       buyItem: (productId) => {
@@ -149,34 +239,35 @@ export const useLemariStore = create<LemariState>()(
         return { ok: true, offer };
       },
 
-      placeBid: (itemId, amount) => {
-        const { ruangTawarItems, currentUser } = get();
+      placeBid: (itemId, amount, nowMs = Date.now()) => {
+        const { ruangTawarItems, currentUser, finalizeAuction } = get();
         const target = ruangTawarItems.find((item) => item.id === itemId);
-        if (!target || target.isSold) {
-          return { ok: false, error: 'Item Ruang Tawar sudah terjual.' };
+        if (!target) {
+          return { ok: false, error: 'Barang tidak ditemukan.' };
         }
 
         if (target.mechanism === 'auction') {
-          const base = target.currentBid ?? target.startingPrice ?? 0;
-          const minIncrement = target.minIncrement ?? 10000;
-          if (amount < base + minIncrement) {
-            return {
-              ok: false,
-              error: `Bid minimal kelipatan Rp ${minIncrement.toLocaleString('id-ID')} di atas bid saat ini.`,
-            };
+          if (isAuctionEnded(target, nowMs) && !target.auctionEnded) {
+            finalizeAuction(itemId, nowMs);
           }
-        } else if (target.highestBid !== undefined && amount <= target.highestBid) {
-          return {
-            ok: false,
-            error: 'Bid harus lebih tinggi dari Bid Tertinggi saat ini.',
-          };
+          const latest = get().ruangTawarItems.find((item) => item.id === itemId)!;
+          const validation = validateAuctionBid(
+            latest,
+            amount,
+            nowMs,
+            currentUser.id
+          );
+          if (!validation.ok) return validation;
+        } else {
+          const validation = validateBidAskBid(target, amount, currentUser.id);
+          if (!validation.ok) return validation;
         }
 
         const newBid = {
-          id: `bid-${Date.now()}`,
+          id: `bid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           bidderName: currentUser.name,
           amount,
-          createdAt: new Date().toISOString(),
+          createdAt: new Date(nowMs).toISOString(),
         };
 
         set((state) => ({
@@ -201,7 +292,18 @@ export const useLemariStore = create<LemariState>()(
 
       acceptHighestBid: (itemId) => {
         const target = get().ruangTawarItems.find((item) => item.id === itemId);
-        if (!target || target.isSold || !target.highestBid) return null;
+        if (
+          !target ||
+          target.mechanism !== 'bid_ask' ||
+          target.isSold ||
+          !target.highestBid ||
+          target.highestBid <= 0
+        ) {
+          return null;
+        }
+
+        const winnerName = target.bids[0]?.bidderName ?? 'Pembeli';
+        const finalPrice = target.highestBid;
 
         const tx: Transaction = {
           id: `tx-${Date.now()}`,
@@ -209,7 +311,7 @@ export const useLemariStore = create<LemariState>()(
           title: target.title,
           brand: target.brand,
           category: target.category,
-          amount: target.highestBid,
+          amount: finalPrice,
           source: 'ruang-tawar',
           type: 'bid_win',
           createdAt: new Date().toISOString(),
@@ -217,7 +319,15 @@ export const useLemariStore = create<LemariState>()(
 
         set((state) => ({
           ruangTawarItems: state.ruangTawarItems.map((item) =>
-            item.id === itemId ? { ...item, isSold: true } : item
+            item.id === itemId
+              ? {
+                  ...item,
+                  isSold: true,
+                  matchedType: 'bid_accepted',
+                  winnerName,
+                  finalPrice,
+                }
+              : item
           ),
           transactions: [tx, ...state.transactions],
         }));
@@ -225,8 +335,20 @@ export const useLemariStore = create<LemariState>()(
       },
 
       buyAtAsk: (itemId) => {
-        const target = get().ruangTawarItems.find((item) => item.id === itemId);
-        if (!target || target.isSold || !target.lowestAsk) return null;
+        const { ruangTawarItems, currentUser } = get();
+        const target = ruangTawarItems.find((item) => item.id === itemId);
+        if (
+          !target ||
+          target.mechanism !== 'bid_ask' ||
+          target.isSold ||
+          target.seller.id === currentUser.id ||
+          !target.lowestAsk ||
+          target.lowestAsk <= 0
+        ) {
+          return null;
+        }
+
+        const finalPrice = target.lowestAsk;
 
         const tx: Transaction = {
           id: `tx-${Date.now()}`,
@@ -234,7 +356,7 @@ export const useLemariStore = create<LemariState>()(
           title: target.title,
           brand: target.brand,
           category: target.category,
-          amount: target.lowestAsk,
+          amount: finalPrice,
           source: 'ruang-tawar',
           type: 'ask_match',
           createdAt: new Date().toISOString(),
@@ -242,18 +364,98 @@ export const useLemariStore = create<LemariState>()(
 
         set((state) => ({
           ruangTawarItems: state.ruangTawarItems.map((item) =>
-            item.id === itemId ? { ...item, isSold: true } : item
+            item.id === itemId
+              ? {
+                  ...item,
+                  isSold: true,
+                  matchedType: 'ask_bought',
+                  winnerName: currentUser.name,
+                  finalPrice,
+                }
+              : item
           ),
           transactions: [tx, ...state.transactions],
         }));
         return tx;
       },
 
+      finalizeAuction: (itemId, nowMs = Date.now()) => {
+        const target = get().ruangTawarItems.find((item) => item.id === itemId);
+        if (
+          !target ||
+          target.mechanism !== 'auction' ||
+          target.auctionEnded ||
+          !isAuctionEnded(target, nowMs)
+        ) {
+          return null;
+        }
+
+        const hasBids = target.bids.length > 0 && (target.currentBid ?? 0) > 0;
+        const winnerName = hasBids ? target.bids[0].bidderName : undefined;
+        const finalPrice = hasBids ? target.currentBid : undefined;
+
+        const tx: Transaction | null =
+          hasBids && finalPrice !== undefined
+            ? {
+                id: `tx-${Date.now()}`,
+                itemId: target.id,
+                title: target.title,
+                brand: target.brand,
+                category: target.category,
+                amount: finalPrice,
+                source: 'ruang-tawar',
+                type: 'bid_win',
+                createdAt: new Date(nowMs).toISOString(),
+              }
+            : null;
+
+        set((state) => ({
+          ruangTawarItems: state.ruangTawarItems.map((item) =>
+            item.id === itemId
+              ? {
+                  ...item,
+                  auctionEnded: true,
+                  isSold: hasBids,
+                  winnerName,
+                  finalPrice,
+                  matchedType: hasBids ? 'auction_won' : undefined,
+                }
+              : item
+          ),
+          transactions: tx ? [tx, ...state.transactions] : state.transactions,
+        }));
+        return tx;
+      },
+
+      reseedExpiredDemoAuctions: (nowMs = Date.now()) => {
+        set((state) => {
+          let changed = false;
+          const updated = state.ruangTawarItems.map((item) => {
+            const demoHours = DEMO_AUCTION_DURATION_HOURS[item.id];
+            if (item.mechanism !== 'auction' || !demoHours) return item;
+            if (getRemainingMs(item.endsAt, nowMs) > 0 && !item.auctionEnded) {
+              return item;
+            }
+            changed = true;
+            return {
+              ...item,
+              endsAt: new Date(nowMs + demoHours * 60 * 60 * 1000).toISOString(),
+              auctionEnded: false,
+              isSold: false,
+              winnerName: undefined,
+              finalPrice: undefined,
+              matchedType: undefined,
+            };
+          });
+          return changed ? { ruangTawarItems: updated } : state;
+        });
+      },
+
       resetDemoData: () =>
         set({
           activeTab: 'jelajah',
           items: MOCK_REGULAR_ITEMS,
-          ruangTawarItems: MOCK_RUANG_TAWAR_ITEMS,
+          ruangTawarItems: createMockRuangTawarItems(),
           offers: [],
           transactions: MOCK_INITIAL_TRANSACTIONS,
           currentUser: MOCK_CURRENT_USER,
@@ -270,6 +472,9 @@ export const useLemariStore = create<LemariState>()(
         currentUser: state.currentUser,
         communityBaseline: state.communityBaseline,
       }),
+      onRehydrateStorage: () => (state) => {
+        state?.reseedExpiredDemoAuctions();
+      },
     }
   )
 );

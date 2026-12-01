@@ -1,5 +1,15 @@
-import { useRef, useState } from 'react';
-import { Camera, Check, ImagePlus, Leaf, PlusCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowRightLeft,
+  Camera,
+  Check,
+  Clock,
+  Gavel,
+  ImagePlus,
+  Leaf,
+  PlusCircle,
+  Tag,
+} from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
 import {
   AGE_LABELS,
@@ -10,15 +20,19 @@ import {
   Category,
   ItemAge,
   ItemCondition,
+  ListingType,
   Product,
+  RuangTawarItem,
 } from '../../types/lemari';
 import { calculateEcoImpact } from '../../utils/fairPriceEngine';
-import { formatNumberID } from '../../utils/format';
+import { formatNumberID, formatRupiah } from '../../utils/format';
 import { Badge, Button, Card } from '../ui';
 import { LiveFairPriceWidget } from './LiveFairPriceWidget';
 
 interface SellFormProps {
-  onPublished: (product: Product) => void;
+  initialListingType?: ListingType;
+  onPublishedFixed: (product: Product) => void;
+  onPublishedRuangTawar: (item: RuangTawarItem) => void;
 }
 
 const PRESET_PHOTOS: Array<{ label: string; url: string }> = [
@@ -41,6 +55,34 @@ const PRESET_PHOTOS: Array<{ label: string; url: string }> = [
 ];
 
 const QUICK_SIZES = ['S', 'M', 'L', 'XL', '31', '41', '42', 'One Size'];
+const AUCTION_DURATIONS = [6, 12, 24, 48] as const;
+const AUCTION_INCREMENTS = [10_000, 25_000, 50_000] as const;
+
+const LISTING_TYPE_OPTIONS: Array<{
+  value: ListingType;
+  label: string;
+  desc: string;
+  icon: typeof Tag;
+}> = [
+  {
+    value: 'fixed',
+    label: 'Harga Tetap (Jelajah)',
+    desc: 'Harga pas dengan Fair Price Engine',
+    icon: Tag,
+  },
+  {
+    value: 'bid_ask',
+    label: 'Bursa Tawar',
+    desc: 'Pasang Ask, terima bid peminat',
+    icon: ArrowRightLeft,
+  },
+  {
+    value: 'auction',
+    label: 'Lelang',
+    desc: 'Lelang berbatas waktu & kelipatan bid',
+    icon: Gavel,
+  },
+];
 
 /**
  * Mengecilkan gambar yang diunggah agar aman disimpan di localStorage demo.
@@ -74,10 +116,16 @@ function resizeImageToDataUrl(file: File): Promise<string> {
   });
 }
 
-export function SellForm({ onPublished }: SellFormProps) {
+export function SellForm({
+  initialListingType = 'fixed',
+  onPublishedFixed,
+  onPublishedRuangTawar,
+}: SellFormProps) {
   const addItem = useLemariStore((s) => s.addItem);
+  const addRuangTawarItem = useLemariStore((s) => s.addRuangTawarItem);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const [listingType, setListingType] = useState<ListingType>(initialListingType);
   const [imageUrl, setImageUrl] = useState<string>(PRESET_PHOTOS[0].url);
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<Category>('atasan');
@@ -86,14 +134,34 @@ export function SellForm({ onPublished }: SellFormProps) {
   const [size, setSize] = useState('M');
   const [condition, setCondition] = useState<ItemCondition>('like_new');
   const [age, setAge] = useState<ItemAge>('under_1y');
+
+  // Fixed price fields
   const [retailPriceInput, setRetailPriceInput] = useState('350000');
   const [askingPriceInput, setAskingPriceInput] = useState('');
+
+  // Ruang Tawar fields
+  const [askPriceInput, setAskPriceInput] = useState('');
+  const [startPriceInput, setStartPriceInput] = useState('50000');
+  const [durationHours, setDurationHours] = useState<number>(24);
+  const [minIncrementInput, setMinIncrementInput] = useState('10000');
+  const [isVintageOrRare, setIsVintageOrRare] = useState(false);
+
   const [story, setStory] = useState('');
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setListingType(initialListingType);
+    setFormError(null);
+  }, [initialListingType]);
+
   const retailPrice = Number(retailPriceInput.replace(/\D/g, '')) || 0;
   const askingPrice = Number(askingPriceInput.replace(/\D/g, '')) || 0;
+  const askPrice = Number(askPriceInput.replace(/\D/g, '')) || 0;
+  const startPrice = Number(startPriceInput.replace(/\D/g, '')) || 0;
+  const minIncrement = Number(minIncrementInput.replace(/\D/g, '')) || 0;
+
+  const isRuangTawar = listingType === 'bid_ask' || listingType === 'auction';
   const ecoPreview = calculateEcoImpact(category);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,53 +196,198 @@ export function SellForm({ onPublished }: SellFormProps) {
       setFormError('Ukuran wajib diisi.');
       return;
     }
-    if (retailPrice <= 0) {
-      setFormError('Estimasi harga beli baru harus lebih besar dari Rp 0.');
-      return;
-    }
-    if (askingPrice <= 0) {
-      setFormError('Harga jual wajib diisi (atau klik Gunakan Harga Rekomendasi).');
-      return;
-    }
     if (!story.trim()) {
       setFormError('Cerita Barang singkat wajib diisi agar pembeli lebih yakin.');
       return;
     }
 
-    const created = addItem({
+    if (listingType === 'fixed') {
+      if (retailPrice <= 0) {
+        setFormError('Estimasi harga beli baru harus lebih besar dari Rp 0.');
+        return;
+      }
+      if (askingPrice <= 0) {
+        setFormError('Harga jual wajib diisi (atau klik Gunakan Harga Rekomendasi).');
+        return;
+      }
+
+      const created = addItem({
+        title: title.trim(),
+        brand: brand.trim(),
+        brandTier,
+        category,
+        size: size.trim(),
+        condition,
+        age,
+        retailPrice,
+        price: askingPrice,
+        story: story.trim(),
+        imageUrl,
+      });
+
+      setTitle('');
+      setBrand('');
+      setAskingPriceInput('');
+      setStory('');
+      onPublishedFixed(created);
+      return;
+    }
+
+    if (!isVintageOrRare) {
+      setFormError(
+        'Centang pernyataan "Barang vintage / langka" untuk memasang barang di Ruang Tawar.'
+      );
+      return;
+    }
+
+    if (listingType === 'bid_ask') {
+      if (askPrice <= 0) {
+        setFormError('Harga Ask harus lebih besar dari Rp 0.');
+        return;
+      }
+
+      const created = addRuangTawarItem({
+        mechanism: 'bid_ask',
+        title: title.trim(),
+        brand: brand.trim(),
+        category,
+        size: size.trim(),
+        condition,
+        story: story.trim(),
+        imageUrl,
+        isVintageOrRare: true,
+        lowestAsk: askPrice,
+      });
+
+      setTitle('');
+      setBrand('');
+      setAskPriceInput('');
+      setIsVintageOrRare(false);
+      setStory('');
+      onPublishedRuangTawar(created);
+      return;
+    }
+
+    // Lelang
+    if (startPrice <= 0) {
+      setFormError('Harga awal lelang harus lebih besar dari Rp 0.');
+      return;
+    }
+    if (minIncrement <= 0) {
+      setFormError('Kelipatan bid minimal harus lebih besar dari Rp 0.');
+      return;
+    }
+
+    const created = addRuangTawarItem({
+      mechanism: 'auction',
       title: title.trim(),
       brand: brand.trim(),
-      brandTier,
       category,
       size: size.trim(),
       condition,
-      age,
-      retailPrice,
-      price: askingPrice,
       story: story.trim(),
       imageUrl,
+      isVintageOrRare: true,
+      startingPrice: startPrice,
+      durationHours,
+      minIncrement,
     });
 
     setTitle('');
     setBrand('');
-    setAskingPriceInput('');
+    setStartPriceInput('50000');
+    setMinIncrementInput('10000');
+    setIsVintageOrRare(false);
     setStory('');
-    onPublished(created);
+    onPublishedRuangTawar(created);
   };
 
   return (
     <section className="space-y-6">
       <div>
-        <Badge variant="brand" icon={<PlusCircle className="w-3.5 h-3.5" />}>
-          Jual Barang
+        <Badge
+          variant={isRuangTawar ? 'terracotta' : 'brand'}
+          icon={
+            isRuangTawar ? (
+              <Gavel className="w-3.5 h-3.5" />
+            ) : (
+              <PlusCircle className="w-3.5 h-3.5" />
+            )
+          }
+        >
+          {isRuangTawar ? 'Ruang Tawar' : 'Jual Barang'}
         </Badge>
         <h1 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-lemari-text">
-          Jual Barang Preloved
+          {listingType === 'fixed'
+            ? 'Jual Barang Preloved'
+            : listingType === 'bid_ask'
+              ? 'Pasang Barang di Bursa Tawar'
+              : 'Buka Lelang Singkat'}
         </h1>
         <p className="mt-1 text-sm text-lemari-muted">
-          Satu halaman ringkas untuk memberi nyawa kedua pada pakaianmu dengan harga yang
-          transparan.
+          {listingType === 'fixed'
+            ? 'Satu halaman ringkas untuk memberi nyawa kedua pada pakaianmu dengan harga yang transparan.'
+            : 'Khusus barang vintage, arsip, atau edisi langka yang nilai pasarnya ditentukan peminat.'}
         </p>
+      </div>
+
+      {/* Listing Type Selector */}
+      <div
+        role="radiogroup"
+        aria-label="Pilih tipe penjualan"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+      >
+        {LISTING_TYPE_OPTIONS.map((opt) => {
+          const Icon = opt.icon;
+          const active = listingType === opt.value;
+          const isRuangOption = opt.value !== 'fixed';
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => {
+                setListingType(opt.value);
+                setFormError(null);
+              }}
+              className={[
+                'text-left rounded-2xl border p-3.5 transition-all cursor-pointer flex items-start gap-3 min-w-0',
+                active
+                  ? isRuangOption
+                    ? 'bg-lemari-walnut text-white border-lemari-walnut shadow-xs'
+                    : 'bg-lemari-primary text-white border-lemari-primary shadow-xs'
+                  : 'bg-lemari-surface text-lemari-text border-lemari-border hover:border-lemari-oak/45 hover:bg-lemari-wood-tint/35',
+              ].join(' ')}
+            >
+              <span
+                className={[
+                  'w-9 h-9 rounded-xl flex items-center justify-center shrink-0',
+                  active
+                    ? 'bg-white/15 text-white'
+                    : isRuangOption
+                      ? 'bg-lemari-wood-tint text-lemari-walnut'
+                      : 'bg-lemari-primary-tint text-lemari-primary',
+                ].join(' ')}
+              >
+                <Icon className="w-4 h-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold leading-snug">
+                  {opt.label}
+                </span>
+                <span
+                  className={[
+                    'block text-xs mt-0.5 leading-snug',
+                    active ? 'text-white/80' : 'text-lemari-muted',
+                  ].join(' ')}
+                >
+                  {opt.desc}
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <form
@@ -197,7 +410,7 @@ export function SellForm({ onPublished }: SellFormProps) {
                 />
               </div>
 
-              <div className="flex-1 space-y-2.5 w-full">
+              <div className="flex-1 space-y-2.5 w-full min-w-0">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -268,7 +481,11 @@ export function SellForm({ onPublished }: SellFormProps) {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Contoh: Kemeja Linen Relaxed Fit Sage"
+                placeholder={
+                  isRuangTawar
+                    ? 'Contoh: Jaket Workwear Vintage 90s Washed Olive'
+                    : 'Contoh: Kemeja Linen Relaxed Fit Sage'
+                }
                 className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text placeholder:text-lemari-muted focus:outline-none focus:border-lemari-primary"
               />
             </div>
@@ -313,30 +530,34 @@ export function SellForm({ onPublished }: SellFormProps) {
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                placeholder="Contoh: Uniqlo, Erigo, Compass"
+                placeholder={
+                  isRuangTawar
+                    ? 'Contoh: Carhartt Vintage, Compass, Porter'
+                    : 'Contoh: Uniqlo, Erigo, Compass'
+                }
                 className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text placeholder:text-lemari-muted focus:outline-none focus:border-lemari-primary"
               />
             </div>
           </div>
 
-          {/* Brand Tier & Ukuran */}
+          {/* Kondisi & Ukuran (always needed) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label
-                htmlFor="sell-brand-tier"
+                htmlFor="sell-condition"
                 className="block text-sm font-medium text-lemari-text"
               >
-                Brand Tier
+                Kondisi Barang
               </label>
               <select
-                id="sell-brand-tier"
-                value={brandTier}
-                onChange={(e) => setBrandTier(e.target.value as BrandTier)}
+                id="sell-condition"
+                value={condition}
+                onChange={(e) => setCondition(e.target.value as ItemCondition)}
                 className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
               >
-                {(Object.keys(BRAND_TIER_LABELS) as BrandTier[]).map((tier) => (
-                  <option key={tier} value={tier}>
-                    {BRAND_TIER_LABELS[tier]}
+                {(Object.keys(CONDITION_LABELS) as ItemCondition[]).map((cond) => (
+                  <option key={cond} value={cond}>
+                    {CONDITION_LABELS[cond]}
                   </option>
                 ))}
               </select>
@@ -377,93 +598,211 @@ export function SellForm({ onPublished }: SellFormProps) {
             </div>
           </div>
 
-          {/* Kondisi & Usia Barang */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="sell-condition"
-                className="block text-sm font-medium text-lemari-text"
-              >
-                Kondisi Barang
-              </label>
-              <select
-                id="sell-condition"
-                value={condition}
-                onChange={(e) => setCondition(e.target.value as ItemCondition)}
-                className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
-              >
-                {(Object.keys(CONDITION_LABELS) as ItemCondition[]).map((cond) => (
-                  <option key={cond} value={cond}>
-                    {CONDITION_LABELS[cond]}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {/* Listing-type Specific Pricing Fields */}
+          {listingType === 'fixed' ? (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-brand-tier"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Brand Tier
+                  </label>
+                  <select
+                    id="sell-brand-tier"
+                    value={brandTier}
+                    onChange={(e) => setBrandTier(e.target.value as BrandTier)}
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
+                  >
+                    {(Object.keys(BRAND_TIER_LABELS) as BrandTier[]).map((tier) => (
+                      <option key={tier} value={tier}>
+                        {BRAND_TIER_LABELS[tier]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="sell-age"
-                className="block text-sm font-medium text-lemari-text"
-              >
-                Usia Barang
-              </label>
-              <select
-                id="sell-age"
-                value={age}
-                onChange={(e) => setAge(e.target.value as ItemAge)}
-                className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
-              >
-                {(Object.keys(AGE_LABELS) as ItemAge[]).map((ageKey) => (
-                  <option key={ageKey} value={ageKey}>
-                    {AGE_LABELS[ageKey]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-age"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Usia Barang
+                  </label>
+                  <select
+                    id="sell-age"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value as ItemAge)}
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
+                  >
+                    {(Object.keys(AGE_LABELS) as ItemAge[]).map((ageKey) => (
+                      <option key={ageKey} value={ageKey}>
+                        {AGE_LABELS[ageKey]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-          {/* Harga Beli Baru & Harga Jual */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-retail-price"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Estimasi Harga Beli Baru (Rp)
+                  </label>
+                  <input
+                    id="sell-retail-price"
+                    type="number"
+                    inputMode="numeric"
+                    min={1000}
+                    step={1000}
+                    value={retailPriceInput}
+                    onChange={(e) => setRetailPriceInput(e.target.value)}
+                    placeholder="350000"
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm font-numeric text-lemari-text focus:outline-none focus:border-lemari-primary"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-asking-price"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Harga Jual Kamu (Rp)
+                  </label>
+                  <input
+                    id="sell-asking-price"
+                    type="number"
+                    inputMode="numeric"
+                    min={1000}
+                    step={1000}
+                    value={askingPriceInput}
+                    onChange={(e) => setAskingPriceInput(e.target.value)}
+                    placeholder="Klik Gunakan Harga Rekomendasi"
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm font-numeric text-lemari-text placeholder:text-lemari-muted focus:outline-none focus:border-lemari-primary"
+                  />
+                </div>
+              </div>
+            </>
+          ) : null}
+
+          {listingType === 'bid_ask' ? (
             <div className="space-y-1.5">
               <label
-                htmlFor="sell-retail-price"
+                htmlFor="sell-ask-price"
                 className="block text-sm font-medium text-lemari-text"
               >
-                Estimasi Harga Beli Baru (Rp)
+                Harga Ask / Harga Jual Instan (Rp)
               </label>
               <input
-                id="sell-retail-price"
+                id="sell-ask-price"
                 type="number"
                 inputMode="numeric"
                 min={1000}
-                step={1000}
-                value={retailPriceInput}
-                onChange={(e) => setRetailPriceInput(e.target.value)}
-                placeholder="350000"
-                className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
+                step={10000}
+                value={askPriceInput}
+                onChange={(e) => setAskPriceInput(e.target.value)}
+                placeholder="Contoh: 1250000"
+                className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm font-numeric text-lemari-text placeholder:text-lemari-muted focus:outline-none focus:border-lemari-primary"
               />
+              <p className="text-xs text-lemari-muted">
+                Pembeli dapat langsung membeli di harga Ask ini atau memasang bid di
+                bawahnya.
+              </p>
             </div>
+          ) : null}
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="sell-asking-price"
-                className="block text-sm font-medium text-lemari-text"
-              >
-                Harga Jual Kamu (Rp)
-              </label>
-              <input
-                id="sell-asking-price"
-                type="number"
-                inputMode="numeric"
-                min={1000}
-                step={1000}
-                value={askingPriceInput}
-                onChange={(e) => setAskingPriceInput(e.target.value)}
-                placeholder="Klik Gunakan Harga Rekomendasi"
-                className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text placeholder:text-lemari-muted focus:outline-none focus:border-lemari-primary"
-              />
+          {listingType === 'auction' ? (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-start-price"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Harga Awal Lelang (Rp)
+                  </label>
+                  <input
+                    id="sell-start-price"
+                    type="number"
+                    inputMode="numeric"
+                    min={1000}
+                    step={5000}
+                    value={startPriceInput}
+                    onChange={(e) => setStartPriceInput(e.target.value)}
+                    placeholder="50000"
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm font-numeric text-lemari-text focus:outline-none focus:border-lemari-primary"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sell-min-increment"
+                    className="block text-sm font-medium text-lemari-text"
+                  >
+                    Kelipatan Bid Minimal (Rp)
+                  </label>
+                  <input
+                    id="sell-min-increment"
+                    type="number"
+                    inputMode="numeric"
+                    min={1000}
+                    step={5000}
+                    value={minIncrementInput}
+                    onChange={(e) => setMinIncrementInput(e.target.value)}
+                    placeholder="10000"
+                    className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm font-numeric text-lemari-text focus:outline-none focus:border-lemari-primary"
+                  />
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {AUCTION_INCREMENTS.map((inc) => (
+                      <button
+                        key={inc}
+                        type="button"
+                        onClick={() => setMinIncrementInput(String(inc))}
+                        className={[
+                          'px-2 py-0.5 rounded-md text-[11px] font-numeric border cursor-pointer',
+                          minIncrement === inc
+                            ? 'bg-lemari-walnut text-white border-lemari-walnut'
+                            : 'bg-lemari-bg border-lemari-border text-lemari-muted hover:text-lemari-text',
+                        ].join(' ')}
+                      >
+                        +{formatRupiah(inc)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="block text-sm font-medium text-lemari-text">
+                  Durasi Lelang
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {AUCTION_DURATIONS.map((hours) => {
+                    const active = durationHours === hours;
+                    return (
+                      <button
+                        key={hours}
+                        type="button"
+                        onClick={() => setDurationHours(hours)}
+                        className={[
+                          'py-2 rounded-xl border text-xs sm:text-sm font-numeric font-medium transition-colors cursor-pointer',
+                          active
+                            ? 'bg-lemari-walnut text-white border-lemari-walnut'
+                            : 'bg-lemari-surface text-lemari-walnut border-lemari-oak/25 hover:bg-lemari-wood-tint/50',
+                        ].join(' ')}
+                      >
+                        {hours} jam
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          </div>
+          ) : null}
 
           {/* Cerita Barang */}
           <div className="space-y-1.5">
@@ -483,29 +822,121 @@ export function SellForm({ onPublished }: SellFormProps) {
             />
           </div>
 
+          {/* Required Vintage/Rare Checkbox for Ruang Tawar */}
+          {isRuangTawar ? (
+            <label className="flex items-start gap-3 rounded-2xl bg-lemari-wood-tint/60 border border-lemari-oak/25 p-3.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isVintageOrRare}
+                onChange={(e) => setIsVintageOrRare(e.target.checked)}
+                className="mt-0.5 w-4 h-4 accent-lemari-walnut rounded cursor-pointer shrink-0"
+              />
+              <span className="text-xs sm:text-sm text-lemari-walnut leading-snug">
+                <strong>Barang vintage / langka</strong> — Saya memastikan barang ini
+                termasuk koleksi vintage, arsip, atau edisi terbatas yang sesuai untuk
+                Ruang Tawar.
+              </span>
+            </label>
+          ) : null}
+
           {formError ? (
             <p className="text-xs font-medium text-lemari-accent bg-lemari-accent-tint border border-lemari-accent/25 rounded-xl px-3.5 py-2.5">
               {formError}
             </p>
           ) : null}
 
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            Tayangkan di Katalog Lemari
+          <Button
+            type="submit"
+            variant={isRuangTawar ? 'accent' : 'primary'}
+            size="lg"
+            fullWidth
+          >
+            {listingType === 'fixed'
+              ? 'Tayangkan di Katalog Lemari'
+              : listingType === 'bid_ask'
+                ? 'Pasang di Bursa Tawar'
+                : 'Mulai Lelang Singkat'}
           </Button>
         </Card>
 
-        {/* Right: Sticky Live Fair Price Widget */}
+        {/* Right: Sticky Live Fair Price Widget (fixed only) OR Ruang Tawar Summary Card */}
         <div className="lg:col-span-5 lg:sticky lg:top-24">
-          <LiveFairPriceWidget
-            retailPrice={retailPrice}
-            askingPrice={askingPrice}
-            brandTier={brandTier}
-            condition={condition}
-            age={age}
-            onUseRecommendedPrice={(recommended) =>
-              setAskingPriceInput(String(recommended))
-            }
-          />
+          {listingType === 'fixed' ? (
+            <LiveFairPriceWidget
+              retailPrice={retailPrice}
+              askingPrice={askingPrice}
+              brandTier={brandTier}
+              condition={condition}
+              age={age}
+              onUseRecommendedPrice={(recommended) =>
+                setAskingPriceInput(String(recommended))
+              }
+            />
+          ) : (
+            <Card
+              padding="md"
+              className="space-y-4 bg-lemari-wood-tint/50 border-lemari-oak/25"
+            >
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl bg-lemari-walnut text-white flex items-center justify-center shrink-0">
+                  {listingType === 'bid_ask' ? (
+                    <ArrowRightLeft className="w-4 h-4" />
+                  ) : (
+                    <Clock className="w-4 h-4" />
+                  )}
+                </span>
+                <div>
+                  <h2 className="font-serif text-lg font-semibold text-lemari-walnut">
+                    {listingType === 'bid_ask'
+                      ? 'Ringkasan Bursa Tawar'
+                      : 'Ringkasan Lelang Singkat'}
+                  </h2>
+                </div>
+              </div>
+
+              {listingType === 'bid_ask' ? (
+                <div className="space-y-2.5 text-xs sm:text-sm text-lemari-text">
+                  <div className="rounded-xl bg-lemari-surface border border-lemari-oak/20 p-3 flex items-center justify-between gap-2">
+                    <span className="text-lemari-muted">Harga Ask Kamu</span>
+                    <span className="font-numeric font-bold text-lemari-walnut">
+                      {askPrice > 0 ? formatRupiah(askPrice) : 'Belum diisi'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-lemari-muted leading-relaxed">
+                    Barang akan tayang di sub-tab <strong>Bursa Tawar</strong> tanpa bid
+                    awal. Pembeli dapat memasang bid atau membeli langsung di harga Ask.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2.5 text-xs sm:text-sm text-lemari-text">
+                  <div className="rounded-xl bg-lemari-surface border border-lemari-oak/20 p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-lemari-muted">Harga Awal</span>
+                      <span className="font-numeric font-bold text-lemari-walnut">
+                        {startPrice > 0 ? formatRupiah(startPrice) : '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-lemari-muted">Durasi Lelang</span>
+                      <span className="font-numeric font-semibold text-lemari-text">
+                        {durationHours} jam
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-lemari-muted">Kelipatan Bid</span>
+                      <span className="font-numeric font-semibold text-lemari-text">
+                        {minIncrement > 0 ? `+${formatRupiah(minIncrement)}` : '-'}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-lemari-muted leading-relaxed">
+                    Penghitung waktu mundur dimulai segera setelah barang ditayangkan dan
+                    tetap akurat meski halaman dimuat ulang.
+                  </p>
+                </div>
+              )}
+            </Card>
+          )}
         </div>
       </form>
     </section>

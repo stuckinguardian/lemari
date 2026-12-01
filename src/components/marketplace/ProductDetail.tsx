@@ -138,10 +138,10 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
             )}
 
             {product.isSold ? (
-              <div className="absolute inset-0 bg-lemari-text/55 flex items-center justify-center">
-                <span className="px-4 py-1.5 rounded-full bg-lemari-surface text-lemari-text text-sm font-semibold uppercase tracking-wide shadow-sm">
+              <div className="absolute inset-0 bg-lemari-walnut/60 flex items-center justify-center">
+                <Badge variant="overlay" size="md" className="uppercase tracking-wide font-semibold px-4 py-1.5 text-sm">
                   Barang Terjual
-                </span>
+                </Badge>
               </div>
             ) : null}
           </div>

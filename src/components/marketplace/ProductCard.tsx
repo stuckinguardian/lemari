@@ -3,7 +3,7 @@ import { Shirt } from 'lucide-react';
 import { FairPriceResult, Product } from '../../types/lemari';
 import { formatRupiah } from '../../utils/format';
 import { FairPriceBadge } from '../fair-price/FairPriceBadge';
-import { Card } from '../ui';
+import { Badge, Card } from '../ui';
 
 interface ProductCardProps {
   product: Product;
@@ -47,10 +47,10 @@ export function ProductCard({ product, evaluation, onSelect }: ProductCardProps)
         )}
 
         {product.isSold ? (
-          <div className="absolute inset-0 bg-lemari-text/55 flex items-center justify-center">
-            <span className="px-3 py-1 rounded-full bg-lemari-surface text-lemari-text text-xs font-semibold tracking-wide uppercase shadow-sm">
+          <div className="absolute inset-0 bg-lemari-walnut/60 flex items-center justify-center">
+            <Badge variant="overlay" size="md" className="uppercase tracking-wide font-semibold">
               Terjual
-            </span>
+            </Badge>
           </div>
         ) : null}
       </div>

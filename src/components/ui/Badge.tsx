@@ -7,7 +7,9 @@ export type BadgeVariant =
   | 'danger'
   | 'terracotta'
   | 'neutral'
-  | 'dark';
+  | 'dark'
+  | 'walnut'
+  | 'overlay';
 
 export type BadgeSize = 'sm' | 'md';
 
@@ -20,13 +22,15 @@ export interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  brand: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/15',
+  brand: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
   fair: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
-  warning: 'bg-[#FEF6E6] text-[#9A5B13] border border-[#F3D79B]',
-  danger: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/30',
-  terracotta: 'bg-lemari-accent-tint text-lemari-accent border border-lemari-accent/25',
-  neutral: 'bg-[#F3F2EE] text-lemari-muted border border-lemari-border',
+  warning: 'bg-[#FEF6E6] text-[#8A4F0F] border border-[#E5C17B]',
+  danger: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/35',
+  terracotta: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/35',
+  neutral: 'bg-[#F3F2EE] text-[#4B5563] border border-lemari-border',
   dark: 'bg-lemari-primary text-white border border-transparent',
+  walnut: 'bg-lemari-walnut text-white border border-transparent',
+  overlay: 'bg-lemari-walnut text-white border border-white/20 shadow-xs',
 };
 
 const SIZE_CLASSES: Record<BadgeSize, string> = {
