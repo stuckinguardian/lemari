@@ -473,7 +473,14 @@ export const useLemariStore = create<LemariState>()(
         communityBaseline: state.communityBaseline,
       }),
       onRehydrateStorage: () => (state) => {
-        state?.reseedExpiredDemoAuctions();
+        if (!state) return;
+        state.reseedExpiredDemoAuctions();
+        if (
+          state.currentUser.id === MOCK_CURRENT_USER.id &&
+          state.currentUser.name !== MOCK_CURRENT_USER.name
+        ) {
+          useLemariStore.setState({ currentUser: MOCK_CURRENT_USER });
+        }
       },
     }
   )
