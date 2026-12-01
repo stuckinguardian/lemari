@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lemari-bg: #FAF9F6;
+  --color-lemari-surface: #FFFFFF;
+  --color-lemari-border: #E5E5E0;
+  --color-lemari-primary: #2D4F3E;
+  --color-lemari-primary-dark: #223D30;
+  --color-lemari-primary-tint: #E8F0EB;
+  --color-lemari-accent: #C86D51;
+  --color-lemari-accent-tint: #FBF0EC;
+  --color-lemari-walnut: #5C4033;
+  --color-lemari-oak: #8B5E3C;
+  --color-lemari-wood-tint: #F1E7DC;
+  --color-lemari-text: #1F2421;
+  --color-lemari-muted: #6B7280;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-lemari-bg);
+    color: var(--color-lemari-text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-lemari-bg);
+    color: var(--color-lemari-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-numeric {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
