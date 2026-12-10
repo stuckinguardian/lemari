@@ -1,0 +1,2421 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lemari — Overhaul Visual Identity (Directions 4, 5 &amp; 6)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Chivo+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      background: #141312;
+      color: #141312;
+    }
+
+    h1, h2, h3, h4, p {
+      text-wrap: pretty;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       META DEMO SWITCHER BAR (Top Sticky)
+       ========================================================================== */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: #111214;
+      color: #F3F1EC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      font-family: "Space Grotesk", -apple-system, sans-serif;
+    }
+
+    .demo-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #B9B6AE;
+      flex-wrap: wrap;
+    }
+
+    .demo-badge {
+      background: #DF3618;
+      color: #FFFDF9;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .demo-batch1-link {
+      color: #9DA7B8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 11.5px;
+    }
+
+    .demo-batch1-link:hover {
+      color: #FFFFFF;
+    }
+
+    .demo-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .demo-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #D7D5CE;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .demo-tab:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
+    }
+
+    .demo-tab.active {
+      background: #FFFFFF;
+      color: #111214;
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       MODE 0: SIDE-BY-SIDE COMPARISON CANVAS (4 vs 5 vs 6)
+       ========================================================================== */
+    .compare-wrap {
+      min-height: calc(100vh - 54px);
+      background: #1B1C1F;
+      color: #F4F2ED;
+      padding: 28px 16px 84px;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .compare-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .compare-intro {
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    .compare-intro h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .compare-intro p {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #B7B5AE;
+    }
+
+    .compare-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1060px) {
+      .compare-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .compare-card-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .sw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 0.65);
+      color: #141414;
+    }
+
+    .sw-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       DIRECTION 4: GARMENT SPEC & CARE-LABEL ARCHIVE
+       Fonts: Space Grotesk + IBM Plex Mono
+       Palette: #ECEEF1 Tyvek, #FFFFFF Label, #121417 Carbon Ink, #1A4BFF QC Cobalt, #D9381E Iron Red
+       ========================================================================== */
+    .dir4 {
+      --bg: #ECEEF1;
+      --surface: #FFFFFF;
+      --stub: #E2E5EA;
+      --ink: #121417;
+      --muted: #555B66;
+      --cobalt: #1A4BFF;
+      --cobalt-dark: #0B2E99;
+      --cobalt-tint: #E7EDFF;
+      --red: #D9381E;
+      --red-tint: #FCEAE6;
+      --rule: #121417;
+      --rule-soft: #C5CAD3;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .dir4 .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .d4-topbar {
+      background: var(--ink);
+      color: #ECEEF1;
+      font-size: 11px;
+      padding: 7px 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .d4-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .d4-nav {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .d4-nav-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 62px;
+    }
+
+    .d4-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1.5px solid var(--ink);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .d4-nav-tabs {
+      display: none;
+      align-items: stretch;
+    }
+
+    @media (min-width: 760px) {
+      .d4-nav-tabs {
+        display: flex;
+      }
+    }
+
+    .d4-nav-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--rule-soft);
+      padding: 0 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .d4-nav-tab.active {
+      background: var(--cobalt-tint);
+      color: var(--cobalt);
+      box-shadow: inset 0 -3px 0 var(--cobalt);
+    }
+
+    .d4-sell-btn {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: center;
+    }
+
+    .d4-sell-btn:hover {
+      background: var(--cobalt-dark);
+    }
+
+    /* Care-Label Hero */
+    .d4-hero {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 920px) {
+      .d4-hero {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .d4-hero-left {
+      padding: 28px 24px;
+      border-bottom: 1.5px dashed var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (min-width: 920px) {
+      .d4-hero-left {
+        padding: 36px 36px;
+        border-bottom: none;
+        border-right: 1.5px dashed var(--ink);
+      }
+    }
+
+    .d4-spec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .d4-grommet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .d4-h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .d4-care-icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
+      width: fit-content;
+    }
+
+    .d4-hero-right {
+      padding: 24px;
+      background: #F8F9FB;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Woven Collar Tape Eco Strip */
+    .d4-necktape {
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-top: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      border-left: 1.5px solid var(--ink);
+      border-right: 1.5px solid var(--ink);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Die-Cut Perforated Hangtag Product Card */
+    .d4-tag-card {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    /* Angled hangtag corner triangles */
+    .d4-tag-card::before,
+    .d4-tag-card::after {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      width: 14px;
+      height: 14px;
+      background: var(--bg);
+      z-index: 2;
+    }
+
+    .d4-tag-card::before {
+      left: -1.5px;
+      border-right: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      background: linear-gradient(135deg, var(--bg) 48%, var(--ink) 49%, var(--ink) 56%, transparent 57%);
+      border: none;
+    }
+
+    .d4-tag-card::after {
+      right: -1.5px;
+      background: linear-gradient(225deg, var(--bg) 48%, var(--ink) 49%, var(--ink) 56%, transparent 57%);
+    }
+
+    .d4-tag-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 0 rgba(18, 20, 23, 0.08);
+    }
+
+    .d4-tag-head {
+      padding: 8px 12px 7px;
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .d4-tag-photo {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #E4E7EC;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .d4-tag-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .d4-tag-body {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .d4-tag-stub {
+      position: relative;
+      border-top: 1.5px dashed var(--ink);
+      background: #F6F7F9;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Side punch notches on perforation line */
+    .d4-tag-stub::before,
+    .d4-tag-stub::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+    }
+
+    .d4-tag-stub::before { left: -6px; }
+    .d4-tag-stub::after { right: -6px; }
+
+    .d4-qc-chip {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border: 1px solid currentColor;
+    }
+
+    .d4-qc-fair { background: var(--cobalt-tint); color: var(--cobalt); }
+    .d4-qc-steal { background: var(--cobalt-dark); color: #FFFFFF; border-color: var(--cobalt-dark); }
+    .d4-qc-hot { background: var(--red-tint); color: var(--red); }
+
+    /* ==========================================================================
+       DIRECTION 5: KERTAS MINYAK & STEMPEL NOTA
+       Fonts: Bricolage Grotesque + Chivo Mono
+       Palette: #E6D7C3 Kraft Oil-Paper, #FFFDF9 Nota Sheet, #191512 Soy Black, #0D5C75 Stempel Teal, #DF3618 Cabai Red
+       ========================================================================== */
+    .dir5 {
+      --bg: #E6D7C3;
+      --nota: #FFFDF9;
+      --nota-tint: #F7F0E4;
+      --ink: #191512;
+      --muted: #5C5044;
+      --teal: #0D5C75;
+      --teal-tint: #E1F0F4;
+      --chili: #DF3618;
+      --chili-tint: #FDE7E2;
+      --turmeric: #F2B830;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(25, 21, 18, 0.075) 1px, transparent 0);
+      background-size: 12px 12px;
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", sans-serif;
+    }
+
+    .dir5 .mono {
+      font-family: "Chivo Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .d5-nav {
+      background: var(--nota);
+      border-bottom: 2px solid var(--ink);
+      padding: 12px 0;
+    }
+
+    .d5-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .d5-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .d5-brand-box {
+      background: var(--chili);
+      color: var(--nota);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .d5-brand-name {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .d5-btn {
+      background: var(--turmeric);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+
+    .d5-btn:hover {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .d5-btn-nota {
+      background: var(--nota);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Zine / Kertas Minyak Hero */
+    .d5-hero {
+      margin-top: 24px;
+      background: var(--nota);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .d5-hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 34px 36px;
+      }
+    }
+
+    .d5-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 2px solid currentColor;
+      outline: 1px solid currentColor;
+      outline-offset: -4px;
+      font-family: "Chivo Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      width: fit-content;
+    }
+
+    .d5-stamp-teal {
+      color: var(--teal);
+      background: rgba(225, 240, 244, 0.92);
+    }
+
+    .d5-stamp-steal {
+      color: var(--ink);
+      background: var(--turmeric);
+      transform: rotate(1.5deg);
+    }
+
+    .d5-stamp-chili {
+      color: var(--chili);
+      background: rgba(253, 231, 226, 0.95);
+      transform: rotate(-1.5deg);
+    }
+
+    .d5-h1 {
+      font-size: clamp(30px, 4.3vw, 50px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .d5-highlight {
+      background: var(--turmeric);
+      padding: 0 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Nota Kontan Receipt Card */
+    .d5-nota-card {
+      background: var(--nota);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .d5-nota-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .d5-nota-top {
+      background: var(--teal-tint);
+      color: var(--teal);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .d5-nota-photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-bottom: 1.5px solid var(--ink);
+      background: #EAE0D0;
+    }
+
+    .d5-nota-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .d5-nota-stamp-float {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+    }
+
+    .d5-nota-lines {
+      padding: 10px 12px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 21px,
+        rgba(13, 92, 117, 0.14) 22px
+      );
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .d5-nota-total {
+      border-top: 2px double var(--ink);
+      padding: 9px 12px;
+      background: var(--nota-tint);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       DIRECTION 6: THE OPEN WOODEN LEMARI (WARDROBE-AS-INTERFACE)
+       Fonts: Young Serif + Work Sans
+       Palette: #2A1B12 Polished Jati, #F3F1EC Cotton Chamber, #1E3A5F Nila Indigo, #B6842D Brushed Brass, #B83227 Cinnabar
+       ========================================================================== */
+    .dir6 {
+      --jati: #2A1B12;
+      --jati-mid: #432C1E;
+      --cotton: #F3F1EC;
+      --cotton-card: #FFFFFF;
+      --cotton-warm: #E9E4DA;
+      --ink: #1E1713;
+      --muted: #665B52;
+      --nila: #1E3A5F;
+      --nila-dark: #142842;
+      --nila-tint: #E4ECF5;
+      --brass: #B6842D;
+      --brass-light: #D9AE5F;
+      --lacquer: #B83227;
+      --lacquer-tint: #F9E6E4;
+      background: var(--jati);
+      color: var(--ink);
+      font-family: "Work Sans", sans-serif;
+      padding: 0 0 32px;
+    }
+
+    @media (min-width: 960px) {
+      .dir6 {
+        padding: 0 18px 28px;
+      }
+    }
+
+    .dir6 .serif {
+      font-family: "Young Serif", Georgia, serif;
+      font-weight: 400;
+    }
+
+    .dir6 .tabular {
+      font-family: "Work Sans", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Overhanging Top Jati Cornice */
+    .d6-cornice {
+      background: linear-gradient(180deg, #22150E 0%, #312016 100%);
+      color: #F3F1EC;
+      border-bottom: 3px solid var(--brass);
+      padding: 14px 20px;
+    }
+
+    .d6-cornice-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .d6-knob {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F2D28B, #9A6B1B);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      display: inline-block;
+    }
+
+    /* Inner Cotton Wardrobe Chamber framed inside Jati stiles */
+    .d6-chamber {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--cotton);
+      border-left: 4px solid var(--jati-mid);
+      border-right: 4px solid var(--jati-mid);
+      border-bottom: 6px solid var(--jati-mid);
+      box-shadow: inset 0 6px 18px rgba(42, 27, 18, 0.08);
+      padding: 28px 18px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .d6-chamber {
+        padding: 36px 36px 64px;
+      }
+    }
+
+    /* Cedar Pull-Out Drawer Component */
+    .d6-drawer {
+      background: var(--cotton-warm);
+      border: 1px solid rgba(67, 44, 30, 0.24);
+      border-top: 3px solid var(--jati-mid);
+      border-radius: 4px;
+      padding: 16px 20px;
+      position: relative;
+    }
+
+    .d6-brass-handle {
+      width: 54px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8F6419, #DFB668, #8F6419);
+      margin: 0 auto 10px;
+      box-shadow: 0 2px 3px rgba(42, 27, 18, 0.22);
+    }
+
+    /* Continuous Horizontal Brass Hanging Rod */
+    .d6-rail-wrap {
+      position: relative;
+      margin-top: 26px;
+      padding-top: 26px;
+    }
+
+    .d6-brass-rod {
+      position: relative;
+      height: 6px;
+      background: linear-gradient(180deg, #E5BE73 0%, #A67622 65%, #7A5413 100%);
+      border-radius: 3px;
+      box-shadow: 0 4px 8px rgba(42, 27, 18, 0.16);
+    }
+
+    .d6-brass-rod::before,
+    .d6-brass-rod::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      width: 10px;
+      height: 14px;
+      background: var(--jati);
+      border: 1px solid var(--brass);
+      border-radius: 2px;
+    }
+
+    .d6-brass-rod::before { left: 0; }
+    .d6-brass-rod::after { right: 0; }
+
+    /* Garment Cards Suspended from Brass Rod by Hanger Hook */
+    .d6-rack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 16px;
+      margin-top: -3px;
+    }
+
+    @media (min-width: 860px) {
+      .d6-rack-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 24px;
+      }
+      .d6-rack-grid.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px 18px;
+      }
+    }
+
+    .d6-hanging-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 220ms ease;
+    }
+
+    .d6-hanging-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .d6-hanger-svg {
+      width: 68px;
+      height: 26px;
+      color: var(--brass);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .d6-garment-card {
+      width: 100%;
+      background: var(--cotton-card);
+      border: 1px solid rgba(42, 27, 18, 0.2);
+      border-top: 2.5px solid var(--jati-mid);
+      border-radius: 6px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(42, 27, 18, 0.06);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .d6-photo-box {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--cotton-warm);
+    }
+
+    .d6-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Stitched Woven Collar Size Label at Top Center of Photo */
+    .d6-collar-size {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E1713;
+      color: #F3F1EC;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px 4px;
+      border-radius: 0 0 4px 4px;
+      border: 1px dashed rgba(217, 174, 95, 0.7);
+      border-top: none;
+    }
+
+    /* ==========================================================================
+       SHARED SUB-CONTROLS & FLOATING TWEAKS PANEL
+       ========================================================================== */
+    .section-switch {
+      display: inline-flex;
+      border: 1.5px solid currentColor;
+      overflow: hidden;
+    }
+
+    .tweaks-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      background: #111214;
+      color: #F3F1EC;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tweaks-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 64px;
+      width: 296px;
+      background: rgba(17, 18, 20, 0.97);
+      backdrop-filter: blur(14px);
+      color: #F3F1EC;
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 950;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12.5px;
+    }
+
+    .tweaks-panel[hidden] {
+      display: none;
+    }
+
+    .tweaks-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tweak-row {
+      margin-bottom: 12px;
+    }
+
+    .tweak-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .tweak-label {
+      display: flex;
+      justify-content: space-between;
+      color: #C7C4BC;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .tweak-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F3F1EC;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Switcher Bar -->
+  <div class="demo-bar" role="region" aria-label="Pemilih Eksplorasi Identitas">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-left">
+        <span class="demo-badge">Overhaul Batch 2</span>
+        <span>Tekan tombol <strong>0, 4, 5, 6</strong> untuk ganti dunia visual:</span>
+        <a class="demo-batch1-link" href="./design-directions-demo.html">Lihat Batch 1 (Opsi 1–3) ↗</a>
+      </div>
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab active" data-mode="compare">0 · Bandingkan 4, 5 &amp; 6</button>
+        <button type="button" class="demo-tab" data-mode="dir4">4 · Care-Label &amp; Hangtag</button>
+        <button type="button" class="demo-tab" data-mode="dir5">5 · Kertas Minyak &amp; Nota</button>
+        <button type="button" class="demo-tab" data-mode="dir6">6 · Open Wooden Lemari</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Root -->
+  <div id="app-root"></div>
+
+  <!-- Floating Tweaks Button & Panel -->
+  <button type="button" class="tweaks-fab" id="tweaks-toggle" aria-expanded="false">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+      <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+      <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+      <line x1="17" y1="16" x2="23" y2="16"></line>
+    </svg>
+    <span>Tweaks</span>
+  </button>
+
+  <div class="tweaks-panel" id="tweaks-panel" hidden>
+    <div class="tweaks-head">
+      <span>Tweaks</span>
+      <button type="button" id="tweaks-close" style="background:none;border:none;color:#C7C4BC;cursor:pointer;font-size:15px;">✕</button>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-mode"><span>Visual Identity (4–6)</span></label>
+      <select id="tw-mode" class="tweak-select">
+        <option value="compare">0 · Bandingkan 4, 5 &amp; 6</option>
+        <option value="dir4">4 · Garment Spec &amp; Care-Label</option>
+        <option value="dir5">5 · Kertas Minyak &amp; Stempel Nota</option>
+        <option value="dir6">6 · The Open Wooden Lemari</option>
+      </select>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-meter"><span>Simulasi Sampel Price Meter</span></label>
+      <select id="tw-meter" class="tweak-select">
+        <option value="0">Zara Linen Shirt · Harga Wajar (101%)</option>
+        <option value="1">Erigo Jacket · Steal Deal (75%)</option>
+        <option value="6">Carhartt Shirt · Harga Gorengan (142%)</option>
+      </select>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" style="align-items:center;cursor:pointer;">
+        <span>Tampilkan Cerita &amp; Rumus di Card</span>
+        <input id="tw-story" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-cols"><span>Kolom Katalog Desktop</span></label>
+      <select id="tw-cols" class="tweak-select">
+        <option value="cols-3">3 Kolom (Fokus Detail)</option>
+        <option value="cols-4">4 Kolom (Katalog Padat)</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    // Official Lemari Wardrobe SVG Mark
+    function lemariLogoSvg(size = 20) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 4.5h17" />
+          <rect x="5" y="4.5" width="14" height="15" rx="1" />
+          <line x1="12" y1="4.5" x2="12" y2="19.5" />
+          <path d="M6.75 17V9a1.5 1.5 0 0 1 3 0v8" />
+          <path d="M14.25 17V9a1.5 1.5 0 0 1 3 0v8" />
+          <circle cx="10.75" cy="12.5" r="0.45" />
+          <circle cx="13.25" cy="12.5" r="0.45" />
+          <line x1="6.75" y1="19.5" x2="6.75" y2="21.5" />
+          <line x1="17.25" y1="19.5" x2="17.25" y2="21.5" />
+        </svg>
+      `;
+    }
+
+    // Wash-care SVG icons for Direction 4
+    function careIconsSvg(isOverheated = false) {
+      const ironDots = isOverheated
+        ? `<circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="13" cy="15" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1" fill="currentColor"/><line x1="4" y1="4" x2="20" y2="20" stroke="#D9381E" stroke-width="2"/>`
+        : `<circle cx="12.5" cy="15" r="1.1" fill="currentColor"/>`;
+      return `
+        <span style="display:inline-flex;align-items:center;gap:8px;" aria-hidden="true">
+          <!-- Wash Tub 30C -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 8l2 12h14l2-12"/>
+            <path d="M4 11c2.5 1.5 5-1.5 8 0s5.5-1.5 8 0"/>
+          </svg>
+          <!-- Iron Temperature -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M8 7h8l4 11H4c0-4 3-7 8-7h6"/>
+            ${ironDots}
+          </svg>
+        </span>
+      `;
+    }
+
+    // Brass Coat Hanger SVG for Direction 6
+    function brassHangerSvg() {
+      return `
+        <svg class="d6-hanger-svg" viewBox="0 0 80 30" fill="none" aria-hidden="true">
+          <path d="M40 12 C40 8, 46 8, 46 4.5 C46 1.8, 43.2 0.8, 40.5 1.5 C38.5 2, 37.8 3.6, 38 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M4 29 L40 12 L76 29" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    // Real Lemari Products + Exact Fair Price Math
+    const PRODUCTS = [
+      {
+        id: 'prod-02',
+        lot: '02',
+        title: 'Linen Blend Relaxed Shirt Sage',
+        brand: 'Zara',
+        category: 'atasan',
+        size: 'M',
+        condCode: 'BNWT ×0.70',
+        ageCode: '<1TH ×1.00',
+        tierCode: 'FAST ×0.80',
+        price: 'Rp 340.000',
+        retail: 'Rp 599.000',
+        suggested: 'Rp 335.440',
+        range: 'Rp 285.124 – Rp 385.756',
+        markerPct: 43,
+        status: 'fair',
+        label4: 'QC VERIFIED · ±15%',
+        label5: 'LULUS · BEBAS MINYAK',
+        label6: 'Harga Wajar Verified',
+        seller: 'Raka · Bandung (★ 4.8)',
+        story: 'Beli impulsif waktu diskon akhir bulan, tag harga masih nempel rapi.',
+        image: './images/prod-02.jpg'
+      },
+      {
+        id: 'prod-03',
+        lot: '03',
+        title: 'Coach Jacket Windbreaker Navy',
+        brand: 'Erigo',
+        category: 'outerwear',
+        size: 'L',
+        condCode: 'BAIK ×0.40',
+        ageCode: '1-2TH ×0.90',
+        tierCode: 'LOKAL ×1.00',
+        price: 'Rp 95.000',
+        retail: 'Rp 350.000',
+        suggested: 'Rp 126.000',
+        range: 'Rp 107.100 – Rp 144.900',
+        markerPct: 16,
+        status: 'steal',
+        label4: 'STEAL · -25% BELOW',
+        label5: 'REZEKI · STEAL DEAL!',
+        label6: 'Steal Deal / Ramah',
+        seller: 'Bagas · Bandung (★ 4.9)',
+        story: 'Teman setia motoran sore di Bandung. Dilepas ramah biar cepat kepakai.',
+        image: './images/prod-03.webp'
+      },
+      {
+        id: 'prod-06',
+        lot: '06',
+        title: 'Gazelle Low Black White',
+        brand: 'Compass',
+        category: 'sepatu',
+        size: '42',
+        condCode: 'LIKE-NEW ×0.55',
+        ageCode: '<1TH ×1.00',
+        tierCode: 'LOKAL ×1.00',
+        price: 'Rp 235.000',
+        retail: 'Rp 408.000',
+        suggested: 'Rp 224.400',
+        range: 'Rp 190.740 – Rp 258.060',
+        markerPct: 47,
+        status: 'fair',
+        label4: 'QC VERIFIED · ±15%',
+        label5: 'LULUS · BEBAS MINYAK',
+        label6: 'Harga Wajar Verified',
+        seller: 'Kevin · Tangerang (★ 4.9)',
+        story: 'Baru dipakai tiga kali ke pameran seni, sol bersih dan boks lengkap.',
+        image: './images/prod-06.jpg'
+      },
+      {
+        id: 'prod-10',
+        lot: '10',
+        title: 'Oversized Corduroy Shacket Terracotta',
+        brand: 'Cottonink',
+        category: 'outerwear',
+        size: 'M',
+        condCode: 'BAIK ×0.40',
+        ageCode: '1-2TH ×0.90',
+        tierCode: 'LOKAL ×1.00',
+        price: 'Rp 195.000',
+        retail: 'Rp 529.000',
+        suggested: 'Rp 190.440',
+        range: 'Rp 161.874 – Rp 219.006',
+        markerPct: 44,
+        status: 'fair',
+        label4: 'QC VERIFIED · ±15%',
+        label5: 'LULUS · BEBAS MINYAK',
+        label6: 'Harga Wajar Verified',
+        seller: 'Maya · Depok (★ 4.8)',
+        story: 'Outer andalan ruangan AC dingin. Tekstur corduroy lembut & kancing utuh.',
+        image: './images/prod-10.jpg'
+      },
+      {
+        id: 'prod-05',
+        lot: '05',
+        title: '511 Slim Fit Denim Indigo',
+        brand: "Levi's",
+        category: 'bawahan',
+        size: '31',
+        condCode: 'LIKE-NEW ×0.55',
+        ageCode: '1-2TH ×0.90',
+        tierCode: 'PREM ×1.15',
+        price: 'Rp 435.000',
+        retail: 'Rp 799.000',
+        suggested: 'Rp 454.831',
+        range: 'Rp 386.606 – Rp 523.055',
+        markerPct: 38,
+        status: 'fair',
+        label4: 'QC VERIFIED · ±15%',
+        label5: 'LULUS · BEBAS MINYAK',
+        label6: 'Harga Wajar Verified',
+        seller: 'Fajar · Surabaya (★ 5.0)',
+        story: 'Baru dicuci dua kali metode rendam dingin supaya warnanya tetap pekat.',
+        image: './images/prod-05.webp'
+      },
+      {
+        id: 'prod-07',
+        lot: '07',
+        title: 'Story Kitadake Running Cream',
+        brand: 'Kanky',
+        category: 'sepatu',
+        size: '41',
+        condCode: 'BNWT ×0.70',
+        ageCode: '<1TH ×1.00',
+        tierCode: 'LOKAL ×1.00',
+        price: 'Rp 245.000',
+        retail: 'Rp 338.000',
+        suggested: 'Rp 236.600',
+        range: 'Rp 201.110 – Rp 272.090',
+        markerPct: 46,
+        status: 'fair',
+        label4: 'QC VERIFIED · ±15%',
+        label5: 'LULUS · BEBAS MINYAK',
+        label6: 'Harga Wajar Verified',
+        seller: 'Tari · Bekasi (★ 4.8)',
+        story: 'Salah pilih ukuran waktu war rilis online, tag masih terpasang rapi.',
+        image: './images/prod-07.jpg'
+      },
+      {
+        id: 'prod-11',
+        lot: '11',
+        title: 'Heavyweight Work Shirt Khaki',
+        brand: 'Carhartt Vintage',
+        category: 'atasan',
+        size: 'L',
+        condCode: 'BAIK ×0.40',
+        ageCode: '>2TH ×0.80',
+        tierCode: 'PREM ×1.15',
+        price: 'Rp 445.000',
+        retail: 'Rp 850.000',
+        suggested: 'Rp 312.800',
+        range: 'Rp 265.880 – Rp 359.720',
+        markerPct: 88,
+        status: 'gorengan',
+        label4: 'OVERHEATED · +42%',
+        label5: 'AWAS DIGORENG! +42%',
+        label6: 'Indikasi Gorengan (+42%)',
+        seller: 'Gilang · Jakarta Barat (★ 4.6)',
+        story: 'Kemeja kerja kanvas tebal warna khaki dengan karakter fading halus.',
+        image: './images/prod-11.webp'
+      },
+      {
+        id: 'prod-12',
+        lot: '12',
+        title: 'Corduroy Mini Sling Bag Hitam',
+        brand: 'Roughneck 1991',
+        category: 'tas',
+        size: 'One Size',
+        condCode: 'CUKUP ×0.25',
+        ageCode: '>2TH ×0.80',
+        tierCode: 'LOKAL ×1.00',
+        price: 'Rp 125.000',
+        retail: 'Rp 280.000',
+        suggested: 'Rp 56.000',
+        range: 'Rp 47.600 – Rp 64.400',
+        markerPct: 95,
+        status: 'gorengan',
+        label4: 'OVERHEATED · +123%',
+        label5: 'AWAS DIGORENG! +123%',
+        label6: 'Indikasi Gorengan',
+        seller: 'Aldi · Semarang (★ 4.5)',
+        story: 'Tas selempang ringkas buat konser, ritsleting YKK masih lancar.',
+        image: './images/prod-12.jpg'
+      }
+    ];
+
+    const RUANG_TAWAR = [
+      {
+        id: 'rt-01',
+        type: 'bid_ask',
+        lot: 'RT-01',
+        title: 'Detroit Jacket J97 Moss Green (1999)',
+        brand: 'Carhartt Vintage · Ukuran L',
+        ask: 'Rp 2.450.000',
+        bid: 'Rp 2.150.000',
+        seller: 'Bima Sakti · Jakarta Selatan (★ 5.0)',
+        image: './images/rt-01.webp'
+      },
+      {
+        id: 'rt-04',
+        type: 'auction',
+        lot: 'RT-04',
+        title: 'Kebaya Panjang Tenun Tangan Edisi Terbatas',
+        brand: 'Sejauh Mata Memandang · Ukuran M',
+        currentBid: 'Rp 320.000',
+        nextBid: 'Rp 330.000',
+        seller: 'Kirana Ayu · Yogyakarta (★ 5.0)',
+        image: './images/rt-04.jpg'
+      }
+    ];
+
+    const state = {
+      mode: 'compare',
+      meterIdx: 0,
+      showStory: true,
+      cols: 'cols-3',
+      category: 'all',
+      fairOnly: false,
+      drawerOpen: true,
+      countdownSec: 6 * 3600 + 42 * 60 + 19
+    };
+
+    function formatCountdown(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter((p) => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.fairOnly && p.status === 'gorengan') return false;
+        return true;
+      });
+    }
+
+    /* ========================================================================
+       MODE 0: SIDE-BY-SIDE COMPARISON OF DIRECTIONS 4, 5, AND 6
+       ======================================================================== */
+    function renderCompare() {
+      const p = PRODUCTS[state.meterIdx];
+      return `
+        <div class="compare-wrap">
+          <div class="compare-inner">
+            <div class="compare-intro">
+              <h1>Overhaul Visual Identity: Opsi 4, 5 &amp; 6</h1>
+              <p>
+                Ketiga arah ini sengaja meninggalkan formula <em>"cream + sage green + Playfair Display + pill card"</em>. Masing-masing mengakar langsung pada konsep produk Lemari (<strong>label spesifikasi pakaian</strong>, <strong>kertas minyak #antigorenggoreng &amp; nota pasar</strong>, atau <strong>arsitektur lemari kayu jati &amp; rel kuningan</strong>) sambil menjaga kepercayaan transaksi antar-pengguna.
+              </p>
+            </div>
+
+            <div class="compare-cols">
+              <!-- ==================== COLUMN 4 ==================== -->
+              <article class="compare-card-col dir4" style="border:2px solid #121417;">
+                <div>
+                  <div style="padding:18px 18px 14px;background:#FFFFFF;border-bottom:1.5px solid #121417;">
+                    <div class="mono" style="font-size:10.5px;font-weight:700;color:#1A4BFF;letter-spacing:0.08em;">DIRECTION 04 · INFORMATION ARCHITECTURE</div>
+                    <h2 style="font-size:23px;font-weight:700;margin-top:4px;letter-spacing:-0.02em;">Garment Spec &amp; Care-Label</h2>
+                    <p style="font-size:12.5px;color:#555B66;margin-top:5px;line-height:1.5;">
+                      Fonts: <strong>Space Grotesk + IBM Plex Mono</strong>. Setiap barang adalah hangtag QC dengan garis sobek perforasi &amp; rumus depresiasi terbuka.
+                    </p>
+                    <div class="swatch-row">
+                      <span class="sw-pill"><span class="sw-dot" style="background:#ECEEF1"></span>#ECEEF1 Tyvek</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#121417"></span>#121417 Ink</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#1A4BFF"></span>#1A4BFF QC Blue</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#D9381E"></span>#D9381E Iron Red</span>
+                    </div>
+                  </div>
+
+                  <div style="padding:18px;display:flex;flex-direction:column;gap:16px;">
+                    <!-- Mini Price Meter 4 -->
+                    <div style="background:#FFFFFF;border:1.5px solid #121417;padding:12px;">
+                      <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;">
+                        <span>THERMAL PRICE GAUGE</span>
+                        <span style="color:${p.status === 'gorengan' ? '#D9381E' : '#1A4BFF'};">${p.label4}</span>
+                      </div>
+                      <div style="position:relative;height:14px;background:#E2E5EA;border:1px solid #121417;margin:10px 0 6px;display:flex;">
+                        <div style="width:25%;background:#0B2E99;"></div>
+                        <div style="width:35%;background:#1A4BFF;"></div>
+                        <div style="width:20%;background:#E09F24;"></div>
+                        <div style="width:20%;background:#D9381E;"></div>
+                        <span style="position:absolute;left:${p.markerPct}%;top:-4px;bottom:-4px;width:4px;background:#121417;border:1px solid #FFF;"></span>
+                      </div>
+                      <div class="mono" style="font-size:10px;color:#555B66;">RITEL ${p.retail} → WAJAR ${p.suggested}</div>
+                    </div>
+
+                    <!-- Mini Card 4 -->
+                    <div class="d4-tag-card">
+                      <div>
+                        <div class="d4-tag-head mono">
+                          <span style="display:inline-flex;align-items:center;gap:6px;"><span class="d4-grommet" style="width:10px;height:10px;"></span>LOT #${p.lot}</span>
+                          <span>SIZE [${p.size}]</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:96px 1fr;">
+                          <div style="aspect-ratio:3/4;overflow:hidden;border-right:1px solid #121417;">
+                            <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" />
+                          </div>
+                          <div style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;">
+                            <div>
+                              <div class="mono" style="font-size:10px;color:#555B66;">${p.brand.toUpperCase()} · ${p.condCode}</div>
+                              <div style="font-size:14.5px;font-weight:700;margin-top:3px;line-height:1.25;">${p.title}</div>
+                            </div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;color:#555B66;">
+                              <span style="font-size:11px;">${p.seller.split(' (')[0]}</span>
+                              ${careIconsSvg(p.status === 'gorengan')}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d4-tag-stub mono">
+                        <strong style="font-size:15px;">${p.price}</strong>
+                        <span class="d4-qc-chip ${p.status === 'steal' ? 'd4-qc-steal' : p.status === 'gorengan' ? 'd4-qc-hot' : 'd4-qc-fair'}">${p.label4}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" data-open="dir4" style="width:100%;padding:13px;background:#1A4BFF;color:#FFF;border:none;border-top:1.5px solid #121417;font-weight:700;font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;">
+                  Buka Halaman Penuh Opsi 4 →
+                </button>
+              </article>
+
+              <!-- ==================== COLUMN 5 ==================== -->
+              <article class="compare-card-col dir5" style="border:2px solid #191512;">
+                <div>
+                  <div style="padding:18px 18px 14px;background:#FFFDF9;border-bottom:2px solid #191512;">
+                    <div class="mono" style="font-size:10.5px;font-weight:700;color:#DF3618;letter-spacing:0.06em;">DIRECTION 05 · VERNACULAR PRINT &amp; NOTA</div>
+                    <h2 style="font-size:23px;font-weight:800;margin-top:4px;letter-spacing:-0.02em;">Kertas Minyak &amp; Stempel Nota</h2>
+                    <p style="font-size:12.5px;color:#5C5044;margin-top:5px;line-height:1.5;">
+                      Fonts: <strong>Bricolage Grotesque + Chivo Mono</strong>. Sindiran visual untuk "harga gorengan" di atas kertas kraft + slip nota kontan resmi.
+                    </p>
+                    <div class="swatch-row">
+                      <span class="sw-pill"><span class="sw-dot" style="background:#E6D7C3"></span>#E6D7C3 Kraft</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#FFFDF9"></span>#FFFDF9 Nota</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#0D5C75"></span>#0D5C75 Stempel</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#DF3618"></span>#DF3618 Cabai</span>
+                    </div>
+                  </div>
+
+                  <div style="padding:18px;display:flex;flex-direction:column;gap:16px;">
+                    <!-- Mini Price Meter 5 -->
+                    <div style="background:#FFFDF9;border:2px solid #191512;box-shadow:3px 3px 0 #191512;padding:12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <span class="mono" style="font-size:10.5px;font-weight:700;">TERMOMETER MINYAK</span>
+                        <span class="d5-stamp ${p.status === 'steal' ? 'd5-stamp-steal' : p.status === 'gorengan' ? 'd5-stamp-chili' : 'd5-stamp-teal'}" style="font-size:9.5px;padding:2px 6px;">${p.label5}</span>
+                      </div>
+                      <div style="position:relative;height:12px;border:1.5px solid #191512;margin:10px 0 6px;display:flex;background:#F7F0E4;">
+                        <div style="width:25%;background:#F2B830;border-right:1px solid #191512;"></div>
+                        <div style="width:35%;background:#0D5C75;border-right:1px solid #191512;"></div>
+                        <div style="width:20%;background:#E8833A;border-right:1px solid #191512;"></div>
+                        <div style="width:20%;background:#DF3618;"></div>
+                        <span style="position:absolute;left:${p.markerPct}%;top:-5px;width:10px;height:20px;background:#FFFDF9;border:2px solid #191512;transform:translateX(-50%);"></span>
+                      </div>
+                      <div class="mono" style="font-size:10px;color:#5C5044;">ADEM (WAJAR) vs MENDIDIH (&gt;130%)</div>
+                    </div>
+
+                    <!-- Mini Card 5 -->
+                    <div class="d5-nota-card">
+                      <div>
+                        <div class="d5-nota-top mono">
+                          <span>NOTA #0${p.lot} · ${p.brand.toUpperCase()}</span>
+                          <span>UK. ${p.size}</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:96px 1fr;">
+                          <div style="aspect-ratio:3/4;overflow:hidden;border-right:1.5px solid #191512;">
+                            <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" />
+                          </div>
+                          <div class="d5-nota-lines">
+                            <div style="font-size:15px;font-weight:800;line-height:1.2;">${p.title}</div>
+                            <div style="font-size:11.5px;color:#5C5044;margin-top:4px;">“${p.story}”</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d5-nota-total mono">
+                        <strong style="font-size:15px;">${p.price}</strong>
+                        <span style="font-size:10.5px;color:#0D5C75;font-weight:700;">${p.seller.split(' (')[0]}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" data-open="dir5" style="width:100%;padding:13px;background:#F2B830;color:#191512;border:none;border-top:2px solid #191512;font-weight:800;font-size:13px;cursor:pointer;">
+                  Buka Halaman Penuh Opsi 5 →
+                </button>
+              </article>
+
+              <!-- ==================== COLUMN 6 ==================== -->
+              <article class="compare-card-col" style="background:#F3F1EC;color:#1E1713;border:3px solid #2A1B12;font-family:'Work Sans',sans-serif;">
+                <div>
+                  <div style="padding:16px 18px 14px;background:#2A1B12;color:#F3F1EC;border-bottom:3px solid #B6842D;">
+                    <div style="font-size:10.5px;font-weight:700;color:#D9AE5F;letter-spacing:0.09em;text-transform:uppercase;">DIRECTION 06 · SPATIAL OBJECT UI</div>
+                    <h2 style="font-family:'Young Serif',serif;font-size:23px;font-weight:400;margin-top:4px;">The Open Wooden Lemari</h2>
+                    <p style="font-size:12.5px;color:#D7CFC4;margin-top:5px;line-height:1.5;">
+                      Fonts: <strong>Young Serif + Work Sans</strong>. Bingkai kayu jati arsitektural, pakaian tergantung di rel kuningan, &amp; laci tarik.
+                    </p>
+                    <div class="swatch-row">
+                      <span class="sw-pill"><span class="sw-dot" style="background:#2A1B12"></span>#2A1B12 Jati</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#F3F1EC"></span>#F3F1EC Cotton</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#1E3A5F"></span>#1E3A5F Nila</span>
+                      <span class="sw-pill"><span class="sw-dot" style="background:#B6842D"></span>#B6842D Brass</span>
+                    </div>
+                  </div>
+
+                  <div style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+                    <!-- Mini Price Meter 6: Tailor's Tape -->
+                    <div style="background:#FFFFFF;border:1px solid rgba(42,27,18,0.22);border-left:4px solid #1E3A5F;padding:11px 12px;border-radius:4px;">
+                      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;">
+                        <span>PITA UKUR HARGA</span>
+                        <span style="color:${p.status === 'gorengan' ? '#B83227' : '#1E3A5F'};">${p.label6}</span>
+                      </div>
+                      <div style="position:relative;height:14px;margin:10px 0 5px;background:linear-gradient(90deg,#D9AE5F 0 25%,#1E3A5F 25% 60%,#D98B2B 60% 80%,#B83227 80% 100%);border-radius:2px;">
+                        <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.45) 0 1px,transparent 1px 8px);"></div>
+                        <span style="position:absolute;left:${p.markerPct}%;top:-4px;bottom:-4px;width:10px;background:#D9AE5F;border:2px solid #2A1B12;border-radius:2px;transform:translateX(-50%);"></span>
+                      </div>
+                      <div style="font-size:10.5px;color:#665B52;font-variant-numeric:tabular-nums;">Rentang Wajar: ${p.range}</div>
+                    </div>
+
+                    <!-- Mini Hanging Card 6 -->
+                    <div>
+                      <div class="d6-brass-rod"></div>
+                      <div style="display:flex;flex-direction:column;align-items:center;margin-top:-2px;">
+                        ${brassHangerSvg()}
+                        <div class="d6-garment-card" style="padding:10px;">
+                          <div style="display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;">
+                            <div class="d6-photo-box">
+                              <img src="${p.image}" alt="${p.title}" />
+                              <span class="d6-collar-size">${p.size}</span>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:5px;">
+                              <div style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#665B52;">${p.brand}</div>
+                              <div style="font-family:'Young Serif',serif;font-size:15px;line-height:1.25;">${p.title}</div>
+                              <div style="font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;">${p.price}</div>
+                              <span style="font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:3px;width:fit-content;background:${p.status === 'gorengan' ? '#F9E6E4' : '#E4ECF5'};color:${p.status === 'gorengan' ? '#B83227' : '#1E3A5F'};">${p.label6}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" data-open="dir6" style="width:100%;padding:13px;background:#1E3A5F;color:#F3F1EC;border:none;border-top:2px solid #2A1B12;font-weight:600;font-size:13px;cursor:pointer;">
+                  Buka Halaman Penuh Opsi 6 →
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       FULL PAGE — DIRECTION 4: GARMENT SPEC & CARE-LABEL ARCHIVE
+       ======================================================================== */
+    function renderDir4() {
+      const items = getFilteredProducts();
+      const inspected = PRODUCTS[state.meterIdx];
+      return `
+        <div class="dir4" style="min-height:calc(100vh - 54px);padding-bottom:84px;">
+          <div class="d4-topbar">
+            <div class="d4-container mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+              <span>SPEC-ID: LMR-2026-IDN // TRANSPARENT RESALE PROTOCOL</span>
+              <span>#ANTIGORENGGORENG · VERIFIED DEPRECIATION ENGINE</span>
+            </div>
+          </div>
+
+          <header class="d4-nav">
+            <div class="d4-container d4-nav-inner">
+              <div style="display:flex;align-items:stretch;">
+                <div class="d4-brand">
+                  <span style="color:var(--cobalt);display:inline-flex;">${lemariLogoSvg(22)}</span>
+                  <span>LEMARI</span>
+                </div>
+                <nav class="d4-nav-tabs" aria-label="Navigasi Utama">
+                  <button type="button" class="d4-nav-tab active">01 / Jelajah Katalog</button>
+                  <button type="button" class="d4-nav-tab" onclick="document.getElementById('d4-rt').scrollTop=0;window.scrollTo({top:document.getElementById('d4-rt').offsetTop-70,behavior:'smooth'})">02 / Ruang Tawar [5]</button>
+                  <button type="button" class="d4-nav-tab">03 / Arsip Attar</button>
+                </nav>
+              </div>
+              <button type="button" class="d4-sell-btn mono">+ CETAK LABEL JUAL</button>
+            </div>
+          </header>
+
+          <main class="d4-container">
+            <!-- Hero + Interactive Thermal Care-Label Price Meter -->
+            <section class="d4-hero">
+              <div class="d4-hero-left">
+                <div>
+                  <div class="d4-spec-header mono">
+                    <span style="display:inline-flex;align-items:center;gap:8px;"><span class="d4-grommet"></span>CARE-LABEL STANDARD · SNI PRELOVED</span>
+                    <span>BATCH 12 // JAKARTA–BANDUNG</span>
+                  </div>
+                  <h1 class="d4-h1" style="margin-top:16px;">
+                    Beli pakaian preloved dengan <span style="color:var(--cobalt);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;">label perhitungan jujur</span>, bukan harga tebak-tebakan.
+                  </h1>
+                  <p style="margin-top:14px;font-size:15px;line-height:1.6;color:var(--muted);max-width:540px;">
+                    Setiap helai pakaian di Lemari menampilkan rincian harga ritel asli, faktor kondisi, usia pakai, dan batas wajar <strong>±15% (#antigorenggoreng)</strong> langsung di tiketnya.
+                  </p>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="button" class="d4-sell-btn mono" style="padding:12px 20px;">+ PASANG &amp; HITUNG HARGA WAJAR</button>
+                    <button type="button" class="mono" onclick="window.scrollTo({top:document.getElementById('d4-rt').offsetTop-70,behavior:'smooth'})" style="background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:11px 16px;font-size:12px;font-weight:700;cursor:pointer;">
+                      MEJA RUANG TAWAR →
+                    </button>
+                  </div>
+                  <div class="d4-care-icons mono" style="font-size:11px;">
+                    ${careIconsSvg(false)}
+                    <span>DO NOT OVERHEAT PRICE</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Interactive Care-Label Price Meter Specimen -->
+              <div class="d4-hero-right">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--rule-soft);padding-bottom:10px;">
+                  <span class="mono" style="font-size:11px;font-weight:700;">LIVE QC PRICE METER (#ANTIGORENGGORENG)</span>
+                  <div style="display:flex;gap:4px;">
+                    ${[0, 1, 6].map((idx) => `
+                      <button type="button" data-meter-idx="${idx}" class="mono" style="padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer;border:1px solid var(--ink);background:${state.meterIdx === idx ? 'var(--ink)' : '#FFF'};color:${state.meterIdx === idx ? '#FFF' : 'var(--ink)'};">
+                        LOT #${PRODUCTS[idx].lot}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;">
+                  <img src="${inspected.image}" alt="${inspected.title}" style="width:72px;height:92px;object-fit:cover;border:1px solid var(--ink);" />
+                  <div>
+                    <div class="mono" style="font-size:10.5px;color:var(--muted);">${inspected.brand.toUpperCase()} · SIZE ${inspected.size}</div>
+                    <div style="font-weight:700;font-size:15.5px;line-height:1.25;margin-top:2px;">${inspected.title}</div>
+                    <div class="mono" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong style="font-size:16px;">${inspected.price}</strong>
+                      <span class="d4-qc-chip ${inspected.status === 'steal' ? 'd4-qc-steal' : inspected.status === 'gorengan' ? 'd4-qc-hot' : 'd4-qc-fair'}">${inspected.label4}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="position:relative;height:18px;border:1.5px solid var(--ink);display:flex;background:#E2E5EA;">
+                    <div style="width:25%;background:#0B2E99;" title="Steal Deal (<85%)"></div>
+                    <div style="width:35%;background:#1A4BFF;" title="Harga Wajar (85-115%)"></div>
+                    <div style="width:20%;background:#E09F24;" title="Agak Tinggi (116-130%)"></div>
+                    <div style="width:20%;background:#D9381E;" title="Harga Gorengan (>130%)"></div>
+                    <span style="position:absolute;left:${inspected.markerPct}%;top:-6px;bottom:-6px;width:5px;background:#121417;border:1px solid #FFF;transition:left 220ms ease;"></span>
+                  </div>
+                  <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px;">
+                    <span>&lt;85% STEAL</span>
+                    <span>WAJAR (${inspected.range})</span>
+                    <span>&gt;130% HOT</span>
+                  </div>
+                </div>
+
+                <div class="mono" style="background:#FFFFFF;border:1px solid var(--rule-soft);padding:10px;font-size:11px;line-height:1.6;">
+                  <div style="display:flex;justify-content:space-between;"><span>HARGA RITEL BARU:</span><strong>${inspected.retail}</strong></div>
+                  <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>FAKTOR DEPRESIASI:</span><span>${inspected.condCode} · ${inspected.ageCode} · ${inspected.tierCode}</span></div>
+                  <div style="display:flex;justify-content:space-between;border-top:1px dashed var(--rule-soft);margin-top:4px;padding-top:4px;"><span>ESTIMASI TENGAH LEMARI:</span><strong style="color:var(--cobalt);">${inspected.suggested}</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Stitched Satin Neck-Tape Jejak Hijau -->
+            <section class="d4-necktape mono" aria-label="Jejak Hijau">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;">[JEJAK HIJAU // ESTIMASI KOMUNITAS]</span>
+              <div style="display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;">
+                <span>PAKAIAN DISELAMATKAN: <strong>1.250 HELAI</strong></span>
+                <span>AIR DIHEMAT: <strong style="color:var(--cobalt);">3.952.700 L</strong></span>
+                <span>EMISI DICEGAH: <strong>~7.880 KG CO₂</strong></span>
+              </div>
+            </section>
+
+            <!-- Filter Bar -->
+            <section>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+                <div style="display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;">
+                  ${[['all','ALL LOTS'],['atasan','ATASAN'],['outerwear','OUTERWEAR'],['bawahan','BAWAHAN'],['sepatu','SEPATU'],['tas','TAS']].map(([k, lbl]) => `
+                    <button type="button" data-cat="${k}" class="mono" style="padding:7px 12px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--ink);background:${state.category === k ? 'var(--ink)' : 'var(--surface)'};color:${state.category === k ? '#FFF' : 'var(--ink)'};white-space:nowrap;">
+                      ${lbl}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" data-action="toggle-fair" class="mono" style="padding:7px 13px;font-size:11.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--cobalt);background:${state.fairOnly ? 'var(--cobalt)' : 'var(--surface)'};color:${state.fairOnly ? '#FFF' : 'var(--cobalt)'};">
+                  [${state.fairOnly ? '×' : ' '}] HANYA HARGA WAJAR (#ANTIGORENGGORENG)
+                </button>
+              </div>
+
+              <!-- Hangtag Product Grid -->
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;" class="d4-grid-resp">
+                ${items.map((p, idx) => `
+                  <article class="d4-tag-card" style="cursor:pointer;" data-inspect-id="${p.id}">
+                    <div>
+                      <div class="d4-tag-head mono">
+                        <span style="display:inline-flex;align-items:center;gap:6px;"><span class="d4-grommet" style="width:11px;height:11px;"></span>LOT #${p.lot} · ${p.brand.toUpperCase()}</span>
+                        <strong style="color:var(--ink);">[${p.size}]</strong>
+                      </div>
+                      <div class="d4-tag-photo">
+                        <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                      </div>
+                      <div class="d4-tag-body">
+                        <h3 style="font-size:15.5px;font-weight:700;line-height:1.25;">${p.title}</h3>
+                        ${state.showStory ? `
+                          <div class="mono" style="font-size:10px;color:var(--muted);padding:3px 6px;background:var(--bg);width:fit-content;">RITEL ${p.retail} · ${p.condCode}</div>
+                          <p style="font-size:12px;color:var(--muted);line-height:1.45;">“${p.story}”</p>
+                        ` : ''}
+                        <div style="margin-top:auto;padding-top:4px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);">
+                          <span>${p.seller}</span>
+                          ${careIconsSvg(p.status === 'gorengan')}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="d4-tag-stub mono">
+                      <div>
+                        <div style="font-size:9.5px;color:var(--muted);">ASKING PRICE</div>
+                        <strong style="font-size:15.5px;">${p.price}</strong>
+                      </div>
+                      <span class="d4-qc-chip ${p.status === 'steal' ? 'd4-qc-steal' : p.status === 'gorengan' ? 'd4-qc-hot' : 'd4-qc-fair'}">${p.label4}</span>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Ruang Tawar Authentication Desk -->
+            <section id="d4-rt" style="margin-top:44px;background:#14171C;color:#F2F4F7;border:1.5px solid #121417;padding:24px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:16px;">
+                <div>
+                  <div class="mono" style="font-size:11px;color:#6D90FF;letter-spacing:0.08em;">SEPARATED VAULT // PRICE DISCOVERY DESK</div>
+                  <h2 style="font-size:26px;font-weight:700;margin-top:4px;">Ruang Tawar: Bursa Bid/Ask &amp; Lelang Arsip</h2>
+                </div>
+                <button type="button" class="mono" style="background:#FFFFFF;color:#121417;border:none;padding:9px 15px;font-size:11.5px;font-weight:700;cursor:pointer;">+ PASANG KOLEKSI LANGKA</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px;">
+                ${RUANG_TAWAR.map((rt) => `
+                  <div style="background:#1D222A;border:1px solid rgba(255,255,255,0.18);padding:14px;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;">
+                    <img src="${rt.image}" alt="${rt.title}" style="width:104px;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(255,255,255,0.2);" />
+                    <div style="display:flex;flex-direction:column;gap:7px;">
+                      <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:#9BA3B0;">
+                        <span>${rt.lot} · ${rt.type === 'auction' ? 'TIMED AUCTION' : 'ORDER BOOK'}</span>
+                        ${rt.type === 'auction' ? `<span style="color:#FF7B66;font-weight:700;" data-live-timer>${formatCountdown(state.countdownSec)}</span>` : '<span>SPREAD AKTIF</span>'}
+                      </div>
+                      <div style="font-weight:700;font-size:16px;line-height:1.25;">${rt.title}</div>
+                      <div style="font-size:12px;color:#9BA3B0;">${rt.seller}</div>
+                      ${rt.type === 'bid_ask' ? `
+                        <div class="mono" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#12151A;padding:8px;font-size:11px;">
+                          <div><span style="color:#9BA3B0;display:block;font-size:9.5px;">BID TERTINGGI</span><strong style="color:#6D90FF;">${rt.bid}</strong></div>
+                          <div><span style="color:#9BA3B0;display:block;font-size:9.5px;">ASK TERENDAH</span><strong>${rt.ask}</strong></div>
+                        </div>
+                      ` : `
+                        <div class="mono" style="display:flex;align-items:center;justify-content:space-between;background:#12151A;padding:8px;font-size:11.5px;">
+                          <div><span style="color:#9BA3B0;display:block;font-size:9.5px;">BID SAAT INI</span><strong style="color:#6D90FF;">${rt.currentBid}</strong></div>
+                          <button type="button" style="background:#1A4BFF;color:#FFF;border:none;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">+Rp 10.000</button>
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       FULL PAGE — DIRECTION 5: KERTAS MINYAK & STEMPEL NOTA
+       ======================================================================== */
+    function renderDir5() {
+      const items = getFilteredProducts();
+      const inspected = PRODUCTS[state.meterIdx];
+      return `
+        <div class="dir5" style="min-height:calc(100vh - 54px);padding-bottom:84px;">
+          <header class="d5-nav">
+            <div class="d4-container d5-nav-inner">
+              <div class="d5-brand">
+                <span class="d5-brand-box">${lemariLogoSvg(22)}</span>
+                <div>
+                  <div class="d5-brand-name">Lemari</div>
+                  <div class="mono" style="font-size:10px;color:var(--muted);margin-top:-3px;">KOPERASI PRELOVED BEBAS MINYAK</div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="d5-btn-nota" onclick="window.scrollTo({top:document.getElementById('d5-rt').offsetTop-70,behavior:'smooth'})">Balai Lelang (5)</button>
+                <button type="button" class="d5-btn">+ Buka Nota Jual</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="d4-container">
+            <!-- Hero + Oil-Heat Thermometer Nota -->
+            <section class="d5-hero">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                  <span class="d5-stamp d5-stamp-teal">LULUS UJI #ANTIGORENGGORENG</span>
+                  <span class="mono" style="font-size:11.5px;color:var(--muted);">EDISI KERTAS MINYAK · INDONESIA</span>
+                </div>
+
+                <h1 class="d5-h1">
+                  Pakaian Preloved Itu Dicintai, <span class="d5-highlight">Bukan Digoreng</span> Harganya.
+                </h1>
+
+                <p style="font-size:15.5px;line-height:1.6;color:var(--muted);max-width:540px;">
+                  Bosan lihat kaos bekas dimarkup berkali-kali lipat? Di Lemari, setiap barang ditempel <strong>Nota Pemeriksaan Harga</strong> otomatis dari harga ritel aslinya—transparan, aman, dan langsung dari pemiliknya.
+                </p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;">
+                  <button type="button" class="d5-btn" style="padding:11px 20px;font-size:14px;">+ Jual Barang Tanpa Gorengan</button>
+                  <button type="button" class="d5-btn-nota" onclick="window.scrollTo({top:document.getElementById('d5-rt').offsetTop-70,behavior:'smooth'})" style="padding:11px 18px;font-size:14px;">Intip Balai Lelang →</button>
+                </div>
+              </div>
+
+              <!-- Nota Pemeriksaan Suhu Harga (Live Price Meter) -->
+              <div style="background:var(--nota-tint);border:2px solid var(--ink);padding:18px;box-shadow:4px 4px 0 var(--ink);">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px double var(--ink);padding-bottom:8px;margin-bottom:12px;">
+                  <span class="mono" style="font-size:11.5px;font-weight:700;">NOTA UJI SUHU HARGA</span>
+                  <div style="display:flex;gap:5px;">
+                    ${[0, 1, 6].map((idx) => `
+                      <button type="button" data-meter-idx="${idx}" class="mono" style="padding:2px 7px;font-size:10.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--ink);background:${state.meterIdx === idx ? 'var(--turmeric)' : 'var(--nota)'};">
+                        #0${PRODUCTS[idx].lot}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+                  <img src="${inspected.image}" alt="${inspected.title}" style="width:66px;height:86px;object-fit:cover;border:1.5px solid var(--ink);" />
+                  <div style="flex:1;">
+                    <div style="font-weight:800;font-size:16px;line-height:1.2;">${inspected.title}</div>
+                    <div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:3px;">${inspected.brand} · Ritel ${inspected.retail}</div>
+                    <div style="margin-top:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                      <strong class="mono" style="font-size:16px;">${inspected.price}</strong>
+                      <span class="d5-stamp ${inspected.status === 'steal' ? 'd5-stamp-steal' : inspected.status === 'gorengan' ? 'd5-stamp-chili' : 'd5-stamp-teal'}">${inspected.label5}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="position:relative;height:16px;border:2px solid var(--ink);display:flex;background:var(--nota);">
+                  <div style="width:25%;background:#F2B830;border-right:1.5px solid var(--ink);"></div>
+                  <div style="width:35%;background:#0D5C75;border-right:1.5px solid var(--ink);"></div>
+                  <div style="width:20%;background:#E8833A;border-right:1.5px solid var(--ink);"></div>
+                  <div style="width:20%;background:#DF3618;"></div>
+                  <span style="position:absolute;left:${inspected.markerPct}%;top:-6px;width:11px;height:24px;background:var(--nota);border:2px solid var(--ink);transform:translateX(-50%);transition:left 220ms ease;"></span>
+                </div>
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;margin-top:7px;color:var(--muted);">
+                  <span>ADEM (STEAL)</span>
+                  <span>BEBAS MINYAK (${inspected.range})</span>
+                  <span>MENDIDIH!</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Stamped Tally Jejak Hijau -->
+            <section style="margin:24px 0 28px;background:var(--nota);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="d5-stamp d5-stamp-teal" style="transform:rotate(-1deg);">BUKU KAS JEJAK HIJAU</span>
+                <span style="font-size:13px;color:var(--muted);">Estimasi penghematan kolektif komunitas:</span>
+              </div>
+              <div class="mono" style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;">
+                <span><strong>1.250</strong> helai pakaian</span>
+                <span style="color:var(--teal);"><strong>3.952.700 L</strong> air bersih</span>
+                <span><strong>~7.880 kg</strong> CO₂</span>
+              </div>
+            </section>
+
+            <!-- Filters -->
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;">
+              <div style="display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px;">
+                ${[['all','Semua Nota'],['atasan','Atasan'],['outerwear','Outerwear'],['bawahan','Bawahan'],['sepatu','Sepatu'],['tas','Tas']].map(([k, lbl]) => `
+                  <button type="button" data-cat="${k}" style="padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:${state.category === k ? 'var(--turmeric)' : 'var(--nota)'};white-space:nowrap;">
+                    ${lbl}
+                  </button>
+                `).join('')}
+              </div>
+
+              <button type="button" data-action="toggle-fair" class="mono" style="padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:${state.fairOnly ? 'var(--teal)' : 'var(--nota)'};color:${state.fairOnly ? '#FFFDF9' : 'var(--teal)'};">
+                ${state.fairOnly ? '✓ FILTER AKTIF:' : '○'} BEBAS MINYAK (#ANTIGORENGGORENG)
+              </button>
+            </div>
+
+            <!-- Nota Kontan Product Grid -->
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;" class="d5-grid-resp">
+              ${items.map((p) => `
+                <article class="d5-nota-card" style="cursor:pointer;" data-inspect-id="${p.id}">
+                  <div>
+                    <div class="d5-nota-top mono">
+                      <span>NOTA #0${p.lot} · ${p.brand.toUpperCase()}</span>
+                      <span>UK. ${p.size}</span>
+                    </div>
+                    <div class="d5-nota-photo">
+                      <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                      <div class="d5-nota-stamp-float">
+                        <span class="d5-stamp ${p.status === 'steal' ? 'd5-stamp-steal' : p.status === 'gorengan' ? 'd5-stamp-chili' : 'd5-stamp-teal'}">
+                          ${p.label5}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="d5-nota-lines">
+                      <h3 style="font-size:16.5px;font-weight:800;line-height:1.22;">${p.title}</h3>
+                      ${state.showStory ? `<p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px;">“${p.story}”</p>` : ''}
+                      <div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px;">Penjual: ${p.seller}</div>
+                    </div>
+                  </div>
+                  <div class="d5-nota-total mono">
+                    <div>
+                      <span style="font-size:10px;color:var(--muted);display:block;">HARGA JUAL</span>
+                      <strong style="font-size:16px;">${p.price}</strong>
+                    </div>
+                    <div style="text-align:right;">
+                      <span style="font-size:10px;color:var(--muted);display:block;">RITEL BARU</span>
+                      <span style="font-size:12px;text-decoration:line-through;color:var(--muted);">${p.retail}</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <!-- Balai Lelang Pasar Kolektor (Ruang Tawar) -->
+            <section id="d5-rt" style="margin-top:44px;background:#112833;color:#FFFDF9;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px dashed rgba(255,253,249,0.25);padding-bottom:16px;">
+                <div>
+                  <span style="background:var(--turmeric);color:var(--ink);padding:3px 9px;font-size:11px;font-weight:800;text-transform:uppercase;">RUANG TAWAR · EDISI LANGKA</span>
+                  <h2 style="font-size:27px;font-weight:800;margin-top:6px;">Balai Tawar &amp; Lelang Kolektor</h2>
+                </div>
+                <button type="button" class="d5-btn">+ Titip Barang Vintage</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px;">
+                ${RUANG_TAWAR.map((rt) => `
+                  <div style="background:#FFFDF9;color:var(--ink);border:2px solid var(--ink);padding:14px;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;">
+                    <img src="${rt.image}" alt="${rt.title}" style="width:104px;aspect-ratio:3/4;object-fit:cover;border:1.5px solid var(--ink);" />
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--teal);">
+                        <span>${rt.lot} · ${rt.type === 'auction' ? 'LELANG SINGKAT' : 'BURSA TAWAR'}</span>
+                        ${rt.type === 'auction' ? `<span style="color:var(--chili);" data-live-timer>${formatCountdown(state.countdownSec)}</span>` : '<span>BID/ASK</span>'}
+                      </div>
+                      <div style="font-size:16.5px;font-weight:800;line-height:1.22;">${rt.title}</div>
+                      <div style="font-size:12px;color:var(--muted);">${rt.seller}</div>
+                      ${rt.type === 'bid_ask' ? `
+                        <div class="mono" style="display:flex;justify-content:space-between;background:var(--nota-tint);border:1.5px solid var(--ink);padding:7px 9px;font-size:11.5px;">
+                          <span>BID: <strong style="color:var(--teal);">${rt.bid}</strong></span>
+                          <span>ASK: <strong>${rt.ask}</strong></span>
+                        </div>
+                      ` : `
+                        <div class="mono" style="display:flex;align-items:center;justify-content:space-between;background:var(--nota-tint);border:1.5px solid var(--ink);padding:6px 9px;font-size:11.5px;">
+                          <span>TERTINGGI: <strong>${rt.currentBid}</strong></span>
+                          <button type="button" style="background:var(--turmeric);border:1.5px solid var(--ink);padding:4px 8px;font-weight:800;cursor:pointer;">+10rb</button>
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       FULL PAGE — DIRECTION 6: THE OPEN WOODEN LEMARI
+       ======================================================================== */
+    function renderDir6() {
+      const items = getFilteredProducts();
+      const inspected = PRODUCTS[state.meterIdx];
+      return `
+        <div class="dir6" style="min-height:calc(100vh - 54px);">
+          <!-- Overhanging Top Jati Cornice -->
+          <header class="d6-cornice">
+            <div class="d6-cornice-inner">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="color:var(--brass-light);display:inline-flex;">${lemariLogoSvg(26)}</span>
+                <span class="serif" style="font-size:26px;letter-spacing:-0.01em;">Lemari</span>
+                <span class="d6-knob" title="Kenop Kuningan"></span>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" onclick="window.scrollTo({top:document.getElementById('d6-rt').offsetTop-60,behavior:'smooth'})" style="background:rgba(255,255,255,0.08);color:#F3F1EC;border:1px solid rgba(217,174,95,0.45);padding:8px 14px;border-radius:4px;font-size:12.5px;font-weight:600;cursor:pointer;">
+                  Laci Kolektor · Ruang Tawar
+                </button>
+                <button type="button" style="background:var(--brass);color:#1E140E;border:none;padding:9px 16px;border-radius:4px;font-size:12.5px;font-weight:700;cursor:pointer;">
+                  + Gantung Pakaianmu
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Open Cotton Interior Chamber inside Dark Jati Stiles -->
+          <main class="d6-chamber">
+            <!-- Wardrobe Top Shelf: Welcome Manifesto + Brass Tailor's Tape Price Meter -->
+            <section style="display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding-bottom:28px;border-bottom:2px solid rgba(67,44,30,0.18);" class="d6-hero-resp">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--nila);margin-bottom:10px;">
+                  PINTU LEMARI TERBUKA · #ANTIGORENGGORENG
+                </div>
+                <h1 class="serif" style="font-size:clamp(30px,4vw,46px);line-height:1.13;color:var(--ink);">
+                  Pakaian terawat dari lemari tetangga, diukur jujur tanpa gorengan harga.
+                </h1>
+                <p style="margin-top:14px;font-size:15.5px;line-height:1.65;color:var(--muted);max-width:540px;">
+                  Setiap pakaian tergantung rapi bersama catatan pemiliknya dan diukur dengan <strong>Pita Ukur Fair Price</strong> supaya transaksi antar-pengguna terasa tenang seperti di butik konsinyasi tepercaya.
+                </p>
+                <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+                  <button type="button" style="background:var(--nila);color:#F3F1EC;border:none;padding:12px 22px;border-radius:4px;font-size:13.5px;font-weight:600;cursor:pointer;">
+                    Gantung &amp; Jual Barang
+                  </button>
+                  <button type="button" onclick="window.scrollTo({top:document.getElementById('d6-rt').offsetTop-60,behavior:'smooth'})" style="background:#FFFFFF;color:var(--ink);border:1px solid rgba(42,27,18,0.28);padding:12px 20px;border-radius:4px;font-size:13.5px;font-weight:600;cursor:pointer;">
+                    Buka Laci Kolektor →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tailor's Measuring Tape Price Meter -->
+              <div style="background:#FFFFFF;border:1px solid rgba(42,27,18,0.22);border-top:4px solid var(--jati);border-radius:6px;padding:18px;box-shadow:0 12px 28px rgba(42,27,18,0.07);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+                  <span style="font-size:11.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--nila);">Pita Ukur Transparansi Harga</span>
+                  <div style="display:flex;gap:5px;">
+                    ${[0, 1, 6].map((idx) => `
+                      <button type="button" data-meter-idx="${idx}" class="tabular" style="padding:3px 8px;font-size:11px;font-weight:600;border-radius:3px;cursor:pointer;border:1px solid rgba(42,27,18,0.25);background:${state.meterIdx === idx ? 'var(--nila)' : 'var(--cotton)'};color:${state.meterIdx === idx ? '#FFF' : 'var(--ink)'};">
+                        #${PRODUCTS[idx].lot}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;">
+                  <img src="${inspected.image}" alt="${inspected.title}" style="width:64px;height:84px;object-fit:cover;border-radius:3px;" />
+                  <div>
+                    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">${inspected.brand} · Ukuran ${inspected.size}</div>
+                    <div class="serif" style="font-size:16px;line-height:1.25;margin-top:2px;">${inspected.title}</div>
+                    <div class="tabular" style="margin-top:5px;font-size:16px;font-weight:700;">
+                      ${inspected.price}
+                      <span style="font-size:11.5px;font-weight:600;margin-left:6px;padding:2px 8px;border-radius:3px;background:${inspected.status === 'gorengan' ? 'var(--lacquer-tint)' : 'var(--nila-tint)'};color:${inspected.status === 'gorengan' ? 'var(--lacquer)' : 'var(--nila)'};">
+                        ${inspected.label6}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tailor Tape Bar with Stitch Ticks -->
+                <div style="position:relative;height:18px;border-radius:3px;background:linear-gradient(90deg,#D9AE5F 0 25%,#1E3A5F 25% 60%,#D98B2B 60% 80%,#B83227 80% 100%);border:1px solid var(--jati);">
+                  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.5) 0 1px,transparent 1px 7px);"></div>
+                  <span style="position:absolute;left:${inspected.markerPct}%;top:-5px;bottom:-5px;width:11px;background:linear-gradient(180deg,#F2D28B,#A67622);border:2px solid var(--jati);border-radius:2px;transform:translateX(-50%);transition:left 220ms ease;"></span>
+                </div>
+                <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px;">
+                  <span>Ritel: ${inspected.retail}</span>
+                  <span>Wajar: ${inspected.range}</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pull-Out Cedar Drawer: Jejak Hijau & Filters -->
+            <section class="d6-drawer" style="margin-top:24px;">
+              <div class="d6-brass-handle" title="Gagang Laci Kuningan"></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(67,44,30,0.16);">
+                <div class="serif" style="font-size:17px;">Laci Jejak Hijau Komunitas (Estimasi)</div>
+                <div class="tabular" style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;">
+                  <span><strong>1.250 helai</strong> diberi nyawa kedua</span>
+                  <span style="color:var(--nila);"><strong>3.952.700 L</strong> air dihemat</span>
+                  <span><strong>~7.880 kg</strong> CO<sub>2</sub> dicegah</span>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;">
+                <div style="display:flex;gap:7px;overflow-x:auto;max-width:100%;padding-bottom:2px;">
+                  ${[['all','Semua Sekat'],['atasan','Atasan'],['outerwear','Outerwear'],['bawahan','Bawahan'],['sepatu','Sepatu'],['tas','Tas']].map(([k, lbl]) => `
+                    <button type="button" data-cat="${k}" style="padding:6px 13px;font-size:12.5px;font-weight:600;border-radius:4px;cursor:pointer;border:1px solid rgba(42,27,18,0.25);background:${state.category === k ? 'var(--jati)' : '#FFFFFF'};color:${state.category === k ? '#F3F1EC' : 'var(--ink)'};white-space:nowrap;">
+                      ${lbl}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <button type="button" data-action="toggle-fair" style="padding:7px 14px;font-size:12.5px;font-weight:600;border-radius:4px;cursor:pointer;border:1.5px solid var(--nila);background:${state.fairOnly ? 'var(--nila)' : '#FFFFFF'};color:${state.fairOnly ? '#FFFFFF' : 'var(--nila)'};">
+                  ${state.fairOnly ? '✓ ' : ''}Hanya Harga Wajar (#antigorenggoreng)
+                </button>
+              </div>
+            </section>
+
+            <!-- Continuous Brass Clothing Rod + Hanging Garments -->
+            <section class="d6-rail-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+                <h2 class="serif" style="font-size:26px;">Rel Gantungan Utama</h2>
+                <span class="tabular" style="font-size:12.5px;color:var(--muted);">${items.length} pakaian tergantung</span>
+              </div>
+
+              <div class="d6-brass-rod"></div>
+
+              <div class="d6-rack-grid ${state.cols}">
+                ${items.map((p) => `
+                  <article class="d6-hanging-item" style="cursor:pointer;" data-inspect-id="${p.id}">
+                    ${brassHangerSvg()}
+                    <div class="d6-garment-card">
+                      <div>
+                        <div class="d6-photo-box">
+                          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                          <span class="d6-collar-size">${p.size}</span>
+                        </div>
+                        <div style="margin-top:10px;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);">
+                          ${p.brand}
+                        </div>
+                        <h3 class="serif" style="font-size:16.5px;line-height:1.28;margin-top:3px;">${p.title}</h3>
+                        ${state.showStory ? `<p style="margin-top:6px;font-size:12.5px;line-height:1.48;color:var(--muted);background:var(--cotton);padding:7px 9px;border-left:2px solid var(--brass);">“${p.story}”</p>` : ''}
+                      </div>
+
+                      <div style="padding-top:8px;border-top:1px solid rgba(42,27,18,0.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                        <div>
+                          <div class="tabular" style="font-size:15.5px;font-weight:700;">${p.price}</div>
+                          <div style="font-size:11px;color:var(--muted);">${p.seller.split(' (')[0]}</div>
+                        </div>
+                        <span style="font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:3px;background:${p.status === 'steal' ? 'var(--brass)' : p.status === 'gorengan' ? 'var(--lacquer-tint)' : 'var(--nila-tint)'};color:${p.status === 'steal' ? '#1E140E' : p.status === 'gorengan' ? 'var(--lacquer)' : 'var(--nila)'};">
+                          ${p.label6}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Laci Kolektor (Ruang Tawar Inner Velvet Vault) -->
+            <section id="d6-rt" style="margin-top:48px;background:linear-gradient(145deg,#1F1612 0%,#162438 100%);color:#F3F1EC;border:2px solid var(--brass);border-radius:6px;padding:24px;">
+              <div class="d6-brass-handle"></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid rgba(217,174,95,0.28);padding-bottom:16px;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-light);">LACI KOLEKTOR · RUANG TAWAR &amp; LELANG</div>
+                  <h2 class="serif" style="font-size:26px;margin-top:4px;">Kompartemen Barang Langka &amp; Vintage</h2>
+                </div>
+                <button type="button" style="background:var(--brass);color:#1E140E;border:none;padding:9px 16px;border-radius:4px;font-size:12.5px;font-weight:700;cursor:pointer;">+ Simpan ke Laci Lelang</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px;">
+                ${RUANG_TAWAR.map((rt) => `
+                  <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(217,174,95,0.32);border-radius:5px;padding:14px;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;">
+                    <img src="${rt.image}" alt="${rt.title}" style="width:104px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;border:1px solid rgba(217,174,95,0.4);" />
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px;color:var(--brass-light);font-weight:600;">
+                        <span>${rt.type === 'auction' ? 'Lelang Singkat' : 'Bursa Tawar'}</span>
+                        ${rt.type === 'auction' ? `<span style="color:#FF9D8A;" data-live-timer>${formatCountdown(state.countdownSec)}</span>` : '<span>Bid vs Ask</span>'}
+                      </div>
+                      <div class="serif" style="font-size:16.5px;line-height:1.25;">${rt.title}</div>
+                      <div style="font-size:12px;color:#C9C2B8;">${rt.seller}</div>
+                      ${rt.type === 'bid_ask' ? `
+                        <div class="tabular" style="display:flex;justify-content:space-between;background:rgba(0,0,0,0.28);padding:8px 10px;border-radius:4px;font-size:12px;">
+                          <span>Bid: <strong style="color:var(--brass-light);">${rt.bid}</strong></span>
+                          <span>Ask: <strong>${rt.ask}</strong></span>
+                        </div>
+                      ` : `
+                        <div class="tabular" style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.28);padding:7px 10px;border-radius:4px;font-size:12px;">
+                          <span>Bid: <strong style="color:var(--brass-light);">${rt.currentBid}</strong></span>
+                          <button type="button" style="background:var(--brass);color:#1E140E;border:none;padding:5px 10px;border-radius:3px;font-weight:700;cursor:pointer;">+Rp 10.000</button>
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* Responsive helper styles injected dynamically for desktop grids */
+    const extraStyle = document.createElement('style');
+    extraStyle.textContent = `
+      @media (min-width: 860px) {
+        .d4-grid-resp.cols-3, .d5-grid-resp.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 22px !important; }
+        .d4-grid-resp.cols-4, .d5-grid-resp.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px !important; }
+        .d6-hero-resp { grid-template-columns: 1.15fr 0.85fr !important; gap: 40px !important; }
+      }
+    `;
+    document.head.appendChild(extraStyle);
+
+    function render() {
+      document.querySelectorAll('.demo-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      const twMode = document.getElementById('tw-mode');
+      if (twMode.value !== state.mode) twMode.value = state.mode;
+
+      const twMeter = document.getElementById('tw-meter');
+      if (Number(twMeter.value) !== state.meterIdx) twMeter.value = String(state.meterIdx);
+
+      const root = document.getElementById('app-root');
+      if (state.mode === 'compare') {
+        root.innerHTML = renderCompare();
+      } else if (state.mode === 'dir4') {
+        root.innerHTML = renderDir4();
+        const g = root.querySelector('.d4-grid-resp');
+        if (g) g.classList.add(state.cols);
+      } else if (state.mode === 'dir5') {
+        root.innerHTML = renderDir5();
+        const g = root.querySelector('.d5-grid-resp');
+        if (g) g.classList.add(state.cols);
+      } else {
+        root.innerHTML = renderDir6();
+      }
+    }
+
+    function setMode(nextMode) {
+      state.mode = nextMode;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('.demo-tab');
+      if (tabBtn) {
+        setMode(tabBtn.dataset.mode);
+        return;
+      }
+
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        setMode(openBtn.dataset.open);
+        return;
+      }
+
+      const meterBtn = e.target.closest('[data-meter-idx]');
+      if (meterBtn) {
+        state.meterIdx = Number(meterBtn.dataset.meterIdx);
+        render();
+        return;
+      }
+
+      const inspectCard = e.target.closest('[data-inspect-id]');
+      if (inspectCard) {
+        const idx = PRODUCTS.findIndex((p) => p.id === inspectCard.dataset.inspectId);
+        if (idx >= 0) {
+          state.meterIdx = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) {
+        state.category = catBtn.dataset.cat;
+        render();
+        return;
+      }
+
+      const fairBtn = e.target.closest('[data-action="toggle-fair"]');
+      if (fairBtn) {
+        state.fairOnly = !state.fairOnly;
+        render();
+        return;
+      }
+    });
+
+    // Keyboard shortcuts 0, 4, 5, 6
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === '0') setMode('compare');
+      if (e.key === '4') setMode('dir4');
+      if (e.key === '5') setMode('dir5');
+      if (e.key === '6') setMode('dir6');
+    });
+
+    // Live 1-second auction timer tick without re-rendering full DOM
+    setInterval(() => {
+      if (state.countdownSec > 0) state.countdownSec -= 1;
+      const formatted = formatCountdown(state.countdownSec);
+      document.querySelectorAll('[data-live-timer]').forEach((el) => {
+        el.textContent = formatted;
+      });
+    }, 1000);
+
+    // Tweaks Panel Wiring
+    const tweaksToggle = document.getElementById('tweaks-toggle');
+    const tweaksPanel = document.getElementById('tweaks-panel');
+    const tweaksClose = document.getElementById('tweaks-close');
+
+    tweaksToggle.addEventListener('click', () => {
+      const willOpen = tweaksPanel.hasAttribute('hidden');
+      if (willOpen) {
+        tweaksPanel.removeAttribute('hidden');
+        tweaksToggle.setAttribute('aria-expanded', 'true');
+      } else {
+        tweaksPanel.setAttribute('hidden', '');
+        tweaksToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    tweaksClose.addEventListener('click', () => {
+      tweaksPanel.setAttribute('hidden', '');
+      tweaksToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    document.getElementById('tw-mode').addEventListener('change', (e) => {
+      setMode(e.target.value);
+    });
+
+    document.getElementById('tw-meter').addEventListener('change', (e) => {
+      state.meterIdx = Number(e.target.value);
+      render();
+    });
+
+    document.getElementById('tw-story').addEventListener('change', (e) => {
+      state.showStory = e.target.checked;
+      render();
+    });
+
+    document.getElementById('tw-cols').addEventListener('change', (e) => {
+      state.cols = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

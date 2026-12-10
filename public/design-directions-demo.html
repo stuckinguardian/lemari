@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lemari — Eksplorasi 3 Arah Visual (Design Directions Demo)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,500;0,9..144,100,600;0,9..144,100,700;1,9..144,100,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --warmth-shift: 0%;
+    }
+
+    html, body {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, p {
+      text-wrap: pretty;
+    }
+
+    .tabular {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       STICKY DEMO SWITCHER BAR (Meta Chrome — Always top, distinct dark espresso)
+       ========================================================================== */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(28, 22, 19, 0.96);
+      backdrop-filter: blur(12px);
+      color: #F5EFE6;
+      border-bottom: 1px solid rgba(255, 245, 230, 0.12);
+      padding: 10px 16px;
+    }
+
+    .demo-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #D7CABC;
+    }
+
+    .demo-pill-tag {
+      background: rgba(200, 109, 81, 0.24);
+      color: #F4B39E;
+      border: 1px solid rgba(200, 109, 81, 0.45);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .demo-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .demo-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 245, 230, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #dfd5c9;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .demo-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .demo-tab.active {
+      background: #F4EFE6;
+      color: #231C18;
+      border-color: #F4EFE6;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       THEME TOKENS PER DIRECTION
+       ========================================================================== */
+    /* Option 1: Sunlit Linen & Teak Atelier (Aesop / Sejauh Mata Memandang) */
+    .theme-atelier {
+      --bg: color-mix(in oklab, #F4EFE6, #E7DAC6 var(--warmth-shift));
+      --surface: color-mix(in oklab, #FAF6EE, #EFE4D2 var(--warmth-shift));
+      --surface-2: #EAE2D3;
+      --ink: #241E1A;
+      --muted: #6E6256;
+      --primary: #3E5641;
+      --primary-dark: #2E4231;
+      --primary-tint: #E5ECE3;
+      --accent: #B85D43;
+      --accent-tint: #F5E6DF;
+      --walnut: #5C4033;
+      --hairline: rgba(92, 64, 51, 0.18);
+      --font-display: "Newsreader", Georgia, serif;
+      --radius-card: 8px;
+      --radius-btn: 6px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Option 2: Cozy Neighborhood Thrift Parlor (Headspace softness x Early Mailchimp) */
+    .theme-parlor {
+      --bg: color-mix(in oklab, #FBF5EA, #F2E2C9 var(--warmth-shift));
+      --surface: color-mix(in oklab, #FFFDF8, #F7ECDC var(--warmth-shift));
+      --surface-2: #F3E6D3;
+      --surface-peach: #F9E3CE;
+      --ink: #2B211B;
+      --muted: #746153;
+      --primary: #3A5A40;
+      --primary-dark: #2B4630;
+      --primary-tint: #E4EFE4;
+      --accent: #CC6B49;
+      --accent-tint: #FCEAE2;
+      --walnut: #5E4032;
+      --hairline: rgba(116, 97, 83, 0.14);
+      --shadow-warm: 0 12px 32px rgba(74, 48, 32, 0.07);
+      --shadow-hover: 0 18px 38px rgba(74, 48, 32, 0.12);
+      --font-display: "Fraunces", Georgia, serif;
+      --radius-card: 24px;
+      --radius-btn: 999px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Option 3: Sunday Lifestyle Lookbook (NYT Cooking / Monocle) */
+    .theme-lookbook {
+      --bg: color-mix(in oklab, #F3EDE2, #E6DBC9 var(--warmth-shift));
+      --surface: color-mix(in oklab, #FAF7F0, #EFE7D8 var(--warmth-shift));
+      --surface-2: #E8E0D1;
+      --ink: #1F1C18;
+      --muted: #665E53;
+      --primary: #2F4B3C;
+      --primary-dark: #21372B;
+      --primary-tint: #E2EAE4;
+      --accent: #A84E32;
+      --accent-tint: #F3E3DC;
+      --walnut: #523A2E;
+      --hairline: rgba(31, 28, 24, 0.16);
+      --rule-strong: #2B2520;
+      --font-display: "Playfair Display", Georgia, serif;
+      --radius-card: 3px;
+      --radius-btn: 4px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       MODE 0: SIDE-BY-SIDE COMPARISON CANVAS
+       ========================================================================== */
+    .compare-shell {
+      min-height: calc(100vh - 54px);
+      background: #EFE9DF;
+      color: #241E1A;
+      padding: 28px 16px 72px;
+    }
+
+    .compare-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .compare-header {
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .compare-header h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #231C17;
+    }
+
+    .compare-header p {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #665A4E;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .compare-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(74, 52, 38, 0.16);
+      transition: transform 200ms ease;
+    }
+
+    .compare-col-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .compare-school-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .compare-col-title {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .compare-col-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .swatch-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--ink);
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .compare-stage {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .compare-open-btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .compare-open-btn:hover {
+      opacity: 0.93;
+    }
+
+    /* ==========================================================================
+       SHARED LAYOUT UTILITIES FOR FULL-PAGE MODES
+       ========================================================================== */
+    .page-wrap {
+      min-height: calc(100vh - 54px);
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       OPTION 1 STYLES: SUNLIT LINEN & TEAK ATELIER
+       ========================================================================== */
+    .atelier-nav {
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 0;
+    }
+
+    .atelier-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .atelier-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .atelier-brand-word {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .atelier-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .atelier-links {
+        display: flex;
+      }
+    }
+
+    .atelier-link {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .atelier-link.active, .atelier-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .atelier-cta {
+      background: var(--primary);
+      color: #FAF6EE;
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-btn);
+      padding: 9px 16px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .atelier-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    .atelier-cta-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(92, 64, 51, 0.35);
+      border-radius: var(--radius-btn);
+      padding: 9px 16px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .atelier-cta-outline:hover {
+      background: var(--surface-2);
+    }
+
+    .atelier-hero {
+      padding: 48px 0 44px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .atelier-hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        padding: 64px 0 56px;
+        gap: 48px;
+      }
+    }
+
+    .atelier-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .atelier-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .atelier-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 54px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .atelier-h1 em {
+      font-style: italic;
+      color: var(--walnut);
+    }
+
+    .atelier-lead {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .atelier-hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .atelier-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .atelier-frame {
+      background: var(--surface);
+      padding: 10px 10px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+    }
+
+    .atelier-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .atelier-frame-cap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .atelier-story-note {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .atelier-story-meta {
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .atelier-ribbon {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .atelier-ribbon-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--walnut);
+    }
+
+    .atelier-ribbon-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .atelier-stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .atelier-stat-item strong {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .atelier-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 220ms ease;
+    }
+
+    .atelier-card:hover {
+      border-color: rgba(92, 64, 51, 0.48);
+    }
+
+    .atelier-card-img {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--surface-2);
+    }
+
+    .atelier-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .atelier-card:hover .atelier-card-img img {
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       OPTION 2 STYLES: COZY NEIGHBORHOOD THRIFT PARLOR
+       ========================================================================== */
+    .parlor-nav {
+      padding: 16px 0;
+    }
+
+    .parlor-nav-bar {
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 8px 12px 8px 16px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .parlor-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .parlor-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFDF8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .parlor-brand-word {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .parlor-pills {
+      display: none;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    @media (min-width: 768px) {
+      .parlor-pills {
+        display: flex;
+      }
+    }
+
+    .parlor-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .parlor-pill.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(74, 48, 32, 0.08);
+    }
+
+    .parlor-btn {
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFDF8;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .parlor-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .parlor-btn-soft {
+      border: none;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--walnut);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(74, 48, 32, 0.06);
+    }
+
+    .parlor-hero {
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-peach) 100%);
+      border-radius: 32px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .parlor-hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 44px 44px;
+      }
+    }
+
+    .parlor-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .parlor-soft-chip {
+      background: var(--surface);
+      color: var(--walnut);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(74, 48, 32, 0.05);
+    }
+
+    .parlor-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 600;
+      line-height: 1.13;
+      color: var(--ink);
+    }
+
+    .parlor-lead {
+      margin-top: 14px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--walnut);
+    }
+
+    .parlor-polaroids {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .parlor-polaroid {
+      background: var(--surface);
+      padding: 8px 8px 12px;
+      border-radius: 18px;
+      box-shadow: 0 12px 26px rgba(74, 48, 32, 0.1);
+      transition: transform 240ms ease;
+    }
+
+    .parlor-polaroid:nth-child(1) { transform: rotate(-2deg); }
+    .parlor-polaroid:nth-child(2) { transform: translateY(-6px) rotate(1deg); }
+    .parlor-polaroid:nth-child(3) { transform: rotate(2.2deg); }
+
+    .parlor-polaroid:hover {
+      transform: translateY(-8px) rotate(0deg);
+    }
+
+    .parlor-polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .parlor-polaroid-note {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .parlor-polaroid-city {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .parlor-eco-bar {
+      margin: 22px 0 28px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 16px 22px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .parlor-eco-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .parlor-eco-pebble {
+      background: var(--bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--walnut);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .parlor-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .parlor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .parlor-card-img {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .parlor-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Signature Punched-Hole Garment Hangtag Badge */
+    .hangtag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px 5px 8px;
+      border-radius: 6px 12px 12px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px dashed currentColor;
+      width: fit-content;
+    }
+
+    .hangtag-hole {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       OPTION 3 STYLES: SUNDAY LIFESTYLE LOOKBOOK (BROADSHEET)
+       ========================================================================== */
+    .lookbook-masthead {
+      padding-top: 14px;
+    }
+
+    .lookbook-topline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .lookbook-titlebar {
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--rule-strong);
+    }
+
+    .lookbook-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lookbook-wordmark span {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lookbook-subnav {
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lookbook-hero {
+      padding: 28px 0;
+      border-bottom: 2px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 940px) {
+      .lookbook-hero {
+        grid-template-columns: 1.85fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .lookbook-lead-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 640px) {
+      .lookbook-lead-feature {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .lookbook-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .lookbook-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .lookbook-standfirst {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .lookbook-sidebar {
+      border-top: 1px solid var(--hairline);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 940px) {
+      .lookbook-sidebar {
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid var(--hairline);
+        padding-left: 28px;
+      }
+    }
+
+    .lookbook-ledger-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 16px;
+    }
+
+    .lookbook-ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--hairline);
+      font-size: 13px;
+    }
+
+    .lookbook-ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Borderless Lookbook Product Item */
+    .lookbook-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lookbook-item-img {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .lookbook-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 400ms ease;
+    }
+
+    .lookbook-item:hover .lookbook-item-img img {
+      transform: scale(1.03);
+    }
+
+    .lookbook-item-meta {
+      padding-top: 4px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ==========================================================================
+       SHARED CATALOG FILTER BAR & GRID
+       ========================================================================== */
+    .catalog-section {
+      padding-top: 32px;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .cat-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .cat-chip {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      color: #FAF7F0;
+      border-color: var(--primary);
+    }
+
+    .fair-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fair-toggle.active {
+      background: var(--primary);
+      color: #FAF7F0;
+      border-color: var(--primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 840px) {
+      .product-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .product-grid.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* Badges shared semantics */
+    .status-fair {
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .status-steal {
+      background: var(--primary);
+      color: #FAF7F0;
+    }
+
+    .status-gorengan {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    /* ==========================================================================
+       FLOATING TWEAKS PANEL (web-design-engineer spec)
+       ========================================================================== */
+    .tweaks-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      background: #231C18;
+      color: #F5EFE6;
+      border: 1px solid rgba(255, 245, 230, 0.2);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tweaks-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 64px;
+      width: 288px;
+      background: rgba(28, 22, 19, 0.96);
+      backdrop-filter: blur(14px);
+      color: #F5EFE6;
+      border-radius: 14px;
+      padding: 16px;
+      z-index: 950;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 245, 230, 0.14);
+      font-size: 12.5px;
+    }
+
+    .tweaks-panel[hidden] {
+      display: none;
+    }
+
+    .tweaks-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 245, 230, 0.12);
+    }
+
+    .tweak-row {
+      margin-bottom: 13px;
+    }
+
+    .tweak-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .tweak-label {
+      display: flex;
+      justify-content: space-between;
+      color: #D7CABC;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .tweak-select, .tweak-range {
+      width: 100%;
+    }
+
+    .tweak-select {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F5EFE6;
+      border: 1px solid rgba(255, 245, 230, 0.18);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Demo Direction Switcher -->
+  <div class="demo-bar" role="region" aria-label="Pemilih Arah Desain">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-title">
+        <span class="demo-pill-tag">Design Prototype</span>
+        <span>Pilih arah visual Lemari (tekan tombol <strong>0–3</strong>):</span>
+      </div>
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab active" data-mode="compare">0 · Bandingkan Ketiganya</button>
+        <button type="button" class="demo-tab" data-mode="atelier">1 · Sunlit Linen &amp; Teak</button>
+        <button type="button" class="demo-tab" data-mode="parlor">2 · Cozy Thrift Parlor</button>
+        <button type="button" class="demo-tab" data-mode="lookbook">3 · Sunday Lookbook</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Root -->
+  <div id="demo-root"></div>
+
+  <!-- Floating Tweaks Button & Hidden Panel -->
+  <button type="button" class="tweaks-fab" id="tweaks-toggle" aria-expanded="false">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+      <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+      <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+      <line x1="17" y1="16" x2="23" y2="16"></line>
+    </svg>
+    <span>Tweaks</span>
+  </button>
+
+  <div class="tweaks-panel" id="tweaks-panel" hidden>
+    <div class="tweaks-head">
+      <span>Tweaks</span>
+      <button type="button" id="tweaks-close" style="background:none;border:none;color:#D7CABC;cursor:pointer;font-size:15px;">✕</button>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-mode"><span>Visual Direction</span></label>
+      <select id="tw-mode" class="tweak-select">
+        <option value="compare">0 · Bandingkan Ketiganya</option>
+        <option value="atelier">1 · Sunlit Linen &amp; Teak Atelier</option>
+        <option value="parlor">2 · Cozy Neighborhood Parlor</option>
+        <option value="lookbook">3 · Sunday Lifestyle Lookbook</option>
+      </select>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-warmth">
+        <span>Kehangatan Kertas (Warmth)</span>
+        <span id="tw-warmth-val" class="tabular">0%</span>
+      </label>
+      <input id="tw-warmth" class="tweak-range" type="range" min="0" max="60" value="0" />
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" style="align-items:center;cursor:pointer;">
+        <span>Tampilkan Cuplikan Cerita di Card</span>
+        <input id="tw-story" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div class="tweak-row">
+      <label class="tweak-label" for="tw-cols"><span>Kerapatan Katalog Desktop</span></label>
+      <select id="tw-cols" class="tweak-select">
+        <option value="cols-3">Airy · 3 Kolom Besar</option>
+        <option value="cols-4">Compact · 4 Kolom</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    // Official Lemari Two-Door Wardrobe SVG Mark
+    function lemariLogoSvg(size = 20) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 4.5h17" />
+          <rect x="5" y="4.5" width="14" height="15" rx="1" />
+          <line x1="12" y1="4.5" x2="12" y2="19.5" />
+          <path d="M6.75 17V9a1.5 1.5 0 0 1 3 0v8" />
+          <path d="M14.25 17V9a1.5 1.5 0 0 1 3 0v8" />
+          <circle cx="10.75" cy="12.5" r="0.45" />
+          <circle cx="13.25" cy="12.5" r="0.45" />
+          <line x1="6.75" y1="19.5" x2="6.75" y2="21.5" />
+          <line x1="17.25" y1="19.5" x2="17.25" y2="21.5" />
+        </svg>
+      `;
+    }
+
+    // Real catalog items from src/data/mockProducts.ts
+    const PRODUCTS = [
+      {
+        id: 'prod-02',
+        title: 'Linen Blend Relaxed Shirt Sage',
+        brand: 'Zara',
+        category: 'atasan',
+        size: 'M',
+        price: 'Rp 340.000',
+        retail: 'Rp 599.000',
+        status: 'fair',
+        badge: 'Harga Wajar',
+        seller: 'Raka · Bandung',
+        story: 'Beli impulsif waktu diskon akhir bulan, tag harga masih nempel rapi.',
+        image: './images/prod-02.jpg'
+      },
+      {
+        id: 'prod-03',
+        title: 'Coach Jacket Windbreaker Navy',
+        brand: 'Erigo',
+        category: 'outerwear',
+        size: 'L',
+        price: 'Rp 95.000',
+        retail: 'Rp 350.000',
+        status: 'steal',
+        badge: 'Steal Deal',
+        seller: 'Bagas · Bandung',
+        story: 'Teman setia motoran sore di Bandung. Dilepas ramah biar cepat kepakai lagi.',
+        image: './images/prod-03.webp'
+      },
+      {
+        id: 'prod-06',
+        title: 'Gazelle Low Black White',
+        brand: 'Compass',
+        category: 'sepatu',
+        size: '42',
+        price: 'Rp 235.000',
+        retail: 'Rp 408.000',
+        status: 'fair',
+        badge: 'Harga Wajar',
+        seller: 'Kevin · Tangerang',
+        story: 'Baru dipakai tiga kali ke pameran seni, sol bawah bersih dan boks lengkap.',
+        image: './images/prod-06.jpg'
+      },
+      {
+        id: 'prod-10',
+        title: 'Oversized Corduroy Shacket Terracotta',
+        brand: 'Cottonink',
+        category: 'outerwear',
+        size: 'M',
+        price: 'Rp 195.000',
+        retail: 'Rp 529.000',
+        status: 'fair',
+        badge: 'Harga Wajar',
+        seller: 'Maya · Depok',
+        story: 'Outer andalan ruangan ber-AC dingin. Tekstur corduroy lembut & kancing lengkap.',
+        image: './images/prod-10.jpg'
+      },
+      {
+        id: 'prod-05',
+        title: '511 Slim Fit Denim Indigo',
+        brand: "Levi's",
+        category: 'bawahan',
+        size: '31',
+        price: 'Rp 435.000',
+        retail: 'Rp 799.000',
+        status: 'fair',
+        badge: 'Harga Wajar',
+        seller: 'Fajar · Surabaya',
+        story: 'Baru dicuci dua kali metode rendam dingin supaya warnanya tetap pekat.',
+        image: './images/prod-05.webp'
+      },
+      {
+        id: 'prod-07',
+        title: 'Story Kitadake Running Cream',
+        brand: 'Kanky',
+        category: 'sepatu',
+        size: '41',
+        price: 'Rp 245.000',
+        retail: 'Rp 338.000',
+        status: 'fair',
+        badge: 'Harga Wajar',
+        seller: 'Tari · Bekasi',
+        story: 'Salah pilih ukuran waktu rilis online, tag masih terpasang dan ringan dipakai.',
+        image: './images/prod-07.jpg'
+      },
+      {
+        id: 'prod-11',
+        title: 'Heavyweight Work Shirt Khaki',
+        brand: 'Carhartt Vintage',
+        category: 'atasan',
+        size: 'L',
+        price: 'Rp 445.000',
+        retail: 'Rp 850.000',
+        status: 'gorengan',
+        badge: 'Harga Gorengan',
+        seller: 'Gilang · Jakarta Barat',
+        story: 'Kemeja kerja kanvas tebal warna khaki dengan karakter fading halus.',
+        image: './images/prod-11.webp'
+      },
+      {
+        id: 'prod-12',
+        title: 'Corduroy Mini Sling Bag Hitam',
+        brand: 'Roughneck 1991',
+        category: 'tas',
+        size: 'One Size',
+        price: 'Rp 125.000',
+        retail: 'Rp 280.000',
+        status: 'gorengan',
+        badge: 'Harga Gorengan',
+        seller: 'Aldi · Semarang',
+        story: 'Tas selempang ringkas buat konser dan festival musik, ritsleting YKK lancar.',
+        image: './images/prod-12.jpg'
+      }
+    ];
+
+    const state = {
+      mode: 'compare',
+      warmth: 0,
+      showStory: true,
+      cols: 'cols-3',
+      category: 'all',
+      fairOnly: false
+    };
+
+    function filteredProducts() {
+      return PRODUCTS.filter((p) => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.fairOnly && p.status === 'gorengan') return false;
+        return true;
+      });
+    }
+
+    function statusClass(status) {
+      if (status === 'steal') return 'status-steal';
+      if (status === 'gorengan') return 'status-gorengan';
+      return 'status-fair';
+    }
+
+    function renderFilterToolbar() {
+      const cats = [
+        ['all', 'Semua Koleksi'],
+        ['atasan', 'Atasan'],
+        ['outerwear', 'Outerwear'],
+        ['bawahan', 'Bawahan'],
+        ['sepatu', 'Sepatu'],
+        ['tas', 'Tas']
+      ];
+      return `
+        <div class="filter-toolbar">
+          <div class="cat-chips">
+            ${cats.map(([key, label]) => `
+              <button type="button" class="cat-chip ${state.category === key ? 'active' : ''}" data-cat="${key}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>
+          <button type="button" class="fair-toggle ${state.fairOnly ? 'active' : ''}" data-action="toggle-fair">
+            <span>✓ Hanya Harga Wajar (#antigorenggoreng)</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER MODE 0: SIDE-BY-SIDE COMPARISON
+       ------------------------------------------------------------------------ */
+    function renderCompareView() {
+      const sample = PRODUCTS[0];
+      return `
+        <div class="compare-shell">
+          <div class="compare-container">
+            <div class="compare-header">
+              <h1>Tiga Karakter Kehangatan untuk Lemari</h1>
+              <p>
+                Ketiga opsi di bawah sama-sama membuang kotak putih kaku &amp; bola gradien SaaS, menggantinya dengan warna dasar hangat, foto pakaian asli, dan angka <em>tabular-nums</em>. Klik salah satu kolom untuk merasakan halaman penuhnya.
+              </p>
+            </div>
+
+            <div class="compare-grid">
+              <!-- COLUMN 1: ATELIER -->
+              <article class="compare-col theme-atelier" style="border-radius:10px;">
+                <div>
+                  <div class="compare-col-head">
+                    <div class="compare-school-tag">Opsi 1 · Editorial / Minimalist</div>
+                    <h2 class="compare-col-title">Sunlit Linen &amp; Teak Atelier</h2>
+                    <p class="compare-col-desc">Tenang, hangat seperti butik kain linen &amp; kayu jati di Kemang. Garis tipis 1px tanpa bayangan berat.</p>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#F4EFE6"></span>Linen #F4EFE6</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#3E5641"></span>Tea Olive</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#B85D43"></span>Clay</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#5C4033"></span>Teak</span>
+                    </div>
+                  </div>
+
+                  <div class="compare-stage">
+                    <div>
+                      <div class="atelier-kicker" style="margin-bottom:8px;">KURASI HARIAN · #ANTIGORENGGORENG</div>
+                      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:400;line-height:1.15;">
+                        Buka pintu lemari, beri pakaian terawat <em>rumah keduanya.</em>
+                      </h3>
+                    </div>
+
+                    <div style="border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:10px 0;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+                      <span>Jejak Hijau</span>
+                      <span class="tabular"><strong style="color:var(--ink);">1.250</strong> helai · <strong style="color:var(--ink);">3,95 jt</strong> L air</span>
+                    </div>
+
+                    <div class="atelier-card">
+                      <div style="display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;">
+                        <div class="atelier-card-img" style="aspect-ratio:3/4;">
+                          <img src="${sample.image}" alt="${sample.title}" />
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">${sample.brand} · Ukuran ${sample.size}</div>
+                          <div style="font-family:var(--font-display);font-size:17px;line-height:1.25;">${sample.title}</div>
+                          <div style="font-size:12px;color:var(--muted);font-style:italic;">"${sample.story}"</div>
+                          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                            <span class="tabular" style="font-weight:700;font-size:15px;">${sample.price}</span>
+                            <span class="pill-badge status-fair" style="border-radius:4px;">✓ ${sample.badge}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="compare-open-btn" data-open-mode="atelier" style="background:var(--primary);color:#FAF6EE;">
+                  <span>Buka Demo Penuh Opsi 1</span>
+                  <span>→</span>
+                </button>
+              </article>
+
+              <!-- COLUMN 2: PARLOR -->
+              <article class="compare-col theme-parlor" style="border-radius:26px;box-shadow:0 14px 34px rgba(74,48,32,0.08);">
+                <div>
+                  <div class="compare-col-head">
+                    <div class="compare-school-tag">Opsi 2 · Warm Humanist</div>
+                    <h2 class="compare-col-title">Cozy Neighborhood Parlor</h2>
+                    <p class="compare-col-desc">Empuk, membulat, ramah seperti tukar baju di ruang tamu sahabat. Bayangan hangat &amp; label hangtag jahit.</p>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#FBF5EA"></span>Oat #FBF5EA</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#F8E2C8"></span>Apricot</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#3A5A40"></span>Moss</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#CC6B49"></span>Terracotta</span>
+                    </div>
+                  </div>
+
+                  <div class="compare-stage">
+                    <div style="background:linear-gradient(135deg,#F3E6D3,#F9E3CE);padding:16px;border-radius:20px;">
+                      <span class="parlor-soft-chip" style="display:inline-block;margin-bottom:8px;padding:4px 10px;font-size:11px;">#antigorenggoreng</span>
+                      <h3 style="font-family:var(--font-display);font-size:25px;font-weight:600;line-height:1.18;">
+                        Belanja preloved serasa main ke lemari sahabat.
+                      </h3>
+                    </div>
+
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <span class="parlor-eco-pebble" style="background:var(--surface);box-shadow:var(--shadow-warm);">
+                        <strong class="tabular">1.250</strong> pakaian diselamatkan
+                      </span>
+                      <span class="parlor-eco-pebble" style="background:var(--surface);box-shadow:var(--shadow-warm);">
+                        <strong class="tabular">~7.880 kg</strong> CO₂
+                      </span>
+                    </div>
+
+                    <div class="parlor-card" style="border-radius:20px;">
+                      <div style="display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;">
+                        <div class="parlor-card-img" style="border-radius:14px;">
+                          <img src="${sample.image}" alt="${sample.title}" />
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;">
+                            <span>${sample.brand} · ${sample.size}</span>
+                            <span>${sample.seller}</span>
+                          </div>
+                          <div style="font-family:var(--font-display);font-size:16px;font-weight:600;line-height:1.25;">${sample.title}</div>
+                          <div class="tabular" style="font-weight:700;font-size:15px;">${sample.price}</div>
+                          <span class="hangtag status-fair">
+                            <span class="hangtag-hole"></span>
+                            <span>${sample.badge}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="compare-open-btn" data-open-mode="parlor" style="background:var(--primary);color:#FFFDF8;">
+                  <span>Buka Demo Penuh Opsi 2</span>
+                  <span>→</span>
+                </button>
+              </article>
+
+              <!-- COLUMN 3: LOOKBOOK -->
+              <article class="compare-col theme-lookbook" style="border-radius:3px;">
+                <div>
+                  <div class="compare-col-head" style="border-bottom:2px solid var(--rule-strong);">
+                    <div class="compare-school-tag">Opsi 3 · Editorial Lookbook</div>
+                    <h2 class="compare-col-title">Sunday Lifestyle Lookbook</h2>
+                    <p class="compare-col-desc">Hangat seperti majalah akhir pekan (NYT Cooking / Monocle). Grid foto tanpa kotak kaku &amp; buku besar transparan.</p>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#F3EDE2"></span>Newsprint</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#2F4B3C"></span>Forest Ink</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#A84E32"></span>Sienna Rule</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#1F1C18"></span>Sepia Ink</span>
+                    </div>
+                  </div>
+
+                  <div class="compare-stage">
+                    <div style="border-bottom:1px solid var(--hairline);padding-bottom:12px;">
+                      <div class="lookbook-eyebrow" style="margin-bottom:4px;">EDISI MINGGU · #ANTIGORENGGORENG</div>
+                      <h3 style="font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1.15;">
+                        Harga jujur, cerita utuh—antitesis fast fashion.
+                      </h3>
+                    </div>
+
+                    <div class="lookbook-ledger-box" style="padding:10px 12px;">
+                      <div class="lookbook-ledger-row" style="padding:4px 0;">
+                        <span style="color:var(--muted);">Pakaian Nyawa Kedua</span>
+                        <strong class="tabular">1.250 helai</strong>
+                      </div>
+                      <div class="lookbook-ledger-row" style="padding:4px 0;">
+                        <span style="color:var(--muted);">Air Dihemat (Estimasi)</span>
+                        <strong class="tabular">3.952.700 L</strong>
+                      </div>
+                    </div>
+
+                    <div class="lookbook-item">
+                      <div style="display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start;">
+                        <div class="lookbook-item-img">
+                          <img src="${sample.image}" alt="${sample.title}" />
+                        </div>
+                        <div class="lookbook-item-meta" style="border-top:2px solid var(--rule-strong);padding-top:6px;display:flex;flex-direction:column;gap:5px;">
+                          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">${sample.brand} · UKURAN ${sample.size}</div>
+                          <div style="font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.25;">${sample.title}</div>
+                          <div style="font-size:12px;color:var(--muted);">${sample.seller}</div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                            <span class="tabular" style="font-weight:700;font-size:15px;">${sample.price}</span>
+                            <span style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);border:1px solid var(--primary);padding:2px 6px;">${sample.badge}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="compare-open-btn" data-open-mode="lookbook" style="background:var(--rule-strong);color:#FAF7F0;">
+                  <span>Buka Demo Penuh Opsi 3</span>
+                  <span>→</span>
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER OPTION 1: SUNLIT LINEN & TEAK ATELIER
+       ------------------------------------------------------------------------ */
+    function renderAtelierView() {
+      const items = filteredProducts();
+      return `
+        <div class="page-wrap theme-atelier">
+          <header class="atelier-nav">
+            <div class="container atelier-nav-inner">
+              <div class="atelier-brand">
+                <span style="color:var(--walnut);display:inline-flex;">${lemariLogoSvg(24)}</span>
+                <span class="atelier-brand-word">Lemari</span>
+              </div>
+
+              <nav class="atelier-links" aria-label="Navigasi">
+                <button type="button" class="atelier-link active">Jelajah Koleksi</button>
+                <button type="button" class="atelier-link">Ruang Tawar &amp; Lelang</button>
+                <button type="button" class="atelier-link">Jejak Hijau</button>
+              </nav>
+
+              <div style="display:flex;align-items:center;gap:10px;">
+                <button type="button" class="atelier-cta">+ Titip Jual</button>
+                <button type="button" class="atelier-cta-outline">Attar</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="container">
+            <section class="atelier-hero">
+              <div>
+                <div class="atelier-kicker">Mindful Preloved Indonesia · #antigorenggoreng</div>
+                <h1 class="atelier-h1">
+                  Buka pintu lemari, beri pakaian terawat <em>nyawa keduanya.</em>
+                </h1>
+                <p class="atelier-lead">
+                  Setiap pakaian punya cerita yang belum selesai. Lemari menjaga harga preloved tetap membumi lewat <strong>Fair Price Engine</strong>—tanpa gorengan harga, hangat dari satu lemari ke lemari berikutnya.
+                </p>
+                <div class="atelier-hero-actions">
+                  <button type="button" class="atelier-cta" style="padding:12px 22px;font-size:13px;">Mulai Jual Barang</button>
+                  <button type="button" class="atelier-cta-outline" style="padding:12px 22px;font-size:13px;">Masuk ke Ruang Tawar →</button>
+                </div>
+              </div>
+
+              <div class="atelier-collage">
+                <div class="atelier-frame">
+                  <img src="./images/prod-02.jpg" alt="Linen Blend Relaxed Shirt Sage" />
+                  <div class="atelier-frame-cap">
+                    <span>Zara · Linen Shirt</span>
+                    <span class="tabular" style="color:var(--ink);font-weight:600;">Rp 340.000</span>
+                  </div>
+                </div>
+                <div class="atelier-frame">
+                  <img src="./images/prod-10.jpg" alt="Oversized Corduroy Shacket Terracotta" />
+                  <div class="atelier-frame-cap">
+                    <span>Cottonink · Shacket</span>
+                    <span class="tabular" style="color:var(--ink);font-weight:600;">Rp 195.000</span>
+                  </div>
+                </div>
+                <div class="atelier-story-note">
+                  <em>“Beli impulsif waktu diskon akhir bulan, tag harga masih nempel rapi. Semoga ketemu pemilik baru yang sering memakainya.”</em>
+                  <div class="atelier-story-meta">Cerita Barang · Dari Lemari Raka di Bandung</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="atelier-ribbon" aria-label="Jejak Hijau Komunitas">
+              <div class="atelier-ribbon-label">Catatan Jejak Hijau Komunitas (Estimasi)</div>
+              <div class="atelier-ribbon-stats">
+                <div class="atelier-stat-item"><strong class="tabular">1.250</strong> <span>helai diselamatkan</span></div>
+                <div class="atelier-stat-item"><strong class="tabular">3.952.700</strong> <span>liter air dihemat</span></div>
+                <div class="atelier-stat-item"><strong class="tabular">~7.880 kg</strong> <span>CO<sub>2</sub> dicegah</span></div>
+              </div>
+            </section>
+
+            <section class="catalog-section">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;">
+                <h2 style="font-family:var(--font-display);font-size:30px;font-weight:400;">Kurasi Pakaian Hari Ini</h2>
+                <span class="tabular" style="font-size:12.5px;color:var(--muted);">Menampilkan ${items.length} pakaian terkurasi</span>
+              </div>
+
+              ${renderFilterToolbar()}
+
+              <div class="product-grid ${state.cols}">
+                ${items.map((p) => `
+                  <article class="atelier-card">
+                    <div class="atelier-card-img">
+                      <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                    </div>
+                    <div style="padding:2px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:space-between;">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);">
+                          <span>${p.brand}</span>
+                          <span>Ukuran ${p.size}</span>
+                        </div>
+                        <h3 style="margin-top:4px;font-family:var(--font-display);font-size:18px;font-weight:400;line-height:1.25;">${p.title}</h3>
+                        ${state.showStory ? `<p style="margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted);">“${p.story}”</p>` : ''}
+                      </div>
+                      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--hairline);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                        <div>
+                          <div class="tabular" style="font-weight:700;font-size:15px;">${p.price}</div>
+                          <div style="font-size:11px;color:var(--muted);">${p.seller}</div>
+                        </div>
+                        <span class="pill-badge ${statusClass(p.status)}" style="border-radius:4px;">${p.badge}</span>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER OPTION 2: COZY NEIGHBORHOOD THRIFT PARLOR
+       ------------------------------------------------------------------------ */
+    function renderParlorView() {
+      const items = filteredProducts();
+      return `
+        <div class="page-wrap theme-parlor">
+          <header class="parlor-nav">
+            <div class="container">
+              <div class="parlor-nav-bar">
+                <div class="parlor-brand">
+                  <span class="parlor-logo-badge">${lemariLogoSvg(20)}</span>
+                  <span class="parlor-brand-word">Lemari</span>
+                </div>
+
+                <nav class="parlor-pills" aria-label="Navigasi">
+                  <button type="button" class="parlor-pill active">Jelajah</button>
+                  <button type="button" class="parlor-pill">Ruang Tawar · Lelang</button>
+                  <button type="button" class="parlor-pill">Profil Attar</button>
+                </nav>
+
+                <button type="button" class="parlor-btn">+ Buka Lemarimu</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="container">
+            <section class="parlor-hero">
+              <div>
+                <div class="parlor-tag-row">
+                  <span class="parlor-soft-chip">Mindful Preloved</span>
+                  <span class="parlor-soft-chip" style="color:var(--accent);">#antigorenggoreng</span>
+                </div>
+                <h1 class="parlor-h1">
+                  Belanja pakaian preloved serasa main ke kamar sahabat sendiri.
+                </h1>
+                <p class="parlor-lead">
+                  Hangat, jujur, dan bebas harga gorengan. Setiap pakaian dicek oleh <strong>Fair Price Engine</strong> dan datang bersama cerita singkat dari pemilik sebelumnya.
+                </p>
+                <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="button" class="parlor-btn" style="padding:12px 22px;font-size:14px;">Mulai Jual Barang</button>
+                  <button type="button" class="parlor-btn-soft" style="padding:12px 22px;font-size:14px;">Intip Bursa &amp; Lelang →</button>
+                </div>
+              </div>
+
+              <div class="parlor-polaroids">
+                <div class="parlor-polaroid">
+                  <img src="./images/prod-06.jpg" alt="Compass Gazelle" />
+                  <div class="parlor-polaroid-note">Compass Gazelle</div>
+                  <div class="parlor-polaroid-city tabular">Rp 235.000 · Kevin</div>
+                </div>
+                <div class="parlor-polaroid">
+                  <img src="./images/prod-03.webp" alt="Coach Jacket Erigo" />
+                  <div class="parlor-polaroid-note">Erigo Jacket</div>
+                  <div class="parlor-polaroid-city tabular">Rp 95.000 · Steal!</div>
+                </div>
+                <div class="parlor-polaroid">
+                  <img src="./images/rt-04.jpg" alt="Kebaya Tenun" />
+                  <div class="parlor-polaroid-note">Kebaya Tenun</div>
+                  <div class="parlor-polaroid-city tabular">Lelang · Kirana</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="parlor-eco-bar" aria-label="Jejak Hijau">
+              <div>
+                <div style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink);">
+                  Jejak Hijau Komunitas Kita
+                </div>
+                <div style="font-size:12.5px;color:var(--muted);">Estimasi dampak positif dari pakaian yang berpindah tangan dengan hangat</div>
+              </div>
+              <div class="parlor-eco-pills">
+                <span class="parlor-eco-pebble"><strong class="tabular" style="color:var(--ink);">1.250 helai</strong> nyawa kedua</span>
+                <span class="parlor-eco-pebble"><strong class="tabular" style="color:var(--primary);">3.952.700 L</strong> air dihemat</span>
+                <span class="parlor-eco-pebble"><strong class="tabular" style="color:var(--ink);">~7.880 kg</strong> CO<sub>2</sub> dicegah</span>
+              </div>
+            </section>
+
+            <section>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;">
+                <h2 style="font-family:var(--font-display);font-size:28px;font-weight:600;">Baru Keluar dari Lemari</h2>
+                <span class="tabular" style="font-size:13px;color:var(--muted);">${items.length} temuan hangat</span>
+              </div>
+
+              ${renderFilterToolbar()}
+
+              <div class="product-grid ${state.cols}">
+                ${items.map((p) => `
+                  <article class="parlor-card">
+                    <div>
+                      <div class="parlor-card-img">
+                        <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                      </div>
+                      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600;">
+                        <span>${p.brand} · ${p.size}</span>
+                        <span style="background:var(--bg);padding:2px 8px;border-radius:999px;">${p.seller}</span>
+                      </div>
+                      <h3 style="margin-top:6px;font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.3;">${p.title}</h3>
+                      ${state.showStory ? `<p style="margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--muted);">“${p.story}”</p>` : ''}
+                    </div>
+
+                    <div style="padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                      <span class="tabular" style="font-size:16px;font-weight:700;color:var(--ink);">${p.price}</span>
+                      <span class="hangtag ${statusClass(p.status)}">
+                        <span class="hangtag-hole"></span>
+                        <span>${p.badge}</span>
+                      </span>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER OPTION 3: SUNDAY LIFESTYLE LOOKBOOK
+       ------------------------------------------------------------------------ */
+    function renderLookbookView() {
+      const items = filteredProducts();
+      return `
+        <div class="page-wrap theme-lookbook">
+          <header class="lookbook-masthead container">
+            <div class="lookbook-topline">
+              <span>Edisi Katalog Komunitas · Bahasa Indonesia</span>
+              <span class="tabular">1.250 Pakaian Diselamatkan · #antigorenggoreng</span>
+            </div>
+
+            <div class="lookbook-titlebar">
+              <div class="lookbook-wordmark">
+                <span style="color:var(--primary);display:inline-flex;">${lemariLogoSvg(28)}</span>
+                <span>Lemari</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <button type="button" style="background:transparent;border:1px solid var(--rule-strong);padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;border-radius:3px;">
+                  Ruang Tawar (5 Aktif)
+                </button>
+                <button type="button" style="background:var(--primary);color:#FAF7F0;border:1px solid var(--primary);padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;border-radius:3px;">
+                  + Pasang Jualan
+                </button>
+              </div>
+            </div>
+
+            <nav class="lookbook-subnav" aria-label="Navigasi Utama">
+              <div style="display:flex;gap:22px;font-weight:600;">
+                <span style="color:var(--ink);text-decoration:underline;text-underline-offset:6px;">Jelajah Katalog</span>
+                <span style="color:var(--muted);cursor:pointer;">Bursa Tawar &amp; Lelang</span>
+                <span style="color:var(--muted);cursor:pointer;">Profil &amp; Riwayat Attar</span>
+              </div>
+              <span style="color:var(--muted);font-size:12px;font-style:italic;">Satu pakaian, dua nyawa, harga tetap masuk akal.</span>
+            </nav>
+          </header>
+
+          <main class="container">
+            <section class="lookbook-hero">
+              <div class="lookbook-lead-feature">
+                <div>
+                  <div class="lookbook-eyebrow">Sorotan Minggu Ini · Mindful Preloved</div>
+                  <h1 class="lookbook-h1">
+                    Harga jujur dan cerita utuh, tanpa drama markup preloved.
+                  </h1>
+                  <p class="lookbook-standfirst">
+                    “Kami membangun Lemari supaya mencari jaket lawas atau kemeja kerja harian terasa senyaman membuka majalah akhir pekan—transparan dari harga ritel hingga jejak airnya.”
+                  </p>
+                  <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="button" style="background:var(--rule-strong);color:#FAF7F0;border:none;padding:11px 20px;font-size:13px;font-weight:600;cursor:pointer;border-radius:3px;">
+                      Mulai Jual dengan Fair Price
+                    </button>
+                    <button type="button" style="background:var(--surface);color:var(--ink);border:1px solid var(--hairline);padding:11px 18px;font-size:13px;font-weight:600;cursor:pointer;border-radius:3px;">
+                      Buka Ruang Tawar →
+                    </button>
+                  </div>
+                </div>
+
+                <figure style="background:var(--surface);padding:12px;border:1px solid var(--hairline);">
+                  <img src="./images/rt-01.webp" alt="Carhartt Detroit Jacket 1999" style="width:100%;aspect-ratio:4/5;object-fit:cover;" />
+                  <figcaption style="margin-top:10px;font-size:12px;line-height:1.45;color:var(--muted);">
+                    <strong style="color:var(--ink);">Ruang Tawar Pilihan:</strong> Detroit Jacket J97 Moss Green (1999) dari koleksi Bima Sakti, Jakarta Selatan · Bid Tertinggi <span class="tabular" style="color:var(--ink);font-weight:600;">Rp 2.150.000</span>.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <aside class="lookbook-sidebar">
+                <div class="lookbook-eyebrow" style="margin-bottom:0;">Buku Besar Jejak Hijau (Estimasi)</div>
+                <div class="lookbook-ledger-box">
+                  <div class="lookbook-ledger-row">
+                    <span style="color:var(--muted);">Pakaian Diberi Nyawa Kedua</span>
+                    <strong class="tabular">1.250 helai</strong>
+                  </div>
+                  <div class="lookbook-ledger-row">
+                    <span style="color:var(--muted);">Penghematan Air Tekstil</span>
+                    <strong class="tabular">3.952.700 liter</strong>
+                  </div>
+                  <div class="lookbook-ledger-row">
+                    <span style="color:var(--muted);">Emisi Karbon Dicegah</span>
+                    <strong class="tabular">~7.880 kg CO<sub>2</sub></strong>
+                  </div>
+                </div>
+
+                <div style="padding:14px 16px;background:var(--surface-2);font-size:12.5px;line-height:1.55;color:var(--ink);">
+                  <strong>Cara Kerja #antigorenggoreng:</strong> Harga jual dibandingkan otomatis dengan harga ritel baru, usia pakai, kondisi, dan tier brand (±15% rentang wajar).
+                </div>
+              </aside>
+            </section>
+
+            <section class="catalog-section">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;">
+                <h2 style="font-family:var(--font-display);font-size:28px;font-weight:700;">Indeks Katalog Jelajah</h2>
+                <span class="tabular" style="font-size:12.5px;color:var(--muted);">${items.length} dari ${PRODUCTS.length} barang ditampilkan</span>
+              </div>
+
+              ${renderFilterToolbar()}
+
+              <div class="product-grid ${state.cols}">
+                ${items.map((p) => `
+                  <article class="lookbook-item">
+                    <div class="lookbook-item-img">
+                      <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                    </div>
+                    <div class="lookbook-item-meta">
+                      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">
+                        <span>${p.brand} · ${p.size}</span>
+                        <span>${p.seller}</span>
+                      </div>
+                      <h3 style="margin-top:5px;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.25;">${p.title}</h3>
+                      ${state.showStory ? `<p style="margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--muted);">“${p.story}”</p>` : ''}
+                      <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                        <div>
+                          <span class="tabular" style="font-weight:700;font-size:15.5px;">${p.price}</span>
+                          <span class="tabular" style="font-size:11px;color:var(--muted);text-decoration:line-through;margin-left:5px;">${p.retail}</span>
+                        </div>
+                        <span class="${statusClass(p.status)}" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:3px 7px;border-radius:2px;">
+                          ${p.badge}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          </main>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       MASTER RENDER & INTERACTIONS
+       ------------------------------------------------------------------------ */
+    function render() {
+      document.documentElement.style.setProperty('--warmth-shift', `${state.warmth}%`);
+
+      document.querySelectorAll('.demo-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      const twMode = document.getElementById('tw-mode');
+      if (twMode.value !== state.mode) twMode.value = state.mode;
+
+      const root = document.getElementById('demo-root');
+      if (state.mode === 'compare') {
+        root.innerHTML = renderCompareView();
+      } else if (state.mode === 'atelier') {
+        root.innerHTML = renderAtelierView();
+      } else if (state.mode === 'parlor') {
+        root.innerHTML = renderParlorView();
+      } else {
+        root.innerHTML = renderLookbookView();
+      }
+    }
+
+    function setMode(nextMode) {
+      state.mode = nextMode;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('.demo-tab');
+      if (tabBtn) {
+        setMode(tabBtn.dataset.mode);
+        return;
+      }
+
+      const openBtn = e.target.closest('[data-open-mode]');
+      if (openBtn) {
+        setMode(openBtn.dataset.openMode);
+        return;
+      }
+
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) {
+        state.category = catBtn.dataset.cat;
+        render();
+        return;
+      }
+
+      const fairBtn = e.target.closest('[data-action="toggle-fair"]');
+      if (fairBtn) {
+        state.fairOnly = !state.fairOnly;
+        render();
+        return;
+      }
+    });
+
+    // Keyboard shortcuts 0, 1, 2, 3
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === '0') setMode('compare');
+      if (e.key === '1') setMode('atelier');
+      if (e.key === '2') setMode('parlor');
+      if (e.key === '3') setMode('lookbook');
+    });
+
+    // Tweaks Panel Wiring
+    const tweaksToggle = document.getElementById('tweaks-toggle');
+    const tweaksPanel = document.getElementById('tweaks-panel');
+    const tweaksClose = document.getElementById('tweaks-close');
+
+    tweaksToggle.addEventListener('click', () => {
+      const willOpen = tweaksPanel.hasAttribute('hidden');
+      if (willOpen) {
+        tweaksPanel.removeAttribute('hidden');
+        tweaksToggle.setAttribute('aria-expanded', 'true');
+      } else {
+        tweaksPanel.setAttribute('hidden', '');
+        tweaksToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    tweaksClose.addEventListener('click', () => {
+      tweaksPanel.setAttribute('hidden', '');
+      tweaksToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    document.getElementById('tw-mode').addEventListener('change', (e) => {
+      setMode(e.target.value);
+    });
+
+    document.getElementById('tw-warmth').addEventListener('input', (e) => {
+      state.warmth = Number(e.target.value);
+      document.getElementById('tw-warmth-val').textContent = `${state.warmth}%`;
+      document.documentElement.style.setProperty('--warmth-shift', `${state.warmth}%`);
+    });
+
+    document.getElementById('tw-story').addEventListener('change', (e) => {
+      state.showStory = e.target.checked;
+      render();
+    });
+
+    document.getElementById('tw-cols').addEventListener('change', (e) => {
+      state.cols = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
