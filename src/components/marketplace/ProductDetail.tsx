@@ -1,21 +1,9 @@
 import { useMemo, useState } from 'react';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Droplets,
-  Handshake,
-  Leaf,
-  MapPin,
-  Quote,
-  Shirt,
-  ShoppingBag,
-  Star,
-} from 'lucide-react';
+import { CheckCircle2, Droplets, Shirt } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
 import { useToastStore } from '../../store/useToastStore';
 import {
   AGE_LABELS,
-  BRAND_TIER_LABELS,
   CATEGORY_LABELS,
   CONDITION_LABELS,
   Product,
@@ -24,11 +12,20 @@ import { calculateEcoImpact, evaluateFairPrice } from '../../utils/fairPriceEngi
 import { formatNumberID, formatRupiah } from '../../utils/format';
 import { FairPriceBadge } from '../fair-price/FairPriceBadge';
 import { PriceMeter } from '../fair-price/PriceMeter';
-import { Badge, Button, Card, Modal } from '../ui';
+import { Badge, Button, Modal } from '../ui';
 
 interface ProductDetailProps {
   product: Product;
   onBack: () => void;
+}
+
+function getInitials(name: string): string {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
 }
 
 export function ProductDetail({ product, onBack }: ProductDetailProps) {
@@ -47,6 +44,7 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
 
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [imgFailed, setImgFailed] = useState(false);
+  const [naturalDims, setNaturalDims] = useState<{ w: number; h: number } | null>(null);
 
   const [buyModalOpen, setBuyModalOpen] = useState(false);
   const [purchaseDone, setPurchaseDone] = useState(false);
@@ -119,24 +117,36 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 pb-24 md:pb-0">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-sm font-medium text-lemari-muted hover:text-lemari-text transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-lemari-muted hover:text-lemari-text transition-colors cursor-pointer"
       >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Kembali ke Jelajah</span>
+        <span>←</span>
+        <span>Jelajah</span>
       </button>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left: Photo Gallery */}
-        <div className="lg:col-span-5 space-y-3">
-          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#F2F0EA] border border-lemari-border">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 lg:gap-10 items-start">
+        {/* Left: Photo Gallery (sticky from md+, height-capped on mobile) */}
+        <div className="md:col-span-5 md:sticky md:top-20 space-y-2.5 min-w-0">
+          <div className="relative h-[46vh] max-h-[420px] md:h-auto md:max-h-[540px] md:aspect-[4/5] w-full rounded-[10px] overflow-hidden bg-lemari-well flex items-center justify-center">
             {!imgFailed && currentPhoto ? (
               <img
                 src={currentPhoto}
                 alt={product.title}
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 42vw, 480px"
+                style={
+                  naturalDims
+                    ? { maxWidth: `${naturalDims.w}px`, maxHeight: `${naturalDims.h}px` }
+                    : undefined
+                }
+                onLoad={(e) =>
+                  setNaturalDims({
+                    w: e.currentTarget.naturalWidth,
+                    h: e.currentTarget.naturalHeight,
+                  })
+                }
                 onError={() => setImgFailed(true)}
                 className="w-full h-full object-cover"
               />
@@ -148,10 +158,10 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
             )}
 
             {product.isSold ? (
-              <div className="absolute inset-0 bg-lemari-walnut/60 flex items-center justify-center">
-                <Badge variant="overlay" size="md" className="uppercase tracking-wide font-semibold px-4 py-1.5 text-sm">
+              <div className="absolute inset-0 bg-lemari-text/55 flex items-center justify-center">
+                <span className="px-4 py-1.5 rounded-md bg-lemari-text text-white text-sm font-bold uppercase tracking-wide">
                   Barang Terjual
-                </Badge>
+                </span>
               </div>
             ) : null}
           </div>
@@ -164,12 +174,13 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
                   type="button"
                   onClick={() => {
                     setImgFailed(false);
+                    setNaturalDims(null);
                     setActivePhotoIdx(idx);
                   }}
                   className={[
-                    'w-16 h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0',
+                    'w-16 h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0',
                     activePhotoIdx === idx
-                      ? 'border-lemari-primary'
+                      ? 'border-lemari-text'
                       : 'border-lemari-border opacity-70 hover:opacity-100',
                   ].join(' ')}
                 >
@@ -184,106 +195,53 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
           ) : null}
         </div>
 
-        {/* Right: Info, Price Meter, Cerita Barang & Actions */}
-        <div className="lg:col-span-7 space-y-5">
-          <Card padding="lg" className="space-y-5">
-            {/* Title & Price */}
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="neutral">{product.brand}</Badge>
-                <Badge variant="brand">{BRAND_TIER_LABELS[product.brandTier]}</Badge>
-                <FairPriceBadge evaluation={evaluation} size="md" />
-              </div>
-
-              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-lemari-text leading-tight">
-                {product.title}
-              </h1>
-
-              <div className="flex items-baseline gap-3 pt-1 font-numeric">
-                <span className="text-2xl sm:text-3xl font-bold text-lemari-primary">
-                  {formatRupiah(product.price)}
-                </span>
-                <span className="text-xs text-lemari-muted line-through">
-                  Ritel {formatRupiah(product.retailPrice)}
-                </span>
-              </div>
+        {/* Right: Quiet Shell Info + Label Harga Meter */}
+        <div className="md:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+          {/* Header Block (Title in neutral sans) */}
+          <div className="space-y-1.5">
+            <p className="text-[13px] font-semibold text-lemari-muted">
+              {product.brand} · Ukuran {product.size}
+            </p>
+            <h1 className="text-[22px] sm:text-2xl font-bold text-lemari-text leading-snug tracking-tight">
+              {product.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <span className="font-numeric text-[28px] font-bold text-lemari-text leading-none">
+                {formatRupiah(product.price)}
+              </span>
+              <FairPriceBadge evaluation={evaluation} compact size="md" />
             </div>
+          </div>
 
-            {/* Detail Attributes */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-              <div className="rounded-xl bg-lemari-bg border border-lemari-border p-2.5">
-                <span className="text-lemari-muted block">Kategori</span>
-                <span className="font-semibold text-lemari-text">
-                  {CATEGORY_LABELS[product.category]}
-                </span>
-              </div>
-              <div className="rounded-xl bg-lemari-bg border border-lemari-border p-2.5">
-                <span className="text-lemari-muted block">Ukuran</span>
-                <span className="font-semibold text-lemari-text">{product.size}</span>
-              </div>
-              <div className="rounded-xl bg-lemari-bg border border-lemari-border p-2.5">
-                <span className="text-lemari-muted block">Kondisi</span>
-                <span className="font-semibold text-lemari-text">
-                  {CONDITION_LABELS[product.condition]}
-                </span>
-              </div>
-              <div className="rounded-xl bg-lemari-bg border border-lemari-border p-2.5">
-                <span className="text-lemari-muted block">Usia Barang</span>
-                <span className="font-semibold text-lemari-text">
-                  {AGE_LABELS[product.age]}
-                </span>
-              </div>
+          {/* Label Harga Signature Component */}
+          <PriceMeter
+            evaluation={evaluation}
+            askingPrice={product.price}
+            retailPrice={product.retailPrice}
+            audience="buyer"
+            productMeta={product}
+          />
+
+          {/* Feedback Banner */}
+          {purchaseDone || product.isSold ? (
+            <div className="rounded-[10px] bg-lemari-fair-tint border border-lemari-fair/25 p-3.5 flex items-center gap-2.5 text-sm text-lemari-fair font-semibold">
+              <CheckCircle2 className="w-5 h-5 shrink-0" />
+              <span>
+                {purchaseDone
+                  ? 'Pembelian berhasil dicatat! Jejak Hijau kamu bertambah.'
+                  : 'Barang ini sudah terjual.'}
+              </span>
             </div>
+          ) : null}
 
-            {/* Price Meter */}
-            <PriceMeter
-              evaluation={evaluation}
-              askingPrice={product.price}
-              retailPrice={product.retailPrice}
-              audience="buyer"
-            />
-
-            {/* Jejak Hijau Micro-Badge (Section 6) */}
-            <div className="rounded-2xl bg-lemari-wood-tint/60 border border-lemari-oak/20 px-4 py-3 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-lemari-walnut text-white flex items-center justify-center shrink-0 mt-0.5">
-                <Leaf className="w-4 h-4" />
-              </div>
-              <div className="text-xs sm:text-sm text-lemari-text leading-relaxed">
-                <span className="font-semibold text-lemari-walnut block">
-                  Jejak Hijau Barang Ini
-                </span>
-                Dengan menyelamatkan barang ini, kamu menghemat ~
-                <strong className="font-numeric">
-                  {formatNumberID(ecoImpact.waterLiters)} liter
-                </strong>{' '}
-                air &amp; ~
-                <strong className="font-numeric">
-                  {formatNumberID(ecoImpact.co2Kg)} kg
-                </strong>{' '}
-                CO<sub className="text-[0.7em]">2</sub>.
-              </div>
-            </div>
-
-            {/* Feedback banners after action */}
-            {purchaseDone || product.isSold ? (
-              <div className="rounded-xl bg-lemari-primary-tint border border-lemari-primary/25 p-3.5 flex items-center gap-2.5 text-sm text-lemari-primary font-medium">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span>
-                  {purchaseDone
-                    ? 'Pembelian berhasil dicatat! Jejak Hijau komunitas bertambah.'
-                    : 'Barang ini sudah terjual dan mendapat nyawa kedua.'}
-                </span>
-              </div>
-            ) : null}
-
-            {/* Primary Actions */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+          {/* Primary Actions */}
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <Button
                 variant="primary"
                 size="lg"
                 fullWidth
                 disabled={Boolean(product.isSold)}
-                leftIcon={<ShoppingBag className="w-4 h-4" />}
                 onClick={() => setBuyModalOpen(true)}
               >
                 {product.isSold ? 'Sudah Terjual' : 'Beli Langsung'}
@@ -293,70 +251,128 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
                 size="lg"
                 fullWidth
                 disabled={Boolean(product.isSold)}
-                leftIcon={<Handshake className="w-4 h-4 text-lemari-accent" />}
                 onClick={handleOpenOfferModal}
               >
-                Tawar Tipis (Maks. -15%)
+                Tawar Tipis
               </Button>
             </div>
-          </Card>
+            <p className="text-xs text-lemari-muted">
+              Tawar maks. 15% di bawah harga jual.
+            </p>
+          </div>
 
-          {/* Cerita Barang + Seller Card */}
-          <Card padding="md" className="space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-lemari-accent-tint text-lemari-accent flex items-center justify-center shrink-0">
-                <Quote className="w-4 h-4" />
-              </div>
-              <div className="space-y-1">
-                <h2 className="font-serif text-lg font-semibold text-lemari-text">
-                  Cerita Barang
-                </h2>
-                <p className="text-sm text-lemari-text/90 italic leading-relaxed">
-                  &ldquo;{product.story}&rdquo;
-                </p>
+          {/* Seller Row */}
+          <div className="flex items-center gap-3 py-3 border-y border-lemari-border">
+            <span className="w-9.5 h-9.5 rounded-full bg-lemari-well text-lemari-text text-xs font-bold flex items-center justify-center shrink-0">
+              {getInitials(product.seller.name)}
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-lemari-text truncate">
+                {product.seller.name}
+              </p>
+              <p className="font-numeric text-xs text-lemari-muted">
+                {product.seller.city} · ★ {product.seller.rating.toFixed(1).replace('.', ',')}
+              </p>
+            </div>
+          </div>
+
+          {/* Cerita Barang */}
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-lemari-muted">Cerita Barang</p>
+            <p className="text-sm text-lemari-text leading-relaxed">
+              &ldquo;{product.story}&rdquo;
+            </p>
+          </div>
+
+          {/* 3-Column Compact Specs */}
+          <dl className="grid grid-cols-3 gap-3">
+            <div>
+              <dt className="text-xs font-semibold text-lemari-muted">Kondisi</dt>
+              <dd className="text-sm font-semibold text-lemari-text mt-0.5">
+                {CONDITION_LABELS[product.condition]}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-lemari-muted">Usia</dt>
+              <dd className="text-sm font-semibold text-lemari-text mt-0.5">
+                {AGE_LABELS[product.age]}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-lemari-muted">Kategori</dt>
+              <dd className="text-sm font-semibold text-lemari-text mt-0.5">
+                {CATEGORY_LABELS[product.category]}
+              </dd>
+            </div>
+          </dl>
+
+          {/* Jejak Hijau 1-Line with Info Tooltip */}
+          <div className="flex items-center gap-2 text-[13px] text-lemari-text-2">
+            <span className="font-numeric">
+              Jejak Hijau: ~{formatNumberID(ecoImpact.waterLiters)} L air · ~
+              {formatNumberID(ecoImpact.co2Kg)} kg CO<sub className="text-[0.7em]">2</sub>
+            </span>
+            <span
+              title="Estimasi berdasarkan kategori barang"
+              aria-label="Estimasi berdasarkan kategori barang"
+              className="w-4.5 h-4.5 rounded-full border border-[#C9C9C4] text-[11px] font-bold inline-flex items-center justify-center text-lemari-muted cursor-help shrink-0"
+            >
+              i
+            </span>
+          </div>
+
+          {itemOffers.length > 0 ? (
+            <div className="pt-3 border-t border-lemari-border space-y-2">
+              <p className="text-xs font-semibold text-lemari-text">
+                Riwayat Tawar Tipis Kamu ({itemOffers.length})
+              </p>
+              <div className="space-y-1.5">
+                {itemOffers.map((off) => (
+                  <div
+                    key={off.id}
+                    className="flex items-center justify-between text-xs bg-lemari-soft border border-lemari-border rounded-lg px-3 py-2"
+                  >
+                    <span className="font-numeric font-semibold text-lemari-text">
+                      Penawaran {formatRupiah(off.offerAmount)}
+                    </span>
+                    <Badge variant="brand" size="sm">
+                      Menunggu Penjual
+                    </Badge>
+                  </div>
+                ))}
               </div>
             </div>
+          ) : null}
+        </div>
+      </div>
 
-            <div className="pt-3 border-t border-lemari-border flex flex-wrap items-center justify-between gap-2 text-xs text-lemari-muted">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-lemari-text">
-                  {product.seller.name}
-                </span>
-                <span>·</span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  {product.seller.city}
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1 font-medium text-lemari-text">
-                <Star className="w-3.5 h-3.5 text-lemari-accent fill-lemari-accent" />
-                {product.seller.rating.toFixed(1)}
-              </span>
-            </div>
-
-            {itemOffers.length > 0 ? (
-              <div className="pt-3 border-t border-lemari-border space-y-2">
-                <p className="text-xs font-semibold text-lemari-text">
-                  Riwayat Tawar Tipis Kamu ({itemOffers.length})
-                </p>
-                <div className="space-y-1.5">
-                  {itemOffers.map((off) => (
-                    <div
-                      key={off.id}
-                      className="flex items-center justify-between text-xs bg-lemari-bg border border-lemari-border rounded-xl px-3 py-2"
-                    >
-                      <span className="font-medium text-lemari-text">
-                        Penawaran {formatRupiah(off.offerAmount)}
-                      </span>
-                      <Badge variant="brand" size="sm">
-                        Menunggu Penjual
-                      </Badge>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </Card>
+      {/* Sticky Mobile Bottom Action Bar (< md) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-[45] bg-white/95 backdrop-blur-sm border-t border-lemari-border px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between gap-2.5 max-w-lg mx-auto">
+          <div className="min-w-0">
+            <span className="block text-[11px] text-lemari-muted leading-none">Harga</span>
+            <span className="font-numeric text-sm font-bold text-lemari-text truncate block mt-0.5">
+              {formatRupiah(product.price)}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={Boolean(product.isSold)}
+              onClick={handleOpenOfferModal}
+            >
+              Tawar Tipis
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={Boolean(product.isSold)}
+              onClick={() => setBuyModalOpen(true)}
+            >
+              {product.isSold ? 'Terjual' : 'Beli Langsung'}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -378,21 +394,22 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
         }
       >
         <div className="space-y-3 text-sm">
-          <div className="rounded-xl bg-lemari-bg border border-lemari-border p-3.5 space-y-1">
+          <div className="rounded-xl bg-lemari-soft border border-lemari-border p-3.5 space-y-1">
             <p className="font-semibold text-lemari-text">{product.title}</p>
             <p className="text-xs text-lemari-muted">
               {product.brand} · Ukuran {product.size} · Penjual: {product.seller.name} (
               {product.seller.city})
             </p>
-            <p className="text-base font-bold text-lemari-primary pt-1">
+            <p className="font-numeric text-base font-bold text-lemari-text pt-1">
               Total: {formatRupiah(product.price)}
             </p>
           </div>
-          <div className="flex items-center gap-2 text-xs text-lemari-walnut bg-lemari-wood-tint/70 rounded-xl p-3 font-numeric">
+          <div className="flex items-center gap-2 text-xs text-lemari-fair bg-lemari-fair-tint rounded-xl p-3 font-numeric">
             <Droplets className="w-4 h-4 shrink-0" />
             <span>
-              Pembelian ini menambah Jejak Hijau komunitas: +{formatNumberID(ecoImpact.waterLiters)}{' '}
-              liter air &amp; +{ecoImpact.co2Kg} kg CO<sub className="text-[0.75em]">2</sub>.
+              Pembelian ini menambah Jejak Hijau komunitas: +
+              {formatNumberID(ecoImpact.waterLiters)} liter air &amp; +{ecoImpact.co2Kg} kg
+              CO<sub className="text-[0.75em]">2</sub>.
             </span>
           </div>
         </div>
@@ -420,7 +437,7 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
                     setOfferError(null);
                     setOfferInput(String(suggested));
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-lemari-border bg-lemari-bg hover:border-lemari-primary text-xs font-medium text-lemari-text cursor-pointer"
+                  className="font-numeric px-3 py-1.5 rounded-lg border border-lemari-border bg-lemari-soft hover:border-lemari-text text-xs font-semibold text-lemari-text cursor-pointer"
                 >
                   -{pct}% ({formatRupiah(suggested)})
                 </button>
@@ -431,7 +448,7 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="tawar-tipis-input"
-              className="block text-xs font-medium text-lemari-text"
+              className="block text-xs font-semibold text-lemari-text"
             >
               Nominal Penawaran (IDR)
             </label>
@@ -445,16 +462,16 @@ export function ProductDetail({ product, onBack }: ProductDetailProps) {
                 setOfferError(null);
                 setOfferInput(e.target.value);
               }}
-              className="w-full bg-lemari-surface border border-lemari-border rounded-xl px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-primary"
+              className="font-numeric w-full bg-white border border-lemari-border rounded-[10px] px-3.5 py-2.5 text-sm text-lemari-text focus:outline-none focus:border-lemari-text"
             />
-            <p className="text-[11px] text-lemari-muted">
+            <p className="font-numeric text-[11px] text-lemari-muted">
               Batas penawaran yang diperbolehkan: {formatRupiah(minAllowedOffer)} –{' '}
               {formatRupiah(product.price)}
             </p>
           </div>
 
           {offerError ? (
-            <p className="text-xs font-medium text-lemari-accent-text bg-lemari-accent-tint border border-lemari-accent/30 rounded-xl px-3 py-2">
+            <p className="text-xs font-semibold text-lemari-over bg-lemari-over-tint border border-lemari-over/25 rounded-lg px-3 py-2">
               {offerError}
             </p>
           ) : null}

@@ -10,27 +10,43 @@
 
 * **UI/UX Inspiration:** Mengambil kesederhanaan, kebersihan katalog, dan kemudahan *listing* dari **Vinted**, namun dengan sentuhan editorial yang lebih hangat, *earthy*, dan lokal (bukan salinan 1:1).
 
-### Visual Direction (Design System)
+### Visual Direction (Design System — Stage 1: Quiet Shell, Loud Moments)
 
-* **Vibe:** Clean, earthy, warm, modern minimalist, dan *trustworthy*.
+* **Vibe:** Photo-first marketplace yang tenang, ringkas, dan terpercaya—menjadikan foto unggahan pengguna sebagai fokus utama, sementara karakter Lemari hadir pada momen tanda tangan (*signature moments*).
 
-* **Color Palette:**
+* **Color Palette (Neutral Base + Semantic Status):**
 
-  * Background Utama: Warm Off-White / Cream (`#FAF9F6`)
+  * Background & Surface: Pure White (`#FFFFFF`)
 
-  * Surface / Card: Pure White (`#FFFFFF`) dengan border halus (`#E5E5E0`)
+  * Soft Surface / Strip / Input: `#F7F7F5`
 
-  * Primary Brand Color: Forest / Sage Green (`#2D4F3E` untuk aksi utama, `#E8F0EB` untuk *tint/badge*)
+  * Photo Frame / Well: `#F1F1EE`
 
-  * Secondary / Accent: Terracotta / Clay (`#C86D51`) untuk highlight atau *warning* harga
+  * Hairline Border: `#E4E4E0`
 
-  * Wood Tones (Aksen Hangat): Walnut (`#5C4033`), Oak (`#8B5E3C`), dan Light-Wood Tint (`#F1E7DC`) — digunakan secukupnya untuk *eco-impact*, pembatas seksi (*divider*), *footer*, serta *hover/active state* tanpa tekstur serat kayu. Sage Green tetap warna utama dan Terracotta tetap untuk peringatan harga.
+  * Primary Ink & Actions: `#16171A` (teks utama & tombol aksi), Secondary Text `#3E4045`, Muted `#686B71`
 
-  * Text: Charcoal (`#1F2421`) untuk heading/body, Muted Gray (`#6B7280`) untuk metadata
+  * Status Colors (khusus *Label Harga* & *Price Meter*, memenuhi kontras WCAG AA):
 
-* **Typography:** Kombinasi *Serif* modern untuk Heading teks saja (misal: `Playfair Display` atau `Instrument Serif` untuk kesan *mindful/editorial*) dan *Sans-serif* bersih untuk UI/Body (misal: `Plus Jakarta Sans` atau `Inter`). Seluruh angka (harga, statistik, *eco-impact*, penghitung, dan *countdown timer*) wajib menggunakan font *sans-serif* dengan `font-variant-numeric: tabular-nums` agar sejajar dan mudah dibaca (bukan *old-style figures* serif).
+    * **Steal Deal:** Blue `#0A5A85` di atas tint `#E6F0F7`
 
-* **Tagline Placement (`#antigorenggoreng`):** Gunakan secara terukur hanya pada *hero/banner* halaman utama, label *toggle* filter `"Hanya Harga Wajar (#antigorenggoreng)"`, serta label *Price Meter* / *fair-price badge*. Jangan mengulanginya di *navbar*, *header* halaman lain, atau *footer*.
+    * **Harga Wajar:** Green `#16703F` (`#1D7A47` bar) di atas tint `#E5F2EA`
+
+    * **Agak Tinggi:** Amber `#8A5300` (`#C27C0E` bar) di atas tint `#FAEFD8`
+
+    * **Indikasi Gorengan:** Red `#B42318` (`#C8321F` bar) di atas tint `#FCEAE8`
+
+* **Typography (Self-Hosted via `@fontsource`):**
+
+  * **Display Font:** `Young Serif` (`@fontsource/young-serif`, weight `400`, lisensi `OFL-1.1`, fallback `Georgia, "Times New Roman", serif`). Digunakan **hanya** untuk wordmark `lemari`, judul halaman (mis. `Jelajah`), dan heading komponen *Label Harga*.
+
+  * **UI, Body & Numerals:** `Hanken Grotesk` (`@fontsource/hanken-grotesk`, weights `400`, `500`, `600`, `700`, lisensi `OFL-1.1`, fallback `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`). Seluruh angka (harga, ukuran, penghitung, dan *countdown timer*) wajib menggunakan `Hanken Grotesk` dengan `font-variant-numeric: tabular-nums`.
+
+* **Signature Component (*Label Harga* Hangtag):** Badge katalog dan *Price Meter* detail produk menggunakan bentuk *hangtag* berlubang dengan tali dan *stub* garis putus-putus yang menampilkan rentang wajar, posisi marker, harga jual, dan tombol *"Pelajari hitungannya"*.
+
+* **Text Budget:** Tidak ada paragraf pada halaman *browsing* (Jelajah). Kartu produk hanya menampilkan foto `4:5`, harga, ukuran, dan satu badge *Label Harga*. Penjelasan rumus dipindahkan ke *tooltip* dan modal *"Pelajari hitungannya"*.
+
+* **Tagline Placement (`#antigorenggoreng`):** Gunakan secara terukur hanya pada *strip* ringkas halaman utama, label *toggle* filter `"Hanya Harga Wajar (#antigorenggoreng)"`, serta *Label Harga* / *Price Meter*. Jangan mengulanginya di *navbar* atau *footer*.
 
 * **Currency & Locale:** Bahasa Indonesia, mata uang Rupiah (`Rp`).
 

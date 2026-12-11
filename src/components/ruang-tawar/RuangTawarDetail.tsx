@@ -44,6 +44,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
   const isOwnListing = item.seller.id === currentUser.id;
 
   const [imgFailed, setImgFailed] = useState(false);
+  const [naturalDims, setNaturalDims] = useState<{ w: number; h: number } | null>(null);
   const [bidInput, setBidInput] = useState<string>(() => {
     if (item.mechanism === 'auction') {
       return String(getMinimumNextAuctionBid(item));
@@ -142,7 +143,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
   const minIncrement = item.minIncrement ?? 10_000;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 pb-24 md:pb-0">
       <button
         type="button"
         onClick={onBack}
@@ -152,14 +153,26 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
         <span>Kembali ke Ruang Tawar</span>
       </button>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left: Photo + Story + Jejak Hijau */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-lemari-wood-tint/50 border border-lemari-oak/25">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 lg:gap-8 items-start">
+        {/* Left: Photo (sticky from md+, height-capped on mobile) + Story */}
+        <div className="md:col-span-5 md:sticky md:top-20 space-y-4 min-w-0">
+          <div className="relative h-[46vh] max-h-[420px] md:h-auto md:max-h-[540px] md:aspect-[4/5] w-full rounded-2xl md:rounded-3xl overflow-hidden bg-lemari-well border border-lemari-border flex items-center justify-center">
             {!imgFailed && item.imageUrl ? (
               <img
                 src={item.imageUrl}
                 alt={item.title}
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 42vw, 480px"
+                style={
+                  naturalDims
+                    ? { maxWidth: `${naturalDims.w}px`, maxHeight: `${naturalDims.h}px` }
+                    : undefined
+                }
+                onLoad={(e) =>
+                  setNaturalDims({
+                    w: e.currentTarget.naturalWidth,
+                    h: e.currentTarget.naturalHeight,
+                  })
+                }
                 onError={() => setImgFailed(true)}
                 className="w-full h-full object-cover"
               />
@@ -181,8 +194,8 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
             ) : null}
           </div>
 
-          {/* Cerita Barang + Seller */}
-          <Card padding="md" className="space-y-4 border-lemari-oak/20">
+          {/* Cerita Barang + Seller (left column on md+, moved below main panel on mobile) */}
+          <Card padding="md" className="hidden md:block space-y-4 border-lemari-oak/20">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-lemari-wood-tint text-lemari-walnut flex items-center justify-center shrink-0">
                 <Quote className="w-4 h-4" />
@@ -217,7 +230,7 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
         </div>
 
         {/* Right: Mechanism Interactive Panel */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="md:col-span-7 space-y-5 min-w-0">
           <Card padding="lg" className="space-y-5 border-lemari-oak/25">
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -579,6 +592,40 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
             )}
           </Card>
 
+          {/* Cerita Barang + Seller (mobile only, below primary Bid/Ask or Auction card) */}
+          <Card padding="md" className="md:hidden space-y-4 border-lemari-oak/20">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-lemari-wood-tint text-lemari-walnut flex items-center justify-center shrink-0">
+                <Quote className="w-4 h-4" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="font-serif text-lg font-semibold text-lemari-text">
+                  Cerita Barang Kurasi
+                </h2>
+                <p className="text-sm text-lemari-text/90 italic leading-relaxed">
+                  &ldquo;{item.story}&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-lemari-oak/20 flex flex-wrap items-center justify-between gap-2 text-xs text-lemari-muted">
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-lemari-text">
+                  {item.seller.name}
+                </span>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5" />
+                  {item.seller.city}
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 font-medium text-lemari-text font-numeric">
+                <Star className="w-3.5 h-3.5 text-lemari-accent fill-lemari-accent" />
+                {item.seller.rating.toFixed(1)}
+              </span>
+            </div>
+          </Card>
+
           {/* Bid History */}
           <Card padding="md" className="space-y-3 border-lemari-oak/20">
             <div className="flex items-center justify-between gap-2">
@@ -621,6 +668,96 @@ export function RuangTawarDetail({ item, onBack }: RuangTawarDetailProps) {
           </Card>
         </div>
       </div>
+
+      {/* Sticky Mobile Bottom Action Bar (< md) */}
+      {!item.isSold && !auctionEnded ? (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-[45] bg-white/95 backdrop-blur-sm border-t border-lemari-border px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+          <div className="flex items-center justify-between gap-2.5 max-w-lg mx-auto">
+            {item.mechanism === 'bid_ask' ? (
+              <>
+                <div className="min-w-0">
+                  <span className="block text-[11px] text-lemari-muted leading-none">
+                    {isOwnListing ? 'Bid Tertinggi' : 'Ask Terendah'}
+                  </span>
+                  <span className="font-numeric text-sm font-bold text-lemari-text truncate block mt-0.5">
+                    {isOwnListing
+                      ? item.highestBid
+                        ? formatRupiah(item.highestBid)
+                        : 'Belum ada bid'
+                      : item.lowestAsk
+                        ? formatRupiah(item.lowestAsk)
+                        : '-'}
+                  </span>
+                </div>
+                {isOwnListing ? (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    disabled={!item.highestBid}
+                    onClick={() => setAcceptModalOpen(true)}
+                  >
+                    Terima Bid
+                  </Button>
+                ) : (
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        const input = document.getElementById('bursa-bid-input');
+                        input?.focus();
+                      }}
+                    >
+                      Pasang Bid
+                    </Button>
+                    <Button
+                      variant="accent"
+                      size="sm"
+                      disabled={!item.lowestAsk}
+                      onClick={() => setAskModalOpen(true)}
+                    >
+                      Beli Ask
+                    </Button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="min-w-0">
+                  <span className="block text-[11px] text-lemari-muted leading-none">
+                    {item.bids.length > 0 ? 'Bid Saat Ini' : 'Harga Awal'}
+                  </span>
+                  <span className="font-numeric text-sm font-bold text-lemari-text truncate block mt-0.5">
+                    {formatRupiah(item.currentBid ?? item.startingPrice ?? 50_000)}
+                  </span>
+                </div>
+                {!isOwnListing ? (
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="font-numeric"
+                      onClick={() => handleQuickAuctionBid(minIncrement)}
+                    >
+                      +{formatRupiah(minIncrement)}
+                    </Button>
+                    <Button
+                      variant="accent"
+                      size="sm"
+                      onClick={() => {
+                        const input = document.getElementById('auction-bid-input');
+                        input?.focus();
+                      }}
+                    >
+                      Ikut Lelang
+                    </Button>
+                  </div>
+                ) : null}
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
 
       {/* Modal Beli di Harga Ask */}
       <Modal

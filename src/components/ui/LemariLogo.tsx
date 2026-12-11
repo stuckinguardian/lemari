@@ -4,11 +4,11 @@ interface LemariLogoProps {
 }
 
 /**
- * Logo mark Lemari: siluet lemari kayu klasik dua pintu (outline, cream di atas sage green).
+ * Logo mark Lemari: siluet lemari kayu klasik dua pintu (outline putih di atas #16171A).
  */
 export function LemariLogo({
-  className = 'w-9 h-9 rounded-xl bg-lemari-primary text-lemari-bg flex items-center justify-center shadow-xs shrink-0',
-  iconClassName = 'w-5 h-5',
+  className = 'w-8 h-8 rounded-lg bg-lemari-text text-white flex items-center justify-center shrink-0',
+  iconClassName = 'w-[18px] h-[18px]',
 }: LemariLogoProps) {
   return (
     <span className={className} aria-hidden="true">

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { EcoImpactCounter } from './components/layout/EcoImpactCounter';
 import { MindfulBanner } from './components/layout/MindfulBanner';
 import { Navbar } from './components/layout/Navbar';
 import { MarketplaceFeed } from './components/marketplace/MarketplaceFeed';
@@ -100,7 +99,14 @@ export function App() {
         userName={currentUser.name}
       />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12 space-y-6 sm:space-y-8">
+      {activeTab === 'jelajah' && !selectedProduct ? (
+        <MindfulBanner
+          onSellClick={() => handleSelectTab('jual')}
+          onRuangTawarClick={() => handleSelectTab('ruang-tawar')}
+        />
+      ) : null}
+
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-24 md:pb-14 space-y-6">
         {activeTab === 'jelajah' ? (
           selectedProduct ? (
             <ProductDetail
@@ -108,20 +114,12 @@ export function App() {
               onBack={() => setSelectedProductId(null)}
             />
           ) : (
-            <>
-              <MindfulBanner
-                onSellClick={() => handleSelectTab('jual')}
-                onRuangTawarClick={() => handleSelectTab('ruang-tawar')}
-              />
-              <EcoImpactCounter />
-              <hr className="border-lemari-oak/20" />
-              <MarketplaceFeed
-                onSelectProduct={(id) => {
-                  setSelectedProductId(id);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              />
-            </>
+            <MarketplaceFeed
+              onSelectProduct={(id) => {
+                setSelectedProductId(id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           )
         ) : null}
 
@@ -153,13 +151,13 @@ export function App() {
         ) : null}
       </main>
 
-      <footer className="border-t border-lemari-oak/25 bg-lemari-wood-tint/55 py-5 pb-24 md:pb-5">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lemari-walnut">
+      <footer className="border-t border-lemari-border bg-lemari-soft py-5 pb-24 md:pb-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lemari-muted">
           <p>
-            <span className="font-serif font-semibold text-lemari-walnut">Lemari</span> ·
-            Mindful Preloved Fashion Indonesia
+            <span className="font-display text-sm text-lemari-text">lemari</span> ·
+            Preloved Fashion Indonesia
           </p>
-          <p>Satu pakaian, dua nyawa, lebih sedikit limbah.</p>
+          <p>Satu pakaian, dua nyawa.</p>
         </div>
       </footer>
 

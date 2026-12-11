@@ -23,16 +23,16 @@ export interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  brand: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
-  steal: 'bg-lemari-primary text-white border border-lemari-primary-dark shadow-xs',
-  fair: 'bg-lemari-primary-tint text-lemari-primary border border-lemari-primary/20',
-  warning: 'bg-[#FEF6E6] text-[#8A4F0F] border border-[#E5C17B]',
-  danger: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/35',
-  terracotta: 'bg-lemari-accent-tint text-[#9E3E22] border border-lemari-accent/35',
-  neutral: 'bg-[#F3F2EE] text-[#4B5563] border border-lemari-border',
-  dark: 'bg-lemari-primary text-white border border-transparent',
+  brand: 'bg-lemari-well text-lemari-text border border-lemari-border',
+  steal: 'bg-lemari-steal-tint text-lemari-steal border border-lemari-steal/25',
+  fair: 'bg-lemari-fair-tint text-lemari-fair border border-lemari-fair/25',
+  warning: 'bg-lemari-high-tint text-lemari-high border border-lemari-high/25',
+  danger: 'bg-lemari-over-tint text-lemari-over border border-lemari-over/25',
+  terracotta: 'bg-lemari-over-tint text-lemari-over border border-lemari-over/25',
+  neutral: 'bg-lemari-soft text-lemari-text-2 border border-lemari-border',
+  dark: 'bg-lemari-text text-white border border-transparent',
   walnut: 'bg-lemari-walnut text-white border border-transparent',
-  overlay: 'bg-lemari-walnut text-white border border-white/20 shadow-xs',
+  overlay: 'bg-lemari-text text-white border border-white/20 shadow-xs',
 };
 
 const SIZE_CLASSES: Record<BadgeSize, string> = {

@@ -1,66 +1,90 @@
-import { AlertCircle, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import { FairPriceResult, FairPriceStatus } from '../../types/lemari';
-import { Badge, BadgeSize, BadgeVariant } from '../ui';
+import { BadgeSize } from '../ui';
 
 interface FairPriceBadgeProps {
-  evaluation: FairPriceResult;
+  evaluation?: FairPriceResult;
+  status?: FairPriceStatus;
   size?: BadgeSize;
   compact?: boolean;
   className?: string;
 }
 
-const STATUS_STYLE: Record<
+export const FAIR_PRICE_STATUS_META: Record<
   FairPriceStatus,
   {
-    variant: BadgeVariant;
-    compactLabel: string;
+    shortLabel: string;
     fullLabel: string;
-    Icon: typeof ShieldCheck;
+    rangeLabel: string;
+    tooltip: string;
+    bgClass: string;
+    textClass: string;
+    barClass: string;
   }
 > = {
   steal_deal: {
-    variant: 'steal',
-    compactLabel: 'Steal Deal',
-    fullLabel: 'Steal Deal / Super Ramah',
-    Icon: Sparkles,
+    shortLabel: 'Steal',
+    fullLabel: 'Steal Deal',
+    rangeLabel: '< 85% dari estimasi',
+    tooltip: 'Di bawah 85% estimasi harga wajar',
+    bgClass: 'bg-lemari-steal-tint',
+    textClass: 'text-lemari-steal',
+    barClass: 'bg-lemari-steal',
   },
   fair: {
-    variant: 'fair',
-    compactLabel: 'Harga Wajar',
-    fullLabel: 'Harga Wajar Verified',
-    Icon: ShieldCheck,
+    shortLabel: 'Wajar',
+    fullLabel: 'Harga Wajar',
+    rangeLabel: '85–115% dari estimasi',
+    tooltip: 'Dalam rentang ±15% estimasi harga wajar',
+    bgClass: 'bg-lemari-fair-tint',
+    textClass: 'text-lemari-fair',
+    barClass: 'bg-lemari-fair-solid',
   },
   slightly_high: {
-    variant: 'warning',
-    compactLabel: 'Agak Tinggi',
+    shortLabel: 'Agak tinggi',
     fullLabel: 'Agak Tinggi',
-    Icon: AlertCircle,
+    rangeLabel: '116–130% dari estimasi',
+    tooltip: '16–30% di atas estimasi harga wajar',
+    bgClass: 'bg-lemari-high-tint',
+    textClass: 'text-lemari-high',
+    barClass: 'bg-lemari-high-solid',
   },
   overpriced: {
-    variant: 'danger',
-    compactLabel: 'Harga Gorengan',
-    fullLabel: 'Indikasi Harga Gorengan',
-    Icon: AlertTriangle,
+    shortLabel: 'Digoreng',
+    fullLabel: 'Indikasi Gorengan',
+    rangeLabel: '> 130% dari estimasi',
+    tooltip: 'Lebih dari 30% di atas estimasi harga wajar',
+    bgClass: 'bg-lemari-over-tint',
+    textClass: 'text-lemari-over',
+    barClass: 'bg-lemari-over-solid',
   },
 };
 
 export function FairPriceBadge({
   evaluation,
+  status,
   size = 'sm',
   compact = false,
   className = '',
 }: FairPriceBadgeProps) {
-  const { variant, compactLabel, fullLabel, Icon } = STATUS_STYLE[evaluation.status];
-  const iconSize = size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5';
+  const resolvedStatus = status ?? evaluation?.status ?? 'fair';
+  const meta = FAIR_PRICE_STATUS_META[resolvedStatus];
+  const label = compact ? meta.shortLabel : meta.fullLabel;
 
   return (
-    <Badge
-      variant={variant}
-      size={size}
-      icon={<Icon className={iconSize} />}
-      className={className}
+    <span
+      title={meta.tooltip}
+      aria-label={`${label}. ${meta.tooltip}`}
+      className={[
+        'lemari-hangtag',
+        size === 'md' ? 'lemari-hangtag--md' : '',
+        meta.bgClass,
+        meta.textClass,
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
-      {compact ? compactLabel : fullLabel}
-    </Badge>
+      {label}
+    </span>
   );
 }

@@ -1,22 +1,27 @@
-import { FairPriceResult } from '../../types/lemari';
+import { useState } from 'react';
+import { FairPriceResult, FairPriceStatus, Product } from '../../types/lemari';
 import { formatRupiah } from '../../utils/format';
-import { FairPriceBadge } from './FairPriceBadge';
+import { FAIR_PRICE_STATUS_META } from './FairPriceBadge';
+import { FairPriceLearnModal } from './FairPriceLearnModal';
 
 interface PriceMeterProps {
   evaluation: FairPriceResult;
   askingPrice: number;
   retailPrice: number;
   audience?: 'buyer' | 'seller';
+  productMeta?: Pick<Product, 'title' | 'retailPrice' | 'condition' | 'age' | 'brandTier'>;
 }
+
+const ZONES: Array<{ status: FairPriceStatus; widthClass: string }> = [
+  { status: 'steal_deal', widthClass: 'w-[25%]' },
+  { status: 'fair', widthClass: 'w-[35%]' },
+  { status: 'slightly_high', widthClass: 'w-[20%]' },
+  { status: 'overpriced', widthClass: 'w-[20%]' },
+];
 
 function getMarkerLeftPercent(askingPrice: number, suggestedPrice: number): number {
   if (suggestedPrice <= 0) return 50;
   const ratio = askingPrice / suggestedPrice;
-  // Map 4 continuous zones across 0-100%:
-  // [0..25%] -> ratio 0.40..0.85 (Steal Deal)
-  // [25..60%] -> ratio 0.85..1.15 (Harga Wajar Verified)
-  // [60..80%] -> ratio 1.15..1.30 (Agak Tinggi)
-  // [80..100%] -> ratio 1.30..1.75 (Indikasi Harga Gorengan)
   let percent: number;
   if (ratio <= 0.85) {
     percent = ((Math.max(0.4, ratio) - 0.4) / 0.45) * 25;
@@ -30,29 +35,19 @@ function getMarkerLeftPercent(askingPrice: number, suggestedPrice: number): numb
   return Math.max(3, Math.min(97, Math.round(percent * 10) / 10));
 }
 
-function getFeedbackMessage(
-  evaluation: FairPriceResult,
-  audience: 'buyer' | 'seller'
-): string {
-  const { status, markupPercent } = evaluation;
-  if (status === 'steal_deal') {
+function getVerdict(evaluation: FairPriceResult, audience: 'buyer' | 'seller'): string {
+  const absPct = Math.abs(evaluation.markupPercent);
+  const signed = `${evaluation.markupPercent > 0 ? '+' : evaluation.markupPercent < 0 ? '−' : '±'}${absPct}%`;
+
+  if (evaluation.status === 'steal_deal') {
     return audience === 'seller'
-      ? 'Hargamu sangat ramah di bawah batas bawah rentang wajar. Barang berpeluang cepat laku sebagai Steal Deal!'
-      : 'Harga jauh lebih ramah dibanding estimasi wajarnya—kesempatan Steal Deal yang langka.';
+      ? `${absPct}% di bawah label wajar — berpeluang cepat laku`
+      : `${absPct}% di bawah label wajar`;
   }
-  if (status === 'fair') {
-    return audience === 'seller'
-      ? 'Harga jualmu masuk rentang rekomendasi Lemari (±15%) dan berhak mendapat badge Harga Wajar Verified.'
-      : 'Harga jual berada dalam rentang wajar (±15%) sesuai kondisi, usia, dan tier brand barang.';
+  if (evaluation.status === 'fair') {
+    return `Masih dalam label wajar (${signed})`;
   }
-  if (status === 'slightly_high') {
-    return audience === 'seller'
-      ? `Harga sekitar +${markupPercent}% di atas estimasi tengah. Menurunkan sedikit ke rentang hijau dapat meningkatkan kepercayaan pembeli.`
-      : `Harga sekitar +${markupPercent}% di atas estimasi wajar. Kamu masih bisa mencoba fitur Tawar Tipis (maks. -15%).`;
-  }
-  return audience === 'seller'
-    ? `Peringatan halus #antigorenggoreng: harga +${markupPercent}% di atas rekomendasi. Pertimbangkan memakai Harga Rekomendasi agar tetap selaras etos Lemari.`
-    : `Terdeteksi +${markupPercent}% di atas estimasi harga wajar (#antigorenggoreng). Pembeli diimbau mempertimbangkan kembali sebelum membeli.`;
+  return `${signed} di atas label wajar`;
 }
 
 export function PriceMeter({
@@ -60,74 +55,111 @@ export function PriceMeter({
   askingPrice,
   retailPrice,
   audience = 'buyer',
+  productMeta,
 }: PriceMeterProps) {
-  const markerLeft = getMarkerLeftPercent(askingPrice, evaluation.suggestedPrice);
-  const feedback = getFeedbackMessage(evaluation, audience);
+  const [learnOpen, setLearnOpen] = useState(false);
 
-  const markerRingClass =
-    evaluation.color === 'green'
-      ? 'border-lemari-primary bg-white'
-      : evaluation.color === 'yellow'
-        ? 'border-[#C67D1A] bg-white'
-        : 'border-lemari-accent bg-white';
+  const markerLeft = getMarkerLeftPercent(askingPrice, evaluation.suggestedPrice);
+  const verdict = getVerdict(evaluation, audience);
+  const meta = FAIR_PRICE_STATUS_META[evaluation.status];
 
   return (
-    <div className="rounded-2xl bg-lemari-bg border border-lemari-border p-4 space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-lemari-muted">
-            Transparansi Harga (#antigorenggoreng)
-          </p>
-          <p className="text-sm font-semibold text-lemari-text mt-0.5 font-numeric">
-            Harga Jual: {formatRupiah(askingPrice)}
-          </p>
-        </div>
-        <FairPriceBadge evaluation={evaluation} size="md" />
-      </div>
+    <section aria-label="Label harga wajar" className="space-y-3">
+      {/* Hangtag with String + Punched Hole + Tear-Off Stub */}
+      <div className="relative pl-6">
+        <svg
+          className="pointer-events-none absolute left-0 top-1/2 -translate-y-10 w-11 h-11 overflow-visible z-10"
+          viewBox="0 0 44 44"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M43 40 C 31 37, 14 26, 2 6" className="text-lemari-text" />
+        </svg>
 
-      {/* 4-segment Price Meter bar */}
-      <div className="space-y-1.5">
-        <div className="relative pt-2 pb-1">
-          <div className="h-2.5 w-full rounded-full overflow-hidden flex gap-0.5 bg-lemari-border">
-            <div className="w-[25%] bg-[#5B8A72]" title="Steal Deal (<85%)" />
-            <div className="w-[35%] bg-lemari-primary" title="Harga Wajar (85%-115%)" />
-            <div className="w-[20%] bg-[#E0A44A]" title="Agak Tinggi (>115%-130%)" />
-            <div className="w-[20%] bg-lemari-accent" title="Indikasi Harga Gorengan (>130%)" />
+        <div className="lemari-meter-out">
+          <div className="lemari-meter-in grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <span className="lemari-meter-hole" aria-hidden="true" />
+
+            {/* Left / Main Section */}
+            <div className="py-3.5 pr-3.5 pl-8.5 min-w-0">
+              <p className="font-display text-xs text-lemari-muted">
+                Label harga wajar · #antigorenggoreng
+              </p>
+              <p className="mt-1 font-numeric text-base sm:text-[17px] font-bold text-lemari-text">
+                {formatRupiah(evaluation.minFairPrice)} –{' '}
+                {formatRupiah(evaluation.maxFairPrice)}
+              </p>
+
+              {/* 4-Zone Bar */}
+              <div className="relative mt-3 h-1.5 flex gap-0.5" aria-hidden="true">
+                {ZONES.map((z) => {
+                  const zoneMeta = FAIR_PRICE_STATUS_META[z.status];
+                  const isActive = evaluation.status === z.status;
+                  return (
+                    <span
+                      key={z.status}
+                      className={`${z.widthClass} rounded-[2px] ${
+                        isActive ? zoneMeta.barClass : zoneMeta.bgClass
+                      }`}
+                    />
+                  );
+                })}
+                <span
+                  style={{ left: `${markerLeft}%` }}
+                  className="absolute -top-[5px] w-[3px] h-4 bg-lemari-text rounded-[2px] -translate-x-1/2 ring-2 ring-white transition-all duration-200"
+                />
+              </div>
+            </div>
+
+            {/* Right / Tear-Off Stub */}
+            <div
+              className={`border-t sm:border-t-0 sm:border-l-[1.5px] border-dashed border-lemari-text px-4 py-3 pl-8.5 sm:pl-4 flex sm:flex-col items-baseline sm:items-start justify-between sm:justify-center gap-1 sm:min-w-[132px] ${meta.bgClass}`}
+            >
+              <div>
+                <span className="font-display text-[11.5px] text-lemari-muted block">
+                  Harga jual
+                </span>
+                <span className="font-numeric text-base sm:text-[17px] font-bold text-lemari-text">
+                  {formatRupiah(askingPrice)}
+                </span>
+              </div>
+              <span className={`font-display text-sm ${meta.textClass}`}>
+                {meta.shortLabel}
+              </span>
+            </div>
           </div>
-          <span
-            style={{ left: `${markerLeft}%` }}
-            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-[3px] shadow-sm transition-all duration-200 ${markerRingClass}`}
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="flex items-center justify-between text-[11px] text-lemari-muted gap-2">
-          <span>Steal Deal</span>
-          <span className="font-numeric text-center">
-            Wajar ({formatRupiah(evaluation.minFairPrice)} –{' '}
-            {formatRupiah(evaluation.maxFairPrice)})
-          </span>
-          <span>Gorengan</span>
         </div>
       </div>
 
-      {/* Comparison Details */}
-      <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-        <div className="rounded-xl bg-lemari-surface border border-lemari-border px-3 py-2">
-          <span className="text-lemari-muted block">Estimasi Harga Ritel Baru</span>
-          <span className="font-semibold text-lemari-text font-numeric">
-            {formatRupiah(retailPrice)}
-          </span>
-        </div>
-        <div className="rounded-xl bg-lemari-surface border border-lemari-border px-3 py-2">
-          <span className="text-lemari-muted block">Rekomendasi Tengah Lemari</span>
-          <span className="font-semibold text-lemari-primary font-numeric">
-            {formatRupiah(evaluation.suggestedPrice)}
-          </span>
-        </div>
+      {/* Verdict + Pelajari Trigger */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span className={`font-semibold ${meta.textClass}`}>{verdict}</span>
+        <button
+          type="button"
+          onClick={() => setLearnOpen(true)}
+          className="font-semibold text-lemari-text underline underline-offset-4 hover:text-lemari-text-2 cursor-pointer"
+        >
+          Pelajari hitungannya
+        </button>
       </div>
 
-      <p className="text-xs text-lemari-muted leading-relaxed">{feedback}</p>
-    </div>
+      <FairPriceLearnModal
+        isOpen={learnOpen}
+        onClose={() => setLearnOpen(false)}
+        product={
+          productMeta ?? {
+            title: 'Estimasi Barang',
+            retailPrice,
+            condition: 'good',
+            age: '1_to_2y',
+            brandTier: 'local_mid',
+          }
+        }
+        evaluation={evaluation}
+      />
+    </section>
   );
 }

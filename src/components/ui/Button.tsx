@@ -13,15 +13,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-lemari-primary text-white hover:bg-lemari-primary-dark shadow-xs border border-transparent',
+    'bg-lemari-text text-white hover:bg-lemari-primary-dark border border-transparent',
   secondary:
-    'bg-lemari-primary-tint text-lemari-primary hover:bg-[#DCE7E0] border border-transparent',
+    'bg-lemari-well text-lemari-text hover:bg-lemari-border border border-transparent',
   accent:
-    'bg-lemari-accent-dark text-white hover:bg-[#8E381F] shadow-xs border border-transparent',
+    'bg-lemari-over text-white hover:bg-lemari-accent-dark border border-transparent',
   outline:
-    'bg-lemari-surface text-lemari-text border border-lemari-border hover:border-lemari-oak/45 hover:bg-lemari-wood-tint/45',
+    'bg-white text-lemari-text border border-[#CFCFCA] hover:border-lemari-text',
   ghost:
-    'bg-transparent text-lemari-text hover:bg-lemari-wood-tint/55 border border-transparent',
+    'bg-transparent text-lemari-text hover:bg-lemari-soft border border-transparent',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

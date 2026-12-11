@@ -1,24 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lemari-bg: #FAF9F6;
+  /* Quiet Shell — Neutral Base */
+  --color-lemari-bg: #FFFFFF;
   --color-lemari-surface: #FFFFFF;
-  --color-lemari-border: #E5E5E0;
-  --color-lemari-primary: #2D4F3E;
-  --color-lemari-primary-dark: #223D30;
-  --color-lemari-primary-tint: #E8F0EB;
-  --color-lemari-accent: #C86D51;
-  --color-lemari-accent-dark: #A64427;
-  --color-lemari-accent-text: #9E3E22;
-  --color-lemari-accent-tint: #FBF0EC;
-  --color-lemari-walnut: #5C4033;
-  --color-lemari-oak: #8B5E3C;
-  --color-lemari-wood-tint: #F1E7DC;
-  --color-lemari-text: #1F2421;
-  --color-lemari-muted: #6B7280;
+  --color-lemari-soft: #F7F7F5;
+  --color-lemari-well: #F1F1EE;
+  --color-lemari-border: #E4E4E0;
+  --color-lemari-text: #16171A;
+  --color-lemari-text-2: #3E4045;
+  --color-lemari-muted: #686B71;
 
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Ink Primary Actions */
+  --color-lemari-primary: #16171A;
+  --color-lemari-primary-dark: #2C2E33;
+  --color-lemari-primary-tint: #F1F1EE;
+
+  /* Semantic Status Colors (Reserved for Price Meter, Label Harga & Alerts — WCAG AA) */
+  --color-lemari-steal: #0A5A85;
+  --color-lemari-steal-tint: #E6F0F7;
+  --color-lemari-fair: #16703F;
+  --color-lemari-fair-solid: #1D7A47;
+  --color-lemari-fair-tint: #E5F2EA;
+  --color-lemari-high: #8A5300;
+  --color-lemari-high-solid: #C27C0E;
+  --color-lemari-high-tint: #FAEFD8;
+  --color-lemari-over: #B42318;
+  --color-lemari-over-solid: #C8321F;
+  --color-lemari-over-tint: #FCEAE8;
+
+  /* Compatibility Aliases for Stage 2 Surfaces */
+  --color-lemari-accent: #B42318;
+  --color-lemari-accent-dark: #911D14;
+  --color-lemari-accent-text: #B42318;
+  --color-lemari-accent-tint: #FCEAE8;
+  --color-lemari-walnut: #2A2B2E;
+  --color-lemari-oak: #686B71;
+  --color-lemari-wood-tint: #F7F7F5;
+
+  /* Self-hosted Typography */
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -38,13 +61,86 @@
     margin: 0;
     overflow-x: clip;
   }
-
-  h1, h2, h3, .font-heading {
-    font-family: var(--font-serif);
-  }
 }
 
+/* Young Serif reserved strictly for wordmark, page titles, and Label Harga headings */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* All numbers (prices, stats, counters, timers) use Hanken Grotesk + tabular-nums */
 .font-numeric {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+/* Signature Component: Hangtag Label Harga Badge */
+.lemari-hangtag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px 0 15px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+}
+
+.lemari-hangtag--md {
+  height: 26px;
+  padding: 0 11px 0 17px;
+  font-size: 13px;
+}
+
+.lemari-hangtag::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* Signature Component: Detail Price Meter Hangtag */
+.lemari-meter-out {
+  background: var(--color-lemari-text);
+  padding: 1.5px;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%);
+  border-radius: 0 10px 10px 0;
+}
+
+.lemari-meter-in {
+  position: relative;
+  background: #FFFFFF;
+  clip-path: polygon(21.4px 0, 100% 0, 100% 100%, 21.4px 100%, 0 50%);
+  border-radius: 0 9px 9px 0;
+}
+
+.lemari-meter-hole {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-lemari-text);
+  background: var(--color-lemari-well);
+}
+
+/* Horizontal scroll fade hint for mobile filter chips */
+.chips-scroll-fade {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+}
+
+.chips-scroll-fade::-webkit-scrollbar {
+  display: none;
 }

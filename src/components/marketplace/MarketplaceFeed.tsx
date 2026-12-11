@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { PackageSearch } from 'lucide-react';
+import { Tag } from 'lucide-react';
 import { useLemariStore } from '../../store/useLemariStore';
 import { evaluateFairPrice } from '../../utils/fairPriceEngine';
-import { Button, Card } from '../ui';
+import { Button } from '../ui';
 import {
   MarketplaceFilterState,
   MarketplaceFilters,
@@ -60,7 +60,7 @@ export function MarketplaceFeed({ onSelectProduct }: MarketplaceFeedProps) {
 
   const availableSizes = useMemo(() => {
     const unique = Array.from(new Set(items.map((item) => item.size)));
-    return unique.sort((a, b) => a.localeCompare(b));
+    return unique.sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
   }, [items]);
 
   const filteredItems = useMemo(() => {
@@ -90,31 +90,30 @@ export function MarketplaceFeed({ onSelectProduct }: MarketplaceFeedProps) {
   }, [itemsWithEvaluation, filters]);
 
   return (
-    <section aria-labelledby="katalog-jelajah-heading" className="space-y-5">
-      <div>
-        <h2
+    <section aria-labelledby="katalog-jelajah-heading" className="space-y-4 sm:space-y-5">
+      <div className="flex items-baseline gap-2.5">
+        <h1
           id="katalog-jelajah-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-lemari-text"
+          className="font-display text-2xl sm:text-[28px] leading-tight text-lemari-text"
         >
-          Katalog Pilihan Lemari
-        </h2>
-        <p className="text-xs sm:text-sm text-lemari-muted mt-0.5">
-          Setiap barang dilengkapi indikator transparansi harga agar belanja preloved
-          lebih tenang.
-        </p>
+          Jelajah
+        </h1>
+        <span className="font-numeric text-[13px] text-lemari-muted">
+          {filteredItems.length === items.length
+            ? `${filteredItems.length} barang`
+            : `${filteredItems.length} dari ${items.length} barang`}
+        </span>
       </div>
 
       <MarketplaceFilters
         filters={filters}
         availableSizes={availableSizes}
-        totalCount={items.length}
-        filteredCount={filteredItems.length}
         onChange={setFilters}
         onReset={() => setFilters(INITIAL_FILTERS)}
       />
 
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6">
           {filteredItems.map(({ item, evaluation }) => (
             <ProductCard
               key={item.id}
@@ -125,27 +124,23 @@ export function MarketplaceFeed({ onSelectProduct }: MarketplaceFeedProps) {
           ))}
         </div>
       ) : (
-        <Card padding="lg" className="text-center py-12">
-          <div className="max-w-sm mx-auto space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-lemari-primary-tint text-lemari-primary flex items-center justify-center mx-auto">
-              <PackageSearch className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif text-lg font-semibold text-lemari-text">
-              Belum ada barang yang cocok
-            </h3>
-            <p className="text-sm text-lemari-muted">
-              Coba ubah kata kunci pencarian atau reset filter untuk melihat seluruh
-              koleksi Lemari.
-            </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setFilters(INITIAL_FILTERS)}
-            >
-              Tampilkan Semua Barang
-            </Button>
-          </div>
-        </Card>
+        <div className="py-14 px-4 text-center flex flex-col items-center gap-2.5">
+          <Tag className="w-9 h-9 text-lemari-muted/70 stroke-[1.5]" aria-hidden="true" />
+          <h2 className="font-display text-xl text-lemari-text">
+            Labelnya belum ketemu
+          </h2>
+          <p className="text-sm text-lemari-muted">
+            Coba kata kunci lain atau hapus filter.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setFilters(INITIAL_FILTERS)}
+            className="mt-1"
+          >
+            Reset filter
+          </Button>
+        </div>
       )}
     </section>
   );

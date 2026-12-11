@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lemari — Quiet Shell, Loud Moments (Arah 4, 5, 6 revisi)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Young+Serif&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #E8E8E4;
+      color: #16171A;
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { text-wrap: pretty; }
+
+    /* ======================= DEMO BAR (meta chrome, not part of the design) ======================= */
+    .db { position: sticky; top: 0; z-index: 100; background: #111214; color: #E9E8E4; font-size: 12px; border-bottom: 1px solid #2A2B2E; }
+    .db-in { max-width: 1320px; margin: 0 auto; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .db-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .db-lbl { color: #8E9096; margin-right: 3px; }
+    .db-btn { border: 1px solid #34363A; background: #1B1C1F; color: #D6D5D0; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .db-btn:hover { color: #fff; border-color: #55575C; }
+    .db-btn.on { background: #fff; color: #111214; border-color: #fff; }
+    .db-sep { width: 1px; height: 18px; background: #34363A; }
+    .db-chk { display: inline-flex; align-items: center; gap: 6px; color: #C9C8C3; cursor: pointer; }
+    .db-links { margin-left: auto; color: #8E9096; }
+    .db-links a { color: #B5B8BE; }
+
+    .stage.mob .app { max-width: 390px; min-height: 780px; margin: 20px auto 48px; border: 1px solid #D4D4CF; border-radius: 22px; overflow: clip; }
+
+    /* ======================= SHARED TOKENS (same quiet shell for all three) ======================= */
+    .d4, .d5, .d6 {
+      --ink: #16171A; --ink2: #3E4045; --muted: #686B71; --line: #E4E4E0; --well: #F1F1EE; --soft: #F7F7F5;
+      --ui: "Hanken Grotesk", system-ui, sans-serif;
+      --steal: #0A5A85; --steal-bg: #E6F0F7; --steal-s: #0A5A85;
+      --fair: #16703F;  --fair-bg: #E5F2EA;  --fair-s: #1D7A47;
+      --high: #8A5300;  --high-bg: #FAEFD8;  --high-s: #C27C0E;
+      --over: #B42318;  --over-bg: #FCEAE8;  --over-s: #C8321F;
+    }
+    .d4 { --display: "Space Grotesk", system-ui, sans-serif; }
+    .d5 { --display: "Bricolage Grotesque", system-ui, sans-serif; }
+    .d6 { --display: "Young Serif", Georgia, serif; }
+
+    .st-steal, .z-steal { --c: var(--steal); --cb: var(--steal-bg); --cs: var(--steal-s); }
+    .st-fair,  .z-fair  { --c: var(--fair);  --cb: var(--fair-bg);  --cs: var(--fair-s); }
+    .st-high,  .z-high  { --c: var(--high);  --cb: var(--high-bg);  --cs: var(--high-s); }
+    .st-over,  .z-over  { --c: var(--over);  --cb: var(--over-bg);  --cs: var(--over-s); }
+
+    .app { container: app / inline-size; background: #fff; color: var(--ink); font-family: var(--ui); min-height: calc(100vh - 46px); }
+    .tnum { font-family: var(--ui); font-variant-numeric: tabular-nums; }
+
+    .wide { display: none !important; }
+    @container app (min-width: 760px) {
+      .wide { display: flex !important; }
+      .narrow { display: none !important; }
+    }
+
+    /* ======================= HEADER ======================= */
+    .hdr { position: sticky; top: var(--dbh, 46px); z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .hdr-in { max-width: 1240px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; background: none; border: 0; cursor: pointer; color: var(--ink); }
+    .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+    .wm { font-family: var(--display); font-size: 21px; line-height: 1; }
+    .d4 .wm { font-weight: 600; letter-spacing: -0.035em; }
+    .d5 .wm { font-weight: 800; font-stretch: 78%; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 4px 7px 3px; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--ink); border-radius: 2px; }
+    .d6 .wm { font-size: 23px; }
+    .spacer { flex: 1; }
+    .search { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; height: 40px; min-width: 0; color: var(--muted); }
+    .search:focus-within { border-color: var(--ink); }
+    .search input { border: 0; background: transparent; outline: 0; flex: 1; min-width: 0; font-size: 14px; color: var(--ink); }
+    .search-row { padding: 0 14px 10px; }
+    .nav { gap: 2px; }
+    .nav button { background: none; border: 0; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
+    .nav button.on { color: var(--ink); background: var(--soft); }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--well); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; height: 46px; padding: 0 18px; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: #2C2E33; }
+    .btn-line { background: #fff; border-color: #CFCFCA; color: var(--ink); }
+    .btn-line:hover { border-color: var(--ink); }
+    .btn-sm { height: 38px; padding: 0 14px; font-size: 13.5px; }
+    .btn:focus-visible, .chip:focus-visible, .sel:focus-visible, .fair-t:focus-visible, .link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Tagline strip: the only hero-level #antigorenggoreng placement */
+    .strip { background: var(--soft); border-bottom: 1px solid var(--line); }
+    .strip-in { max-width: 1240px; margin: 0 auto; padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--ink2); }
+    .hash { font-family: var(--display); color: var(--ink); font-weight: 700; }
+    .d6 .hash { font-weight: 400; }
+    .d5 .hash { font-weight: 800; font-stretch: 85%; }
+    .link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--ink); }
+
+    /* ======================= FEED ======================= */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 14px 32px; }
+    @container app (min-width: 760px) { .wrap { padding: 24px 24px 64px; } }
+    .fhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+    .h1 { font-family: var(--display); font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+    .d5 .h1 { font-weight: 800; font-stretch: 85%; letter-spacing: -0.01em; }
+    .d6 .h1 { font-weight: 400; letter-spacing: 0; }
+    .count { font-size: 13px; color: var(--muted); }
+
+    .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    @container app (min-width: 760px) { .filters { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding-right: 20px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 600; color: var(--ink2); white-space: nowrap; cursor: pointer; }
+    .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .fright { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .sel { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 28px 0 12px; font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer; appearance: none; -webkit-appearance: none; -moz-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23686B71' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center; }
+    .fair-t { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer; }
+    .fair-t .sw { width: 28px; height: 16px; border-radius: 999px; background: #D5D5D0; position: relative; transition: background .15s; flex-shrink: 0; }
+    .fair-t .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .fair-t.on { border-color: var(--fair); color: var(--fair); }
+    .fair-t.on .sw { background: var(--fair-s); }
+    .fair-t.on .sw::after { transform: translateX(12px); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    @container app (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 16px; } }
+    @container app (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .card { display: flex; flex-direction: column; gap: 7px; min-width: 0; cursor: pointer; outline: none; }
+    .ph { position: relative; aspect-ratio: 4 / 5; background: var(--well); border-radius: 8px; overflow: hidden; }
+    .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .card:hover .ph img { transform: scale(1.025); }
+    .card:focus-visible .ph { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .c-brand { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: -4px; }
+    .c-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .c-price { font-size: 15px; font-weight: 700; }
+    .c-size { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+    /* ======================= SIGNATURE BADGES ======================= */
+    .tipwrap { position: relative; display: inline-flex; width: fit-content; outline: none; }
+    .tipwrap::after {
+      content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30;
+      background: var(--ink); color: #fff; font: 500 12px/1.35 var(--ui); padding: 6px 9px; border-radius: 6px;
+      width: max-content; max-width: 220px; opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity .12s, transform .12s;
+    }
+    .tipwrap:hover::after, .tipwrap:focus-visible::after { opacity: 1; transform: none; }
+
+    /* 4 · hangtag badge */
+    .tag { position: relative; display: inline-flex; align-items: center; height: 22px; padding: 0 9px 0 15px; background: var(--cb); color: var(--c); font: 600 12px/1 var(--display); letter-spacing: -0.01em; clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%); }
+    .tag::before { content: ""; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #fff; }
+
+    /* 5 · stamp badge */
+    .stamp { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; color: var(--c); border: 1.5px solid currentColor; box-shadow: inset 0 0 0 1.5px #fff, inset 0 0 0 2.5px currentColor; border-radius: 2px; font: 800 11px/1 var(--display); font-stretch: 80%; letter-spacing: .07em; text-transform: uppercase; }
+
+    /* 6 · doneness badge */
+    .done { display: inline-flex; align-items: center; gap: 7px; height: 22px; color: var(--c); font: 400 14px/1 var(--display); }
+    .pips { display: inline-flex; gap: 2px; }
+    .pips i { width: 6px; height: 12px; border-radius: 1.5px; background: #DCDCD7; }
+    .pips i.on { background: var(--cs); }
+
+    /* ======================= DETAIL ======================= */
+    .back { background: none; border: 0; font-weight: 600; font-size: 13.5px; color: var(--muted); cursor: pointer; margin-bottom: 14px; }
+    .back:hover { color: var(--ink); }
+    .detail { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @container app (min-width: 820px) {
+      .detail { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: start; }
+      .gallery { position: sticky; top: calc(var(--dbh, 46px) + 76px); }
+    }
+    .ph.big { border-radius: 10px; }
+    .info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .head-block { display: flex; flex-direction: column; gap: 6px; }
+    .meta { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .p-lg { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fine { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .seller { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .seller .av { width: 38px; height: 38px; border-radius: 50%; background: var(--well); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+    .s-name { font-weight: 700; font-size: 14px; }
+    .s-sub { font-size: 12.5px; color: var(--muted); }
+    .lbl, .specs dt { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .story p { font-size: 14.5px; line-height: 1.5; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .specs dd { font-size: 14px; font-weight: 600; margin-top: 2px; }
+    .eco { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); }
+    .info-i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #C9C9C4; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); cursor: help; }
+
+    /* ======================= PRICE METERS ======================= */
+    .meter { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .m-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 12px; font-size: 13.5px; }
+    .m-verdict { font-weight: 600; color: var(--c); }
+
+    .zones { position: relative; display: flex; gap: 2px; height: 6px; }
+    .zones span:not(.mk) { border-radius: 2px; background: var(--cb); }
+    .zones span.on { background: var(--cs); }
+    .zones .mk { position: absolute; top: -5px; width: 3px; height: 16px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 0 2px #fff; }
+
+    /* 4 · hangtag price label */
+    .m4 { border: 0; padding: 0 0 0 24px; position: relative; }
+    .m4-tagwrap { position: relative; margin-left: -24px; padding-left: 24px; }
+    .m4-string { position: absolute; left: 0; top: calc(50% - 40px); width: 44px; height: 44px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; z-index: 2; pointer-events: none; }
+    .m4-out { background: var(--ink); padding: 1.5px; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); border-radius: 0 10px 10px 0; }
+    .m4-in { position: relative; background: #fff; clip-path: polygon(21.4px 0, 100% 0, 100% 100%, 21.4px 100%, 0 50%); border-radius: 0 9px 9px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .m4-hole { position: absolute; left: 13px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--well); }
+    .m4-main { padding: 14px 14px 16px 34px; min-width: 0; }
+    .m4-k { font: 600 11.5px/1.25 var(--display); color: var(--muted); }
+    .m4-range { font-size: 17px; font-weight: 700; margin: 4px 0 12px; }
+    .m4-stub { border-left: 1.5px dashed var(--ink); padding: 14px 16px; background: var(--cb); display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 128px; }
+    .m4-price { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .m4-st { font: 700 13px/1.1 var(--display); color: var(--c); }
+    @container app (max-width: 480px) {
+      .m4-in { grid-template-columns: 1fr; }
+      .m4-stub { border-left: 0; border-top: 1.5px dashed var(--ink); padding: 12px 14px 12px 34px; flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+    }
+
+    /* 5 · check receipt + stamp */
+    .m5 { background: #FCFCFA; }
+    .m5-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 9px; margin-bottom: 6px; border-bottom: 1.5px solid var(--ink); }
+    .m5-title { font: 800 15px/1 var(--display); font-stretch: 82%; letter-spacing: .06em; text-transform: uppercase; }
+    .m5-no { font-size: 12px; color: var(--muted); }
+    .m5-line { display: flex; align-items: baseline; font-size: 13.5px; padding: 5px 0; color: var(--ink2); }
+    .m5-line i { flex: 1; min-width: 12px; border-bottom: 1.5px dotted #C6C6C0; margin: 0 8px; transform: translateY(-3px); }
+    .m5-line.tot { color: var(--ink); font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; }
+    .m5 .zones { margin-top: 12px; }
+    .m5-res { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; }
+    .m5-stamp { flex-shrink: 0; text-align: center; color: var(--c); border: 2px solid currentColor; box-shadow: inset 0 0 0 2px #FCFCFA, inset 0 0 0 3.5px currentColor; border-radius: 3px; padding: 8px 12px 7px; font: 800 17px/1 var(--display); font-stretch: 78%; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-4deg); animation: stampIn .34s cubic-bezier(.2, .9, .3, 1.25) both; }
+    .m5-stamp small { display: block; margin-top: 4px; font: 600 10px/1.2 var(--ui); letter-spacing: .02em; text-transform: none; }
+    @keyframes stampIn { from { opacity: 0; transform: rotate(-4deg) scale(1.6); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+
+    /* 6 · doneness scale */
+    .m6-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
+    .m6-k { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .m6-now { font: 400 27px/1 var(--display); color: var(--c); }
+    .m6-scale { position: relative; display: flex; gap: 3px; }
+    .m6-cell { height: 48px; padding: 7px 8px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; background: var(--cb); color: var(--c); min-width: 0; }
+    .m6-cell b { font: 400 14px/1 var(--display); white-space: nowrap; }
+    .m6-cell small { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .m6-cell.on { background: var(--cs); color: #fff; }
+    @container app (max-width: 480px) { .m6-cell { padding: 7px 6px; } .m6-cell b { font-size: 13px; } }
+    .m6-pin { position: absolute; top: -13px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--ink); transform: translateX(-50%); }
+    .m6-sub { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+    /* ======================= EMPTY STATE ======================= */
+    .empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 56px 16px; text-align: center; }
+    .empty h3 { font-family: var(--display); font-size: 22px; font-weight: 600; }
+    .d5 .empty h3 { font-weight: 800; font-stretch: 85%; }
+    .d6 .empty h3 { font-weight: 400; }
+    .empty p { font-size: 14px; color: var(--muted); }
+    .empty .stamp { color: #9A9CA1; height: 30px; font-size: 14px; transform: rotate(-4deg); }
+    .empty .pips i { width: 9px; height: 18px; }
+
+    /* ======================= BOTTOM NAV (narrow) ======================= */
+    .bnav { position: sticky; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .bnav button { background: none; border: 0; padding: 9px 0 11px; font-size: 11.5px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .bnav button.on { color: var(--ink); }
+    .bnav svg, .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ======================= PELAJARI SHEET ======================= */
+    .ov { position: fixed; inset: 0; z-index: 200; background: rgba(17, 18, 20, .45); display: flex; align-items: flex-end; justify-content: center; }
+    .sh { width: 100%; max-width: 460px; max-height: 86vh; overflow: auto; background: #fff; color: var(--ink); font-family: var(--ui); border-radius: 16px 16px 0 0; padding: 20px 20px 24px; }
+    @media (min-width: 700px) { .ov { align-items: center; } .sh { border-radius: 16px; } }
+    .vp-mob .ov { align-items: flex-end; }
+    .vp-mob .sh { max-width: 390px; border-radius: 16px 16px 0 0; }
+    .sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+    .sh h2 { font-family: var(--display); font-size: 21px; line-height: 1.2; font-weight: 600; }
+    .d5 .sh h2 { font-weight: 800; font-stretch: 85%; }
+    .d6 .sh h2 { font-weight: 400; }
+    .sh-x { background: var(--soft); border: 0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+    .sh-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .f-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+    .f-row.tot { font-weight: 700; border-bottom: 0; }
+    .sh h3 { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 8px; }
+    .lg-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13.5px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="db" id="db">
+    <div class="db-in">
+      <div class="db-group">
+        <span class="db-lbl">Arah</span>
+        <button type="button" class="db-btn" data-dir="d4">4 · Label Harga</button>
+        <button type="button" class="db-btn" data-dir="d5">5 · Stempel Cek</button>
+        <button type="button" class="db-btn" data-dir="d6">6 · Tingkat Gorengan</button>
+      </div>
+      <span class="db-sep"></span>
+      <div class="db-group">
+        <span class="db-lbl">Layar</span>
+        <button type="button" class="db-btn" data-screen="feed">Jelajah</button>
+        <button type="button" class="db-btn" data-screen="detail">Detail produk</button>
+      </div>
+      <div class="db-group" id="db-samples">
+        <span class="db-lbl">Contoh</span>
+        <button type="button" class="db-btn" data-sample="prod-02">Wajar</button>
+        <button type="button" class="db-btn" data-sample="prod-03">Steal</button>
+        <button type="button" class="db-btn" data-sample="prod-11">Digoreng</button>
+      </div>
+      <span class="db-sep"></span>
+      <div class="db-group">
+        <span class="db-lbl">Lebar</span>
+        <button type="button" class="db-btn" data-vp="desk">Desktop</button>
+        <button type="button" class="db-btn" data-vp="mob">Mobile 390</button>
+      </div>
+      <label class="db-chk"><input type="checkbox" id="brandChk" /> Brand di card</label>
+      <span class="db-links"><a href="./design-directions-demo.html">Batch 1</a> · <a href="./design-directions-v2.html">Batch 2</a></span>
+    </div>
+  </div>
+
+  <div id="stage" class="stage"></div>
+  <div id="sheet-root"></div>
+
+  <script>
+    /* ---------------- data: real mock items (src/data/mockProducts.ts) ---------------- */
+    const COND = { bnwt: ['Baru dengan Tag', 0.70], like_new: ['Seperti Baru', 0.55], good: ['Baik', 0.40], fair: ['Cukup', 0.25] };
+    const AGE = { under_1y: ['< 1 tahun', 1.0], '1_to_2y': ['1–2 tahun', 0.9], over_2y: ['> 2 tahun', 0.8] };
+    const TIER = { fast_fashion: ['Fast fashion', 0.8], local_mid: ['Lokal / mid-range', 1.0], premium: ['Premium / heritage', 1.15] };
+    const ECO = { atasan: [2700, 6], bawahan: [6500, 18], outerwear: [5500, 16], sepatu: [8000, 14], tas: [4000, 10] };
+    const CAT = { atasan: 'Atasan', bawahan: 'Bawahan', outerwear: 'Outerwear', sepatu: 'Sepatu', tas: 'Tas' };
+    const US = 'https://images.unsplash.com/';
+
+    const PRODUCTS = [
+      ['prod-01', 'Airism Cotton Oversized T-Shirt Putih', 'Uniqlo', 'fast_fashion', 'atasan', 'L', 'like_new', 'under_1y', 199000, 90000, 'Baru dipakai dua kali buat ngopi santai di Kemang. Bahannya masih tebal dan adem, dijual karena lagi merapikan warna baju di lemari.', './images/prod-01.webp', 'Nadia Larasati', 'Jakarta Selatan', 4.9],
+      ['prod-02', 'Linen Blend Relaxed Shirt Sage', 'Zara', 'fast_fashion', 'atasan', 'M', 'bnwt', 'under_1y', 599000, 340000, 'Beli impulsif waktu diskon akhir bulan, tag harga masih nempel rapi. Warnanya kalem banget tapi ternyata kurang cocok sama undertone kulitku.', './images/prod-02.jpg', 'Raka Pratama', 'Bandung', 4.8],
+      ['prod-03', 'Coach Jacket Windbreaker Navy', 'Erigo', 'local_mid', 'outerwear', 'L', 'good', '1_to_2y', 350000, 95000, 'Teman setia motoran sore di Bandung selama setahun terakhir. Kancing aman semua, sablon masih utuh dan dilepas ramah biar cepat kepakai lagi.', './images/prod-03.webp', 'Bagas Wiratama', 'Bandung', 4.9],
+      ['prod-04', 'Slim Fit Chino Pants Khaki', 'H&M', 'fast_fashion', 'bawahan', '32', 'good', '1_to_2y', 449000, 125000, 'Dipakai buat kerja WFO seminggu sekali. Sekarang sudah ganti ukuran pinggang, jadi semoga ketemu pemilik baru yang pas.', US + 'photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80', 'Dimas Wijaya', 'Yogyakarta', 4.7],
+      ['prod-05', '511 Slim Fit Denim Indigo', "Levi's", 'premium', 'bawahan', '31', 'like_new', '1_to_2y', 799000, 435000, 'Baru dicuci dua kali pakai metode rendam dingin supaya warnanya tetap pekat. Masih kaku khas denim baru dan tanpa potong panjang.', './images/prod-05.webp', 'Fajar Nugroho', 'Surabaya', 5.0],
+      ['prod-06', 'Gazelle Low Black White', 'Compass', 'local_mid', 'sepatu', '42', 'like_new', 'under_1y', 408000, 235000, 'Baru dipakai tiga kali ke acara pameran seni, sol bawah masih bersih dan boks aslinya lengkap. Insole empuk dan belum ada heel drag.', './images/prod-06.jpg', 'Kevin Gunawan', 'Tangerang', 4.9],
+      ['prod-07', 'Story Kitadake Running Cream', 'Kanky', 'local_mid', 'sepatu', '41', 'bnwt', 'under_1y', 338000, 245000, 'Salah pilih ukuran waktu war rilis online, tag masih terpasang dan baru dicoba di atas karpet kamar. Ringan banget buat jalan jauh.', './images/prod-07.jpg', 'Tari Amanda', 'Bekasi', 4.8],
+      ['prod-08', 'Minimalist Structured Tote Bag Cokelat', 'COS', 'premium', 'tas', 'One Size', 'like_new', '1_to_2y', 750000, 320000, 'Muat laptop 14 inci dan tumbler dengan rapi tanpa bikin bahu pegal. Jarang dipakai karena sekarang lebih sering pakai ransel.', US + 'photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80', 'Sinta Dewi', 'Jakarta Pusat', 4.9],
+      ['prod-09', 'Basic Pocket Tee Olive Washed', '3Second', 'local_mid', 'atasan', 'M', 'fair', 'over_2y', 249000, 48000, 'Kaos santai favorit buat di rumah atau nongkrong dekat kos. Ada sedikit pudar alami di kerah tapi jahitan masih kuat banget.', './images/prod-09.jpg', 'Arif Rahman', 'Malang', 4.7],
+      ['prod-10', 'Oversized Corduroy Shacket Terracotta', 'Cottonink', 'local_mid', 'outerwear', 'M', 'good', '1_to_2y', 529000, 195000, 'Outer andalan kalau lagi masuk ruangan ber-AC dingin. Tekstur corduroy-nya masih lembut dan kancing batok kelapanya lengkap.', './images/prod-10.jpg', 'Maya Putri', 'Depok', 4.8],
+      ['prod-11', 'Heavyweight Work Shirt Khaki', 'Carhartt Vintage', 'premium', 'atasan', 'L', 'good', 'over_2y', 850000, 445000, 'Kemeja kerja kanvas tebal warna khaki yang sudah punya karakter fading halus. Dijual dengan harga kolektor personal.', './images/prod-11.webp', 'Gilang Ramadhan', 'Jakarta Barat', 4.6],
+      ['prod-12', 'Corduroy Mini Sling Bag Hitam', 'Roughneck 1991', 'local_mid', 'tas', 'One Size', 'fair', 'over_2y', 280000, 125000, 'Tas selempang ringkas buat konser dan festival musik. Ada sedikit noda samar di tali tapi ritsleting YKK masih lancar.', './images/prod-12.jpg', 'Aldi Saputra', 'Semarang', 4.5],
+    ].map(([id, title, brand, tier, cat, size, cond, age, retail, price, story, img, seller, city, rating]) =>
+      ({ id, title, brand, tier, cat, size, cond, age, retail, price, story, img, seller, city, rating }));
+
+    /* ---------------- Fair Price Engine (same formula + thresholds as src/utils/fairPriceEngine.ts) ---------------- */
+    function evalP(p) {
+      const s = p.retail * COND[p.cond][1] * AGE[p.age][1] * TIER[p.tier][1];
+      const r = p.price / s;
+      const st = r < 0.85 ? 'steal' : r <= 1.15 ? 'fair' : r <= 1.30 ? 'high' : 'over';
+      return { s, r, st, pct: Math.round((r - 1) * 100), min: s * 0.85, max: s * 1.15 };
+    }
+    function markerPct(r) {
+      let x;
+      if (r <= 0.85) x = ((Math.max(0.4, r) - 0.4) / 0.45) * 25;
+      else if (r <= 1.15) x = 25 + ((r - 0.85) / 0.3) * 35;
+      else if (r <= 1.3) x = 60 + ((r - 1.15) / 0.15) * 20;
+      else x = 80 + ((Math.min(1.75, r) - 1.3) / 0.45) * 20;
+      return Math.max(3, Math.min(97, x));
+    }
+
+    const NF = new Intl.NumberFormat('id-ID');
+    const rp = (n) => 'Rp ' + NF.format(Math.round(n));
+    const rpK = (n) => 'Rp ' + NF.format(Math.round(n / 1000) * 1000);
+    const mult = (x) => x.toFixed(2).replace('.', ',');
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const byId = (id) => PRODUCTS.find((p) => p.id === id) || PRODUCTS[1];
+    const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+    const TODAY = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    /* ---------------- per-direction signature copy ---------------- */
+    const LBL = {
+      d4: { steal: 'Steal', fair: 'Wajar', high: 'Agak tinggi', over: 'Digoreng' },
+      d5: { steal: 'Steal', fair: 'Lolos cek', high: 'Agak tinggi', over: 'Digoreng' },
+      d6: { steal: 'Adem', fair: 'Pas', high: 'Anget', over: 'Gosong' },
+    };
+    const STAMP = { steal: 'Steal deal', fair: 'Lolos cek', high: 'Agak tinggi', over: 'Digoreng' };
+    const LVL = { steal: 1, fair: 2, high: 3, over: 4 };
+    const TIP = {
+      steal: 'Di bawah 85% estimasi harga wajar',
+      fair: 'Dalam rentang ±15% estimasi harga wajar',
+      high: '16–30% di atas estimasi harga wajar',
+      over: 'Lebih dari 30% di atas estimasi harga wajar',
+    };
+    const RANGE = { steal: '< 85%', fair: '85–115%', high: '116–130%', over: '> 130%' };
+    const STRIP = {
+      d4: 'Tiap barang punya label harga wajar.',
+      d5: 'Tiap harga dicap setelah dicek.',
+      d6: 'Kami cek seberapa “digoreng” harganya.',
+    };
+    const EMPTY = {
+      d4: { h: 'Labelnya belum ketemu', p: 'Coba kata kunci lain atau hapus filter.' },
+      d5: { h: 'Belum ada yang lolos cek', p: 'Ganti kata kunci atau longgarkan filter.' },
+      d6: { h: 'Wajannya masih kosong', p: 'Coba kata kunci lain atau hapus filter.' },
+    };
+    const LEARN = { d4: 'Cara label harga dihitung', d5: 'Cara cek harga bekerja', d6: 'Cara mengukur tingkat gorengan' };
+
+    function verdict(e, dir) {
+      const a = Math.abs(e.pct);
+      const sg = (e.pct > 0 ? '+' : e.pct < 0 ? '−' : '±') + a + '%';
+      const V = {
+        d4: { steal: `${a}% di bawah label wajar`, fair: `Masih dalam label wajar (${sg})`, high: `${sg} di atas label wajar`, over: `${sg} di atas label wajar` },
+        d5: { steal: `Lolos cek, ${a}% di bawah estimasi`, fair: `Lolos cek, selisih ${sg}`, high: `Agak tinggi: ${sg} dari estimasi`, over: `Terindikasi digoreng: ${sg}` },
+        d6: { steal: `Adem, ${a}% di bawah estimasi`, fair: `Pas, nggak digoreng (${sg})`, high: `Mulai anget: ${sg}`, over: `Gosong: ${sg} dari estimasi` },
+      };
+      return V[dir][e.st];
+    }
+
+    /* ---------------- icons ---------------- */
+    const ICON = {
+      logo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17"/><rect x="5" y="4.5" width="14" height="15" rx="1"/><line x1="12" y1="4.5" x2="12" y2="19.5"/><path d="M6.75 17V9a1.5 1.5 0 0 1 3 0v8"/><path d="M14.25 17V9a1.5 1.5 0 0 1 3 0v8"/><circle cx="10.75" cy="12.5" r="0.45"/><circle cx="13.25" cy="12.5" r="0.45"/><line x1="6.75" y1="19.5" x2="6.75" y2="21.5"/><line x1="17.25" y1="19.5" x2="17.25" y2="21.5"/></svg>',
+      search: '<svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+      grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      swap: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-3.5-3.5M19 16H5l3.5 3.5"/></svg>',
+      plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+      user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+      tag: '<svg class="ico" style="width:40px;height:40px;stroke:#9A9CA1;stroke-width:1.4" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+    };
+
+    /* ---------------- state ---------------- */
+    const saved = JSON.parse(localStorage.getItem('lemari-demo-v3') || '{}');
+    const state = Object.assign({ dir: 'd4', screen: 'feed', vp: 'desk', sel: 'prod-02', brand: false }, saved, {
+      cat: 'all', size: 'all', cond: 'all', fairOnly: false, q: '', learn: false,
+    });
+    const persist = () => localStorage.setItem('lemari-demo-v3', JSON.stringify({ dir: state.dir, screen: state.screen, vp: state.vp, sel: state.sel, brand: state.brand }));
+
+    /* ---------------- components ---------------- */
+    function badge(st) {
+      const d = state.dir, l = LBL[d][st];
+      let inner;
+      if (d === 'd4') inner = `<span class="tag st-${st}">${l}</span>`;
+      else if (d === 'd5') inner = `<span class="stamp st-${st}">${l}</span>`;
+      else inner = `<span class="done st-${st}"><span class="pips">${[1, 2, 3, 4].map((i) => `<i class="${i <= LVL[st] ? 'on' : ''}"></i>`).join('')}</span>${l}</span>`;
+      return `<span class="tipwrap" tabindex="0" data-tip="${TIP[st]}" aria-label="${l}. ${TIP[st]}">${inner}</span>`;
+    }
+
+    function zones(e) {
+      const segs = [['steal', 25], ['fair', 35], ['high', 20], ['over', 20]];
+      return `<div class="zones" aria-hidden="true">${segs.map(([k, w]) => `<span class="z-${k} ${k === e.st ? 'on' : ''}" style="width:${w}%"></span>`).join('')}<span class="mk" style="left:${markerPct(e.r)}%"></span></div>`;
+    }
+
+    function foot(e, withVerdict = true) {
+      return `<div class="m-foot">${withVerdict ? `<span class="m-verdict st-${e.st}">${verdict(e, state.dir)}</span>` : '<span></span>'}<button type="button" class="link" data-learn>Pelajari hitungannya</button></div>`;
+    }
+
+    function meter(p, e) {
+      if (state.dir === 'd4') {
+        return `
+          <section class="meter m4 st-${e.st}" aria-label="Price Meter">
+            <div class="m4-tagwrap">
+            <svg class="m4-string" viewBox="0 0 44 44" aria-hidden="true"><path d="M43 40 C 31 37, 14 26, 2 6"/></svg>
+            <div class="m4-out"><div class="m4-in">
+              <span class="m4-hole"></span>
+              <div class="m4-main">
+                <div class="m4-k">Label harga wajar · #antigorenggoreng</div>
+                <div class="m4-range tnum">${rpK(e.min)} – ${rpK(e.max)}</div>
+                ${zones(e)}
+              </div>
+              <div class="m4-stub">
+                <div><div class="m4-k">Harga jual</div><div class="m4-price tnum">${rp(p.price)}</div></div>
+                <div class="m4-st">${LBL.d4[e.st]}</div>
+              </div>
+            </div></div>
+            </div>
+            ${foot(e)}
+          </section>`;
+      }
+      if (state.dir === 'd5') {
+        return `
+          <section class="meter m5" aria-label="Price Meter">
+            <div class="m5-head"><span class="m5-title">Cek harga</span><span class="m5-no">#antigorenggoreng</span></div>
+            <div class="m5-line"><span>Harga ritel baru</span><i></i><span class="tnum">${rp(p.retail)}</span></div>
+            <div class="m5-line"><span>Estimasi wajar (±15%)</span><i></i><span class="tnum">${rpK(e.min)} – ${rpK(e.max)}</span></div>
+            <div class="m5-line tot"><span>Harga jual</span><i></i><span class="tnum">${rp(p.price)}</span></div>
+            ${zones(e)}
+            <div class="m5-res">
+              <span class="m-verdict st-${e.st}" style="font-size:13.5px">${verdict(e, 'd5')}</span>
+              <span class="m5-stamp st-${e.st}">${STAMP[e.st]}<small>Dicek ${TODAY}</small></span>
+            </div>
+            ${foot(e, false)}
+          </section>`;
+      }
+      const cells = [['steal', 25], ['fair', 35], ['high', 20], ['over', 20]];
+      return `
+        <section class="meter m6" aria-label="Price Meter">
+          <div class="m6-head"><span class="m6-k">Tingkat gorengan · #antigorenggoreng</span><span class="m6-now st-${e.st}">${LBL.d6[e.st]}</span></div>
+          <div class="m6-scale">
+            <span class="m6-pin" style="left:${markerPct(e.r)}%"></span>
+            ${cells.map(([k, w]) => `<div class="m6-cell z-${k} ${k === e.st ? 'on' : ''}" style="width:${w}%"><b>${LBL.d6[k]}</b><small>${RANGE[k]}</small></div>`).join('')}
+          </div>
+          <div class="m6-sub tnum">Wajar ${rpK(e.min)} – ${rpK(e.max)} · ritel ${rp(p.retail)}</div>
+          ${foot(e)}
+        </section>`;
+    }
+
+    function header() {
+      const searchBox = `<label class="search">${ICON.search}<input type="search" data-search placeholder="Cari barang atau brand" value="${esc(state.q)}" aria-label="Cari barang atau brand" /></label>`;
+      return `
+        <header class="hdr">
+          <div class="hdr-in">
+            <button type="button" class="brand" data-home aria-label="Lemari, ke Jelajah"><span class="logo">${ICON.logo}</span><span class="wm">${state.dir === 'd5' ? 'Lemari' : 'lemari'}</span></button>
+            <div class="wide" style="flex:1;min-width:0">${searchBox}</div>
+            <span class="spacer narrow"></span>
+            <nav class="nav wide" aria-label="Navigasi utama"><button type="button" class="on" data-home>Jelajah</button><button type="button">Ruang Tawar</button></nav>
+            <button type="button" class="btn btn-ink btn-sm wide">+ Jual</button>
+            <span class="avatar" title="Profil Attar">AS</span>
+          </div>
+          ${state.screen === 'feed' ? `<div class="search-row narrow">${searchBox}</div>` : ''}
+        </header>`;
+    }
+
+    function filters() {
+      const cats = [['all', 'Semua'], ['atasan', 'Atasan'], ['bawahan', 'Bawahan'], ['outerwear', 'Outerwear'], ['sepatu', 'Sepatu'], ['tas', 'Tas']];
+      const sizes = [...new Set(PRODUCTS.map((p) => p.size))].sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      return `
+        <div class="filters">
+          <div class="chips">${cats.map(([k, l]) => `<button type="button" class="chip ${state.cat === k ? 'on' : ''}" data-cat="${k}">${l}</button>`).join('')}</div>
+          <div class="fright">
+            <button type="button" class="fair-t ${state.fairOnly ? 'on' : ''}" role="switch" aria-checked="${state.fairOnly}" data-fair><span class="sw"></span>Hanya Harga Wajar (#antigorenggoreng)</button>
+            <select class="sel" data-f="size" aria-label="Ukuran"><option value="all">Ukuran</option>${sizes.map((s) => `<option value="${s}" ${state.size === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            <select class="sel" data-f="cond" aria-label="Kondisi"><option value="all">Kondisi</option>${Object.entries(COND).map(([k, v]) => `<option value="${k}" ${state.cond === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
+          </div>
+        </div>`;
+    }
+
+    function feed() {
+      return `
+        <div class="strip"><div class="strip-in"><span class="hash">#antigorenggoreng</span><span>${STRIP[state.dir]}</span><button type="button" class="link" data-learn>Pelajari</button></div></div>
+        <main class="wrap">
+          <div class="fhead"><h1 class="h1">Jelajah</h1><span class="count tnum" id="count"></span></div>
+          ${filters()}
+          <div class="grid" id="grid"></div>
+        </main>`;
+    }
+
+    function emptyState() {
+      const d = state.dir;
+      const icon = d === 'd4' ? ICON.tag : d === 'd5' ? '<span class="stamp">Kosong</span>' : '<span class="pips"><i></i><i></i><i></i><i></i></span>';
+      return `<div class="empty">${icon}<h3>${EMPTY[d].h}</h3><p>${EMPTY[d].p}</p><button type="button" class="btn btn-line btn-sm" data-reset>Reset filter</button></div>`;
+    }
+
+    function renderGrid() {
+      const q = state.q.trim().toLowerCase();
+      const list = PRODUCTS.filter((p) => {
+        const e = evalP(p);
+        if (q && !`${p.title} ${p.brand}`.toLowerCase().includes(q)) return false;
+        if (state.cat !== 'all' && p.cat !== state.cat) return false;
+        if (state.size !== 'all' && p.size !== state.size) return false;
+        if (state.cond !== 'all' && p.cond !== state.cond) return false;
+        if (state.fairOnly && !(e.st === 'fair' || e.st === 'steal')) return false;
+        return true;
+      });
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      if (!grid) return;
+      count.textContent = list.length === PRODUCTS.length ? `${list.length} barang` : `${list.length} dari ${PRODUCTS.length} barang`;
+      grid.innerHTML = list.length ? list.map((p) => {
+        const e = evalP(p);
+        return `
+          <article class="card" role="button" tabindex="0" data-open="${p.id}" aria-label="${esc(p.title)}, ${rp(p.price)}, ukuran ${esc(p.size)}">
+            <div class="ph"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy" /></div>
+            ${state.brand ? `<div class="c-brand">${esc(p.brand)}</div>` : ''}
+            <div class="c-row"><span class="c-price tnum">${rp(p.price)}</span><span class="c-size">${esc(p.size)}</span></div>
+            ${badge(e.st)}
+          </article>`;
+      }).join('') : emptyState();
+    }
+
+    function detail() {
+      const p = byId(state.sel), e = evalP(p), eco = ECO[p.cat];
+      return `
+        <main class="wrap">
+          <button type="button" class="back" data-home>← Jelajah</button>
+          <div class="detail">
+            <div class="gallery"><div class="ph big"><img src="${p.img}" alt="${esc(p.title)}" /></div></div>
+            <div class="info">
+              <div class="head-block">
+                <div class="meta">${esc(p.brand)} · Ukuran ${esc(p.size)}</div>
+                <h1 class="title">${esc(p.title)}</h1>
+                <div class="price-row"><span class="p-lg tnum">${rp(p.price)}</span>${badge(e.st)}</div>
+              </div>
+              ${meter(p, e)}
+              <div>
+                <div class="actions"><button type="button" class="btn btn-ink">Beli Langsung</button><button type="button" class="btn btn-line">Tawar Tipis</button></div>
+                <p class="fine">Tawar maks. 15% di bawah harga jual.</p>
+              </div>
+              <div class="seller"><span class="av">${initials(p.seller)}</span><div><div class="s-name">${esc(p.seller)}</div><div class="s-sub tnum">${esc(p.city)} · ★ ${p.rating.toFixed(1).replace('.', ',')}</div></div></div>
+              <div class="story"><div class="lbl">Cerita Barang</div><p>“${esc(p.story)}”</p></div>
+              <dl class="specs">
+                <div><dt>Kondisi</dt><dd>${COND[p.cond][0]}</dd></div>
+                <div><dt>Usia</dt><dd>${AGE[p.age][0]}</dd></div>
+                <div><dt>Kategori</dt><dd>${CAT[p.cat]}</dd></div>
+              </dl>
+              <div class="eco"><span class="tnum">Jejak Hijau: ~${NF.format(eco[0])} L air · ~${eco[1]} kg CO₂</span><span class="tipwrap info-i" tabindex="0" data-tip="Estimasi berdasarkan kategori barang">i</span></div>
+            </div>
+          </div>
+        </main>`;
+    }
+
+    function bnav() {
+      return `
+        <nav class="bnav narrow" aria-label="Navigasi bawah">
+          <button type="button" class="on" data-home>${ICON.grid}Jelajah</button>
+          <button type="button">${ICON.swap}Ruang Tawar</button>
+          <button type="button">${ICON.plus}Jual</button>
+          <button type="button">${ICON.user}Profil</button>
+        </nav>`;
+    }
+
+    function renderSheet() {
+      const root = document.getElementById('sheet-root');
+      if (!state.learn) { root.innerHTML = ''; return; }
+      const p = byId(state.screen === 'detail' ? state.sel : 'prod-02'), e = evalP(p);
+      root.innerHTML = `
+        <div class="${state.dir} vp-${state.vp}">
+          <div class="ov" data-close>
+            <div class="sh" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+              <div class="sh-head"><h2 id="sh-t">${LEARN[state.dir]}</h2><button type="button" class="sh-x" data-close aria-label="Tutup">✕</button></div>
+              <p class="sh-sub">${state.screen === 'detail' ? 'Untuk barang ini' : 'Contoh: ' + esc(p.title)}</p>
+              <div class="f-row"><span>Harga ritel baru</span><span class="tnum">${rp(p.retail)}</span></div>
+              <div class="f-row"><span>× Kondisi · ${COND[p.cond][0]}</span><span class="tnum">${mult(COND[p.cond][1])}</span></div>
+              <div class="f-row"><span>× Usia · ${AGE[p.age][0]}</span><span class="tnum">${mult(AGE[p.age][1])}</span></div>
+              <div class="f-row"><span>× Tier brand · ${TIER[p.tier][0]}</span><span class="tnum">${mult(TIER[p.tier][1])}</span></div>
+              <div class="f-row tot"><span>= Estimasi wajar</span><span class="tnum">${rp(e.s)}</span></div>
+              <h3>Status</h3>
+              ${['steal', 'fair', 'high', 'over'].map((k) => `<div class="lg-row">${badge(k)}<span class="tnum" style="color:var(--muted)">${RANGE[k]} dari estimasi</span></div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function syncBar() {
+      document.querySelectorAll('[data-dir]').forEach((b) => b.classList.toggle('on', b.dataset.dir === state.dir));
+      document.querySelectorAll('[data-screen]').forEach((b) => b.classList.toggle('on', b.dataset.screen === state.screen));
+      document.querySelectorAll('[data-vp]').forEach((b) => b.classList.toggle('on', b.dataset.vp === state.vp));
+      document.querySelectorAll('[data-sample]').forEach((b) => b.classList.toggle('on', state.screen === 'detail' && b.dataset.sample === state.sel));
+      document.getElementById('brandChk').checked = state.brand;
+      document.documentElement.style.setProperty('--dbh', document.getElementById('db').offsetHeight + 'px');
+    }
+
+    function render() {
+      const stage = document.getElementById('stage');
+      stage.className = 'stage ' + state.vp;
+      stage.innerHTML = `<div class="app ${state.dir}">${header()}${state.screen === 'feed' ? feed() : detail()}${bnav()}</div>`;
+      if (state.screen === 'feed') renderGrid();
+      renderSheet();
+      syncBar();
+      persist();
+    }
+
+    function openDetail(id) {
+      state.sel = id; state.screen = 'detail'; state.learn = false;
+      render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------- events ---------------- */
+    document.addEventListener('click', (ev) => {
+      const t = ev.target;
+      const g = (sel) => t.closest(sel);
+      let el;
+      if ((el = g('[data-dir]'))) { state.dir = el.dataset.dir; render(); return; }
+      if ((el = g('[data-screen]'))) { state.screen = el.dataset.screen; render(); window.scrollTo({ top: 0 }); return; }
+      if ((el = g('[data-sample]'))) { openDetail(el.dataset.sample); return; }
+      if ((el = g('[data-vp]'))) { state.vp = el.dataset.vp; render(); return; }
+      if (g('[data-learn]')) { state.learn = true; renderSheet(); return; }
+      if (g('[data-close]')) { if (t.closest('.sh') && !t.closest('.sh-x')) return; state.learn = false; renderSheet(); return; }
+      if (g('[data-home]')) { state.screen = 'feed'; render(); window.scrollTo({ top: 0 }); return; }
+      if ((el = g('[data-cat]'))) { state.cat = el.dataset.cat; render(); return; }
+      if (g('[data-fair]')) { state.fairOnly = !state.fairOnly; render(); return; }
+      if (g('[data-reset]')) { Object.assign(state, { cat: 'all', size: 'all', cond: 'all', fairOnly: false, q: '' }); render(); return; }
+      if ((el = g('[data-open]'))) { openDetail(el.dataset.open); return; }
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && state.learn) { state.learn = false; renderSheet(); return; }
+      const card = ev.target.closest && ev.target.closest('[data-open]');
+      if (card && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openDetail(card.dataset.open); return; }
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      if (ev.key === '4' || ev.key === '5' || ev.key === '6') { state.dir = 'd' + ev.key; render(); }
+    });
+
+    document.addEventListener('input', (ev) => {
+      if (ev.target.matches('[data-search]')) {
+        state.q = ev.target.value;
+        document.querySelectorAll('[data-search]').forEach((i) => { if (i !== ev.target) i.value = state.q; });
+        renderGrid();
+      }
+    });
+
+    document.addEventListener('change', (ev) => {
+      if (ev.target.matches('[data-f]')) { state[ev.target.dataset.f] = ev.target.value; render(); }
+      if (ev.target.id === 'brandChk') { state.brand = ev.target.checked; render(); }
+    });
+
+    window.addEventListener('resize', syncBar);
+    render();
+  </script>
+</body>
+</html>
