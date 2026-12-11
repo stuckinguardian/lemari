@@ -54,7 +54,7 @@ export function ProductCard({ product, evaluation, onSelect }: ProductCardProps)
         ) : null}
       </div>
 
-      {/* Minimal Metadata: Price + Size + Hangtag Label */}
+      {/* Minimal Metadata: Price + Size, Muted Brand · Title, Hangtag Label */}
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-numeric text-[15px] font-bold text-lemari-text">
           {formatRupiah(product.price)}
@@ -62,6 +62,14 @@ export function ProductCard({ product, evaluation, onSelect }: ProductCardProps)
         <span className="text-xs font-semibold text-lemari-muted shrink-0">
           {product.size}
         </span>
+      </div>
+
+      <div
+        title={product.title}
+        className="text-xs text-lemari-muted truncate leading-snug -mt-1"
+      >
+        <span>{product.brand}</span>
+        <span className="hidden min-[380px]:inline"> · {product.title}</span>
       </div>
 
       <div>

@@ -89,24 +89,10 @@ export function RuangTawarCard({
       </div>
 
       {/* Body */}
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-        <div>
-          <div className="flex items-center justify-between gap-2 text-[11px] text-lemari-muted font-medium">
-            <span className="truncate uppercase tracking-wide text-lemari-walnut">
-              {item.brand}
-            </span>
-            <span className="shrink-0 px-1.5 py-0.5 rounded bg-lemari-wood-tint/60 border border-lemari-oak/20 text-lemari-walnut">
-              {item.size}
-            </span>
-          </div>
-          <h3 className="mt-1 font-serif text-base font-semibold text-lemari-text line-clamp-2 leading-snug">
-            {item.title}
-          </h3>
-        </div>
-
+      <div className="p-4 flex-1 flex flex-col justify-between gap-2.5 min-w-0">
         {item.mechanism === 'bid_ask' ? (
           <div className="space-y-2">
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-lemari-bg border border-lemari-border p-2.5">
+            <div className="grid grid-cols-[1fr_1fr_auto] gap-2 rounded-xl bg-lemari-bg border border-lemari-border p-2.5 items-center">
               <div className="min-w-0">
                 <span className="block text-[10px] uppercase tracking-wide text-lemari-muted">
                   Ask Terendah
@@ -123,7 +109,19 @@ export function RuangTawarCard({
                   {item.highestBid ? formatRupiah(item.highestBid) : 'Belum ada'}
                 </span>
               </div>
+              <span className="text-xs font-semibold text-lemari-muted shrink-0 pl-1">
+                {item.size}
+              </span>
             </div>
+
+            <div
+              title={item.title}
+              className="text-xs text-lemari-muted truncate leading-snug"
+            >
+              <span>{item.brand}</span>
+              <span> · {item.title}</span>
+            </div>
+
             <div className="flex items-center justify-between text-[11px] text-lemari-muted">
               <span className="font-numeric">{item.bids.length} penawaran</span>
               {item.isSold && item.finalPrice ? (
@@ -146,14 +144,27 @@ export function RuangTawarCard({
                   {formatRupiah(item.currentBid ?? item.startingPrice ?? 50000)}
                 </span>
               </div>
-              <CountdownTimer
-                endsAt={item.endsAt}
-                isEnded={item.auctionEnded}
-                variant="badge"
-                onExpire={
-                  onAuctionExpire ? () => onAuctionExpire(item.id) : undefined
-                }
-              />
+              <div className="flex items-center gap-2 shrink-0">
+                <CountdownTimer
+                  endsAt={item.endsAt}
+                  isEnded={item.auctionEnded}
+                  variant="badge"
+                  onExpire={
+                    onAuctionExpire ? () => onAuctionExpire(item.id) : undefined
+                  }
+                />
+                <span className="text-xs font-semibold text-lemari-muted">
+                  {item.size}
+                </span>
+              </div>
+            </div>
+
+            <div
+              title={item.title}
+              className="text-xs text-lemari-muted truncate leading-snug"
+            >
+              <span>{item.brand}</span>
+              <span> · {item.title}</span>
             </div>
 
             {auctionEnded ? (

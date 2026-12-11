@@ -108,6 +108,7 @@ export function MarketplaceFeed({ onSelectProduct }: MarketplaceFeedProps) {
       <MarketplaceFilters
         filters={filters}
         availableSizes={availableSizes}
+        filteredCount={filteredItems.length}
         onChange={setFilters}
         onReset={() => setFilters(INITIAL_FILTERS)}
       />
